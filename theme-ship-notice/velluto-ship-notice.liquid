@@ -1,0 +1,99 @@
+{%- comment -%}
+  Velluto Lieferländer-Hinweis (Nov 2026)
+  Zeigt Besuchern aus Ländern ohne Lieferung (per IP über /browsing_context_suggestions.json erkannt)
+  einen Hinweis über dem Warenkorb-Button auf der Produktseite sowie über dem Checkout-Button
+  (Warenkorb-Seite und Warenkorb-Drawer). Der Button bleibt aktiv (z. B. Urlauber, die nach Hause bestellen).
+  Test: ?vl_country=ES an die URL hängen (gilt für die Sitzung), ?vl_country=off zum Zurücksetzen.
+  Text und Länderliste sind Section-Einstellungen; Übersetzungen über Translate & Adapt.
+{%- endcomment -%}
+{%- if section.settings.enabled and section.settings.text != blank -%}
+<template id="vl-ship-notice-tpl">
+  <div class="vl-ship-notice" role="note">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg>
+    <span>{{ section.settings.text | escape }}</span>
+  </div>
+</template>
+<style>
+  .vl-ship-notice{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;padding:11px 14px;border:1px solid rgba(0,0,0,.14);border-left:3px solid #111;border-radius:6px;background:#f6f6f4;color:#111;font-size:14px;line-height:1.45;text-align:left}
+  .vl-ship-notice svg{flex:0 0 auto;margin-top:1px}
+  .vl-ship-notice span{flex:1 1 auto}
+</style>
+<script>
+(function(){
+  var ALLOWED = {{ section.settings.countries | upcase | remove: ' ' | split: ',' | json }};
+  var KEY = 'vl_geo_country';
+  function store(k, v){ try { sessionStorage.setItem(k, v); } catch(e){} }
+  function read(k){ try { return sessionStorage.getItem(k); } catch(e){ return null; } }
+  var qp = new URLSearchParams(location.search).get('vl_country');
+  if (qp) {
+    if (qp.toLowerCase() === 'off') { try { sessionStorage.removeItem('vl_geo_override'); } catch(e){} }
+    else store('vl_geo_override', qp.toUpperCase());
+  }
+  function detect(){
+    var o = read('vl_geo_override');
+    if (o) return Promise.resolve(o);
+    var c = read(KEY);
+    if (c) return Promise.resolve(c);
+    return fetch('/browsing_context_suggestions.json?country[enabled]=true', {credentials: 'same-origin'})
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(j){
+        var code = j && j.detected_values && j.detected_values.country && j.detected_values.country.handle;
+        code = code ? String(code).toUpperCase() : '';
+        if (code) store(KEY, code);
+        return code;
+      })
+      .catch(function(){ return ''; });
+  }
+  var tpl = document.getElementById('vl-ship-notice-tpl');
+  if (!tpl) return;
+  function make(){ return tpl.content.firstElementChild.cloneNode(true); }
+  function before(el){
+    if (!el || !el.parentNode) return;
+    for (var n = 0; n < 3 && el.parentNode && el.parentNode !== document.body; n++) {
+      var cs = getComputedStyle(el.parentNode);
+      var row = (cs.display.indexOf('flex') !== -1 && cs.flexDirection.indexOf('column') === -1) ||
+        (cs.display.indexOf('grid') !== -1 && cs.gridTemplateColumns.split(' ').length > 1);
+      if (!row) break;
+      el = el.parentNode;
+    }
+    var prev = el.previousElementSibling;
+    if (prev && prev.classList && prev.classList.contains('vl-ship-notice')) return;
+    if (el.closest && el.closest('[data-vl-notice-done]')) return;
+    el.parentNode.insertBefore(make(), el);
+  }
+  function place(){
+    {%- if request.page_type == 'product' %}
+    var forms = document.querySelectorAll('main form[action*="/cart/add"]');
+    for (var i = 0; i < forms.length; i++) {
+      var f = forms[i];
+      if (f.closest('product-card, .product-card, .product-item, [class*="quick"]')) continue;
+      var btn = f.querySelector('button[name="add"], button[type="submit"]');
+      var anchor = (btn && btn.closest('buy-buttons')) || btn;
+      if (anchor) { before(anchor); break; }
+    }
+    {%- endif %}
+    var co = document.querySelectorAll('[name="checkout"]');
+    for (var k = 0; k < co.length; k++) before(co[k]);
+  }
+  detect().then(function(code){
+    if (!code || ALLOWED.indexOf(code) !== -1) return;
+    place();
+    var t;
+    new MutationObserver(function(){ clearTimeout(t); t = setTimeout(place, 150); })
+      .observe(document.body, {childList: true, subtree: true});
+  });
+})();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Lieferländer-Hinweis",
+  "class": "vl-ship-notice-section",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Hinweis anzeigen", "default": true },
+    { "type": "text", "id": "text", "label": "Hinweistext", "default": "We currently deliver only to Germany, Austria, Switzerland and the Netherlands." },
+    { "type": "text", "id": "countries", "label": "Lieferländer (ISO-Codes, kommagetrennt)", "default": "DE,AT,CH,NL", "info": "Besucher aus allen anderen Ländern sehen den Hinweis." }
+  ]
+}
+{% endschema %}
