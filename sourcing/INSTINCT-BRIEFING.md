@@ -41,6 +41,20 @@ Bevor du ein Produkt einträgst, kläre über Alibaba-Nachrichten, soweit mögli
 
 Ob unser Lager einen **GPSR-Aufkleber** anbringen kann (Name und EU-Adresse von Velluto auf Produkt oder Verpackung), trägst du als „ja“, „nein“ oder „unklar“ ein.
 
+## Verschärfte Regeln (seit 2026-11-29)
+Der Tab **„Regeln & Feedback“** im Sheet hat Vorrang vor diesem Briefing. Lies ihn vor jeder Suche. Kurzfassung:
+- R1: Das Angebot selbst braucht ≥ 10 Produktbewertungen mit Ø ≥ 4,6 oder ≥ 100 Bestellungen. Die Store-Bewertung reicht nicht.
+- R2: Verified- oder Gold-Status ist bestätigt.
+- R3: Lieferung ohne Logo ist schriftlich bestätigt. Angebote mit Markennamen sind ausgeschlossen.
+- R4: Passt am Rennrad (Drop Bar). Nichts für E-Roller oder flache Lenker.
+- R5: Nur fertige Produkte, kein Custom-Print oder OEM.
+- R6: Lieferumfang ist eindeutig.
+- R7: Video oder Foto des Effekts ist Pflicht.
+- R8: Keine „unklar“-Werte bei Versand, Lieferzeit, Gewicht, Maßen, Lieferumfang, Varianten und Faseranteilen. „unklar“ ist nur bei GPSR erlaubt.
+- R9: ≥ 4 Bilder mit ≥ 1000 px, Bildnutzung bestätigt.
+- R10: Viral-Beleg ist immer Pflicht.
+- R11: Lieber 1 Top-Kandidat als 4 mittelmäßige.
+
 ## Übergabe: Google Sheet
 **Sheet:** „Velluto Produkt-Pipeline“, Tab „Produkte“
 https://docs.google.com/spreadsheets/d/1WZ0-xleXb8OmTd0VNhdrklC_5TJEbmYUh3nCGVIJl24/edit
