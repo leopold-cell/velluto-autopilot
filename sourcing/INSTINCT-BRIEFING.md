@@ -54,6 +54,7 @@ Der Tab **„Regeln & Feedback“** im Sheet hat Vorrang vor diesem Briefing. Li
 - R9: ≥ 4 Bilder mit ≥ 1000 px, Bildnutzung bestätigt.
 - R10: Viral-Beleg ist immer Pflicht.
 - R11: Lieber 1 Top-Kandidat als 4 mittelmäßige.
+- R12: Kommunikation nur im Thread „[VELLUTO-PRODUKT] P001–P004“. Instincts Adresse seit 30.11.: 4b5051@mail.instinct.com.
 
 ## Übergabe: Google Sheet
 **Sheet:** „Velluto Produkt-Pipeline“, Tab „Produkte“
