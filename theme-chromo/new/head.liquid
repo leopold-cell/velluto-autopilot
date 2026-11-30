@@ -1,0 +1,189 @@
+{%- comment -%}
+  Velluto Chromo – Produktseite unter /pages/chromo (regulärer Verkauf ab 01.12.2026, kein 2-für-1 mehr).
+  Texte: Theme-Locale-Keys velluto.chromo.* (en.default.json), Übersetzungen ausschließlich über die Shopify Translations API / Translate & Adapt.
+  Produkte: die 4 Einzelprodukte velluto-chromo-nero-fumo / -nero-fuoco / -bianco-lago / -bianco-viola (je 1 Variante).
+  Kauf: gewählte Farbe per /cart/add.js in den Warenkorb, danach Weiterleitung in den Checkout (wie bisher).
+  Aufbau angelehnt an die Night-Glow-PDP: Galerie mit Thumbnails, Kaufbox mit Farbwahl direkt im Hero, Vorteile mit Icons, Zahlungsarten, Sticky-Kaufleiste.
+{%- endcomment -%}
+{%- liquid
+  assign s1 = all_products['velluto-chromo-nero-fumo']
+  assign s2 = all_products['velluto-chromo-nero-fuoco']
+  assign s3 = all_products['velluto-chromo-bianco-lago']
+  assign s4 = all_products['velluto-chromo-bianco-viola']
+  assign v1 = s1.selected_or_first_available_variant
+  assign price_raw = v1.price
+  assign p1 = price_raw | money_without_trailing_zeros
+  assign old2 = price_raw | times: 2 | money_without_trailing_zeros
+  assign ship_amt = 8900 | money_without_trailing_zeros
+  assign endl = ''
+  assign pre = 'velluto.chromo.'
+  assign cnames = 'Nero Fumo|Nero Fuoco|Bianco Lago|Bianco Viola' | split: '|'
+  assign prods = '' | split: ''
+  assign prods = prods | concat: s1 | concat: s2 | concat: s3 | concat: s4
+-%}
+{{ 'velluto-chromo-offer.css' | asset_url | stylesheet_tag }}
+<style>
+.vco{--vco-red:#1c1c1c;padding-bottom:0}
+.vco .vco-h1{font-family:Inter,sans-serif;font-weight:400;font-size:clamp(1.9rem,3.2vw,2.6rem);line-height:1.15;letter-spacing:-.01em;text-transform:none}
+.vco .vco-btn{border-radius:999px;background:#111;letter-spacing:.06em}
+.vco .vco-stars{color:#111}
+.vco .vco-logos{overflow:hidden}
+.vco .vco-logos .vco-eyebrow{position:relative;z-index:2}
+.vco .vco-logorow{margin-top:3.5rem;margin-bottom:1rem}
+.vco-gal{position:relative}
+.vco-gal-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-radius:14px;background:#f6f6f4}
+.vco-gal-track::-webkit-scrollbar{display:none}
+.vco-gal-slide{flex:0 0 100%;scroll-snap-align:start;margin:0}
+.vco-gal-slide img,.vco-gal-slide video{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#f6f6f4}
+.vco-gal-btn{position:absolute;top:calc(50% - 2.5rem);transform:translateY(-50%);width:2.6rem;height:2.6rem;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:#1c1c1c;font-size:1.1rem;line-height:1;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center}
+.vco-gal-prev{left:.6rem}.vco-gal-next{right:.6rem}
+.vco-gal-dots{display:none}
+.vcn-thumbs{display:flex;gap:.5rem;margin-top:.75rem;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.vcn-thumbs::-webkit-scrollbar{display:none}
+.vcn-thumbs button{flex:0 0 auto;width:4.25rem;padding:0;border:1px solid transparent;border-radius:10px;overflow:hidden;background:#f6f6f4;cursor:pointer;opacity:.6;transition:opacity .15s,border-color .15s}
+.vcn-thumbs button[aria-current=true]{opacity:1;border-color:#111}
+.vcn-thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.vcn-thumbs .vcn-vt{position:relative}
+.vcn-thumbs .vcn-vt:after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.vcn-eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--vco-muted);margin-bottom:.7rem}
+.vcn-rate{display:flex;align-items:center;gap:.5rem;font-size:.85rem;margin-top:.8rem;color:var(--vco-muted)}
+.vcn-rate .vco-stars{font-size:.95rem}
+.vcn-price{display:flex;align-items:baseline;gap:.6rem;margin-top:1.1rem}
+.vcn-price b{font-size:1.75rem;font-weight:600;letter-spacing:-.01em}
+.vcn-price small{font-size:.78rem;color:var(--vco-muted)}
+.vcn-box{margin-top:1.4rem;padding-top:1.4rem;border-top:1px solid var(--vco-line)}
+.vcn-sel{display:flex;justify-content:space-between;gap:1rem;font-size:.85rem;margin-bottom:.7rem}
+.vcn-sel b{font-weight:600}
+.vcn-sel span{color:var(--vco-muted)}
+.vcn-sw{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem}
+.vcn-sw button{position:relative;border:1px solid var(--vco-line);border-radius:12px;background:#fff;padding:.35rem .35rem .45rem;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s}
+.vcn-sw button[aria-checked=true]{border-color:#111;box-shadow:0 0 0 1px #111}
+.vcn-sw button[disabled]{opacity:.45;cursor:not-allowed}
+.vcn-sw img{width:100%;aspect-ratio:3/2;object-fit:contain;border-radius:8px;background:#f6f6f4}
+.vcn-sw small{display:block;margin-top:.3rem;font-size:.66rem;line-height:1.2;text-align:center;color:var(--vco-ink)}
+.vcn-buy{display:flex;width:100%;margin-top:1.1rem;min-height:3.4rem;font-size:.86rem}
+.vcn-benefits{list-style:none;margin:1.1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.vcn-benefits li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.35rem;padding:.7rem .4rem;border-radius:12px;background:#f6f6f4;font-size:.7rem;line-height:1.3;color:var(--vco-ink)}
+.vcn-benefits svg{width:1.25rem;height:1.25rem;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.vcn-pay{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem;margin-top:1rem}
+.vcn-pay svg{width:2.3rem;height:auto}
+.vco .vco-uses{margin-top:1rem}
+.vco .vco-lead{font-size:1rem;margin-top:1rem}
+.vco-sec{padding:4.5rem 1.25rem}
+.vco-alt{background:#f6f6f4}
+.vco-wide,.vco-tintimg img,.vco-vimgbox,.vco-ugc img,.vco-team img{border-radius:14px}
+.vco-vimgbox{border:0;background:#f6f6f4}
+.vco-vimgbox img{object-fit:contain}
+.vco-vthumbs button{border-radius:10px}
+.vco-rvrow article{border-radius:14px}
+.vcn-sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:.75rem;padding:.65rem 1rem calc(.65rem + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--vco-line);backdrop-filter:blur(8px);transform:translateY(110%);transition:transform .25s ease}
+.vcn-sticky.is-on{transform:none}
+.vcn-sticky img{width:2.75rem;height:2.75rem;object-fit:contain;border-radius:8px;background:#f6f6f4}
+.vcn-sticky div{flex:1;min-width:0;font-size:.78rem;line-height:1.25}
+.vcn-sticky div b{display:block;font-size:.85rem}
+.vcn-sticky div span{color:var(--vco-muted)}
+.vcn-sticky .vco-btn{min-height:2.9rem;padding:.6rem 1.2rem;font-size:.74rem;white-space:nowrap}
+@media(max-width:749px){
+  .vco .vco-logorow{margin-top:2.5rem;gap:1rem}.vco .vco-logorow a:first-child img{transform:scale(1.7)!important}
+  .vco .vco-vthumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem}.vco .vco-vthumbs button{padding:.15rem;min-width:0}.vco .vco-vthumbs img{width:100%;height:auto;aspect-ratio:10/7}
+  .vco-hero{padding-top:.75rem}
+  .vco-sec{padding:3.5rem 1.25rem}
+}
+@media(min-width:1024px){
+  .vco-hero .vco-grid2{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:3.5rem;align-items:start}
+  .vco-hero .vco-herotext{position:sticky;top:6rem}
+  .vcn-sticky{left:auto;right:1.5rem;bottom:1.5rem;width:26rem;border:1px solid var(--vco-line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+}
+</style>
+<div class="vco" data-vco>
+
+  {%- comment -%} HERO + KAUFBOX {%- endcomment -%}
+  <section id="angebot" class="vco-sec vco-hero">
+    <div class="vco-wrap vco-grid2">
+      <div>
+        {%- assign slide_keys = 'var_big_1|var_big_2|var_big_3|var_big_4|detail_image' | split: '|' -%}
+        <div class="vco-gal" data-vco-gal role="region" aria-roledescription="carousel" aria-label="Velluto Chromo">
+          <div class="vco-gal-track" data-vco-gal-track>
+            {%- assign sn = 0 -%}
+            {%- for k in slide_keys -%}
+              {%- assign simg = section.settings[k] -%}
+              {%- if simg != blank -%}
+                {%- assign alt_txt = 'velluto.chromo.det_alt' | t -%}
+                {%- if k == 'var_big_1' -%}{%- assign alt_txt = 'Velluto Chromo ' | append: cnames[0] -%}{%- elsif k == 'var_big_2' -%}{%- assign alt_txt = 'Velluto Chromo ' | append: cnames[1] -%}{%- elsif k == 'var_big_3' -%}{%- assign alt_txt = 'Velluto Chromo ' | append: cnames[2] -%}{%- elsif k == 'var_big_4' -%}{%- assign alt_txt = 'Velluto Chromo ' | append: cnames[3] -%}{%- endif -%}
+                <figure class="vco-gal-slide" role="group" aria-roledescription="slide">
+                  <img src="{{ simg | image_url: width: 880 }}" srcset="{{ simg | image_url: width: 440 }} 440w, {{ simg | image_url: width: 880 }} 880w, {{ simg | image_url: width: 1320 }} 1320w" sizes="(min-width: 1024px) 620px, 100vw" alt="{{ alt_txt | escape }}" width="880" height="1168"{% if sn == 0 %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+                </figure>
+                {%- assign sn = sn | plus: 1 -%}
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if section.settings.slide_video != blank -%}
+              <figure class="vco-gal-slide" role="group" aria-roledescription="slide" data-vco-gal-video>
+                <video src="{{ section.settings.slide_video }}" muted loop playsinline controls preload="metadata" aria-label="Velluto Chromo"></video>
+              </figure>
+              {%- assign sn = sn | plus: 1 -%}
+            {%- endif -%}
+          </div>
+          {%- if sn > 1 -%}
+          <button type="button" class="vco-gal-btn vco-gal-prev" data-vco-gal-prev aria-label="{{ 'velluto.chromo.ugc_prev' | t | escape }}">&#8592;</button>
+          <button type="button" class="vco-gal-btn vco-gal-next" data-vco-gal-next aria-label="{{ 'velluto.chromo.ugc_next' | t | escape }}">&#8594;</button>
+          <div class="vco-gal-dots" data-vco-gal-dots></div>
+          <div class="vcn-thumbs">
+            {%- assign tn = 0 -%}
+            {%- for k in slide_keys -%}
+              {%- assign simg = section.settings[k] -%}
+              {%- if simg != blank -%}
+                {%- assign tn = tn | plus: 1 -%}
+                <button type="button" data-vcn-thumb aria-current="{% if tn == 1 %}true{% else %}false{% endif %}" aria-label="{{ tn }} / {{ sn }}"><img src="{{ simg | image_url: width: 160 }}" alt="" loading="lazy" width="80" height="106"></button>
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if section.settings.slide_video != blank -%}
+              {%- assign vposter = section.settings.var_big_1 | default: section.settings.detail_image -%}
+              <button type="button" data-vcn-thumb class="vcn-vt" aria-current="false" aria-label="Video"><img src="{{ vposter | image_url: width: 160 }}" alt="" loading="lazy" width="80" height="106" style="filter:brightness(.7)"></button>
+            {%- endif -%}
+          </div>
+          {%- endif -%}
+        </div>
+      </div>
+      <div class="vco-herotext">
+        <p class="vcn-eyebrow">Velluto Chromo</p>
+        <h1 class="vco-h1">{{ 'velluto.chromo.h1' | t }}</h1>
+        <p class="vcn-rate"><span class="vco-stars" aria-hidden="true">★★★★★</span> {{ 'velluto.chromo.rating' | t }}</p>
+        <p class="vcn-price"><b data-vcn-price>{{ p1 }}</b><small>{{ 'product.general.taxes_included' | t }}</small></p>
+        <p class="vco-lead">{{ 'velluto.chromo.intro_reg' | t }}</p>
+        <ul class="vco-uses">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg><span>{{ 'velluto.chromo.use_road' | t }}</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg><span>{{ 'velluto.chromo.use_gravel' | t }}</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-2.4C4 11.5 5 9 7 9c2 0 3 2.5 3 5.2 0 2-1 3.8-3 3.8H4z"/><path d="M20 20v-2.4c0-2.1-1-4.6-3-4.6s-3 2.5-3 5.2c0 2 1 3.8 3 3.8h3z" transform="translate(0 -5)"/></svg><span>{{ 'velluto.chromo.use_running' | t }}</span></li>
+        </ul>
+
+        <div class="vcn-box" data-vcn-box>
+          {%- assign fk1 = 'velluto.chromo.fr_black' | t -%}{%- assign fk2 = 'velluto.chromo.fr_white' | t -%}
+          <p class="vcn-sel"><span>{{ 'velluto.chromo.colour' | t }}: <b data-vcn-name>{{ cnames[0] }}</b></span><span data-vcn-lens>{{ fk1 }} · {{ 'velluto.chromo.ln_1' | t }}</span></p>
+          <div class="vcn-sw" role="radiogroup" aria-label="{{ 'velluto.chromo.colour' | t | escape }}">
+            {%- for pr in prods -%}
+              {%- assign vi = forloop.index0 -%}
+              {%- assign i = forloop.index -%}
+              {%- assign vv = pr.selected_or_first_available_variant -%}
+              {%- assign vimg_key = 'var_img_' | append: i -%}
+              {%- assign vimg = section.settings[vimg_key] -%}
+              {%- assign fr = fk1 -%}{%- if i > 2 -%}{%- assign fr = fk2 -%}{%- endif -%}
+              {%- assign lk = 'velluto.chromo.ln_' | append: i -%}
+              <button type="button" role="radio" data-vcn-swatch data-idx="{{ vi }}" data-vid="{{ vv.id }}" data-name="{{ cnames[vi] | escape }}" data-lens="{{ fr | escape }} · {{ lk | t | escape }}" data-img="{{ vimg | image_url: width: 160 }}" aria-checked="{% if vi == 0 %}true{% else %}false{% endif %}" aria-label="{{ cnames[vi] | escape }}"{% unless vv.available %} disabled{% endunless %}>
+                {%- if vimg != blank -%}<img src="{{ vimg | image_url: width: 240 }}" alt="" loading="lazy" width="120" height="80">{%- endif -%}
+                <small>{{ cnames[vi] }}</small>
+              </button>
+            {%- endfor -%}
+          </div>
+          <button type="button" class="vco-btn vcn-buy" data-vcn-buy data-label="{{ 'velluto.chromo.cta1' | t: price: p1 | escape }}" data-adding="{{ 'velluto.chromo.adding' | t | escape }}" data-err="{{ 'velluto.chromo.err' | t | escape }}">{{ 'velluto.chromo.cta1' | t: price: p1 }}</button>
+          <ul class="vcn-benefits">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 8v4l3 2"/></svg>{{ 'velluto.chromo.li_guarantee' | t }}</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17.5" cy="17.5" r="1.6"/></svg>{{ 'velluto.chromo.li_ship' | t: amount: ship_amt }}</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>{{ 'velluto.chromo.li_pay' | t }}</li>
+          </ul>
+          <div class="vcn-pay">{%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag }}{%- endfor -%}</div>
+          <p class="vco-fine" style="text-align:center">{{ 'velluto.chromo.delivery' | t }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+

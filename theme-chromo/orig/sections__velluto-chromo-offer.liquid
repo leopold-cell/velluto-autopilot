@@ -1,0 +1,393 @@
+{%- comment -%}
+  Velluto Chromo Offer-Page (Port der Lovable-Seite, unter /pages/chromo).
+  Texte: Theme-Locale-Keys velluto.chromo.* (en.default.json), Uebersetzungen ausschliesslich ueber die Shopify Translations API / Translate & Adapt.
+  Warenkorb: JS legt die gewaehlten Varianten per /cart/add.js ab und leitet bei 2 Brillen ueber /discount/<code> in den Checkout.
+  Produkte: die 4 Einzelprodukte velluto-chromo-nero-fumo / -nero-fuoco / -bianco-lago / -bianco-viola (je 1 Variante). Das fruehere Sammelprodukt velluto-chromo ist archiviert und wird nicht mehr gelesen.
+  Rabatt: Code "2x1" = Buy-X-Get-Y auf die 4 Einzelprodukte (1 kaufen, 1 gratis), gueltig bis 30.11.2026.
+  Ablauf: nach end_date blendet das JS Deal-Elemente aus und kauft nur noch 1 Brille.
+  Farbnamen: feste Markennamen (cnames).
+  Hero: Slideshow (Scroll-Snap) mit den vier Farbbildern, dem Produktbild und am Ende dem Video (slide_video). Klick auf eine Farbe in der Angebotsbox springt zum Farbbild. Farbauswahl-Bereich: grosses Bild = Static-Bild der Farbe (var_static_N).
+{%- endcomment -%}
+{%- liquid
+  assign s1 = all_products['velluto-chromo-nero-fumo']
+  assign s2 = all_products['velluto-chromo-nero-fuoco']
+  assign s3 = all_products['velluto-chromo-bianco-lago']
+  assign s4 = all_products['velluto-chromo-bianco-viola']
+  assign vids = s1.selected_or_first_available_variant.id | append: '|' | append: s2.selected_or_first_available_variant.id | append: '|' | append: s3.selected_or_first_available_variant.id | append: '|' | append: s4.selected_or_first_available_variant.id | split: '|'
+  assign v1 = s1.selected_or_first_available_variant
+  assign price_raw = v1.price
+  assign p1 = price_raw | money_without_trailing_zeros
+  assign old2 = price_raw | times: 2 | money_without_trailing_zeros
+  assign ship_amt = 8900 | money_without_trailing_zeros
+  assign endl = 'velluto.chromo.end_label' | t
+  assign pre = 'velluto.chromo.'
+  assign cnames = 'Nero Fumo|Nero Fuoco|Bianco Lago|Bianco Viola' | split: '|'
+-%}
+{{ 'velluto-chromo-offer.css' | asset_url | stylesheet_tag }}
+<style>
+.vco-gal{position:relative}
+.vco-gal-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.vco-gal-track::-webkit-scrollbar{display:none}
+.vco-gal-slide{flex:0 0 100%;scroll-snap-align:start;margin:0}
+.vco-gal-slide img,.vco-gal-slide video{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#f3f3f3}
+.vco-gal-btn{position:absolute;top:50%;transform:translateY(-50%);width:2.75rem;height:2.75rem;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#1c1c1c;font-size:1.2rem;line-height:1;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center}
+.vco-gal-prev{left:.6rem}.vco-gal-next{right:.6rem}
+.vco-gal-dots{display:flex;justify-content:center;gap:.5rem;margin-top:.8rem}
+.vco-gal-dots button{width:.6rem;height:.6rem;padding:0;border:0;border-radius:50%;background:#c9c9c9;cursor:pointer}
+.vco-gal-dots button[aria-current=true]{background:#1c1c1c}
+</style>
+<div class="vco" data-vco data-end="{{ section.settings.end_date }}" data-code="{{ section.settings.discount_code }}">
+
+  <div class="vco-announce vco-deal">{{ 'velluto.chromo.announce' | t: date: endl }}</div>
+
+  {%- comment -%} HERO + OFFER {%- endcomment -%}
+  <section id="angebot" class="vco-sec vco-hero">
+    <div class="vco-wrap vco-grid2">
+      <div>
+        {%- comment -%} Slides: 4 Farbbilder, Produktbild, Video {%- endcomment -%}
+        {%- assign slide_keys = 'var_big_1|var_big_2|var_big_3|var_big_4|detail_image' | split: '|' -%}
+        <div class="vco-gal" data-vco-gal role="region" aria-roledescription="carousel" aria-label="Velluto Chromo">
+          <div class="vco-gal-track" data-vco-gal-track>
+            {%- assign sn = 0 -%}
+            {%- for k in slide_keys -%}
+              {%- assign simg = section.settings[k] -%}
+              {%- if simg != blank -%}
+                {%- assign alt_txt = 'velluto.chromo.det_alt' | t -%}
+                {%- if k == 'var_big_1' -%}{%- assign alt_txt = cnames[0] -%}{%- elsif k == 'var_big_2' -%}{%- assign alt_txt = cnames[1] -%}{%- elsif k == 'var_big_3' -%}{%- assign alt_txt = cnames[2] -%}{%- elsif k == 'var_big_4' -%}{%- assign alt_txt = cnames[3] -%}{%- endif -%}
+                <figure class="vco-gal-slide" role="group" aria-roledescription="slide">
+                  <img src="{{ simg | image_url: width: 880 }}" srcset="{{ simg | image_url: width: 440 }} 440w, {{ simg | image_url: width: 880 }} 880w, {{ simg | image_url: width: 1320 }} 1320w" sizes="(min-width: 1024px) 560px, 100vw" alt="{{ alt_txt | escape }}" width="880" height="1168"{% if sn == 0 %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+                </figure>
+                {%- assign sn = sn | plus: 1 -%}
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if section.settings.slide_video != blank -%}
+              <figure class="vco-gal-slide" role="group" aria-roledescription="slide" data-vco-gal-video>
+                <video src="{{ section.settings.slide_video }}" muted loop playsinline controls preload="metadata" aria-label="Velluto Chromo"></video>
+              </figure>
+              {%- assign sn = sn | plus: 1 -%}
+            {%- endif -%}
+          </div>
+          {%- if sn > 1 -%}
+          <button type="button" class="vco-gal-btn vco-gal-prev" data-vco-gal-prev aria-label="{{ 'velluto.chromo.ugc_prev' | t | escape }}">&#8592;</button>
+          <button type="button" class="vco-gal-btn vco-gal-next" data-vco-gal-next aria-label="{{ 'velluto.chromo.ugc_next' | t | escape }}">&#8594;</button>
+          <div class="vco-gal-dots" data-vco-gal-dots></div>
+          {%- endif -%}
+        </div>
+      </div>
+      <div class="vco-herotext">
+        <h1 class="vco-h1">{{ 'velluto.chromo.h1' | t }}</h1>
+        <ul class="vco-uses">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg><span>{{ 'velluto.chromo.use_road' | t }}</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg><span>{{ 'velluto.chromo.use_gravel' | t }}</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-2.4C4 11.5 5 9 7 9c2 0 3 2.5 3 5.2 0 2-1 3.8-3 3.8H4z"/><path d="M20 20v-2.4c0-2.1-1-4.6-3-4.6s-3 2.5-3 5.2c0 2 1 3.8 3 3.8h3z" transform="translate(0 -5)"/></svg><span>{{ 'velluto.chromo.use_running' | t }}</span></li>
+        </ul>
+        <p class="vco-lead">{{ 'velluto.chromo.intro' | t: price: p1 }}</p>
+        <p class="vco-rate"><span class="vco-stars" aria-hidden="true">★★★★★</span> {{ 'velluto.chromo.rating' | t }}</p>
+        {% render 'velluto-chromo-offerbox', vids: vids, section: section, p1: p1, old2: old2, ship_amt: ship_amt, endl: endl, compact: false %}
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} LOGOS {%- endcomment -%}
+  {%- if section.settings.logo_1 != blank or section.settings.logo_2 != blank or section.settings.logo_3 != blank -%}
+  <section class="vco-sec vco-logos"><div class="vco-wrap">
+    <p class="vco-eyebrow vco-eyebrow--dark vco-center">{{ 'velluto.chromo.logos_h' | t }}</p>
+    <div class="vco-logorow">
+      {%- assign lnames = 'Bikedress München|EnjoyYourBike|Sport 2000' | split: '|' -%}
+      {%- assign lurls = 'https://bikedress.de/|https://www.enjoyyourbike.com/|https://www.sport2000.de/' | split: '|' -%}
+      {%- for i in (1..3) -%}
+        {%- assign lk = 'logo_' | append: i -%}
+        {%- if section.settings[lk] != blank -%}
+          <a href="{{ lurls[forloop.index0] }}" target="_blank" rel="noopener" aria-label="{{ lnames[forloop.index0] }}"><img src="{{ section.settings[lk] | image_url: width: 400 }}" alt="{{ lnames[forloop.index0] }}" loading="lazy" width="200" height="80"{% if forloop.first %} style="transform:scale(2.6)"{% endif %}></a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div></section>
+  {%- endif -%}
+
+  {%- comment -%} METRICS {%- endcomment -%}
+  <section class="vco-sec vco-metrics"><dl class="vco-wrap vco-metrics-grid">
+    {%- for i in (1..4) -%}
+      {%- assign kv = pre | append: 'm' | append: i | append: '_v' -%}
+      {%- assign kl = pre | append: 'm' | append: i | append: '_l' -%}
+      {%- if i == 1 -%}{%- assign kv = 'velluto.trust_bar.sold_value' -%}{%- assign kl = 'velluto.trust_bar.sold_label' -%}{%- endif -%}
+      {%- if i == 2 -%}{%- assign kv = 'velluto.trust_bar.recommend_value' -%}{%- assign kl = 'velluto.trust_bar.recommend_label' -%}{%- endif -%}
+      <div><dd>{{ kv | t }}</dd><dt>{{ kl | t }}</dt></div>
+    {%- endfor -%}
+  </dl></section>
+
+  {%- comment -%} SITUATIONS {%- endcomment -%}
+  <section class="vco-sec vco-alt"><div class="vco-wrap">
+    <h2 class="vco-h2">{{ 'velluto.chromo.sit_h2' | t }}</h2>
+    <div class="vco-grid3">
+      {%- for i in (1..3) -%}
+        {%- assign kt = pre | append: 's' | append: i | append: '_t' -%}
+        {%- assign kd = pre | append: 's' | append: i | append: '_d' -%}
+        <div><h3>{{ kt | t }}</h3><p>{{ kd | t }}</p></div>
+      {%- endfor -%}
+    </div>
+  </div></section>
+
+  {%- comment -%} DETAILS + TINT {%- endcomment -%}
+  <section class="vco-sec"><div class="vco-wrap">
+    <p class="vco-eyebrow">{{ 'velluto.chromo.det_eyebrow' | t }}</p>
+    <h2 class="vco-h2 vco-h2--xl">{{ 'velluto.chromo.det_h2' | t }}</h2>
+    {%- if section.settings.detail_image != blank -%}
+      <img class="vco-wide" src="{{ section.settings.detail_image | image_url: width: 1400 }}" srcset="{{ section.settings.detail_image | image_url: width: 700 }} 700w, {{ section.settings.detail_image | image_url: width: 1400 }} 1400w, {{ section.settings.detail_image | image_url: width: 2000 }} 2000w" sizes="(min-width: 1200px) 1152px, 100vw" alt="{{ 'velluto.chromo.det_alt' | t | escape }}" loading="lazy" width="1400" height="700">
+    {%- endif -%}
+    <div class="vco-grid3 vco-feats">
+      {%- for i in (1..3) -%}
+        {%- assign kt = pre | append: 'f' | append: i | append: '_t' -%}
+        {%- assign kd = pre | append: 'f' | append: i | append: '_d' -%}
+        <div><h3>{{ kt | t }}</h3><p>{{ kd | t }}</p></div>
+      {%- endfor -%}
+    </div>
+    <div class="vco-tint" data-vco-tint>
+      <h3 class="vco-h2">{{ 'velluto.chromo.tint_h3' | t }}</h3>
+      <p class="vco-muted vco-max">{{ 'velluto.chromo.tint_p' | t }}</p>
+      {%- if section.settings.tint_image != blank -%}
+        <div class="vco-tintimg"><img data-vco-tint-img src="{{ section.settings.tint_image | image_url: width: 1400 }}" alt="{{ 'velluto.chromo.tint_alt' | t | escape }}" loading="lazy" width="1400" height="788"></div>
+      {%- endif -%}
+      <div class="vco-tintctl">
+        <p class="vco-tintnow" aria-live="polite" data-vco-tint-now></p>
+        <label class="vco-tintlab" for="vco-tint"><span>{{ 'velluto.chromo.tint_lo' | t }}</span><span>{{ 'velluto.chromo.tint_hi' | t }}</span></label>
+        <input id="vco-tint" type="range" min="0" max="100" value="0" data-vco-tint-range aria-label="{{ 'velluto.chromo.tint_aria' | t | escape }}">
+        <div class="vco-tintbtns">
+          {%- for i in (0..3) -%}
+            {%- assign kl = pre | append: 't' | append: i | append: '_l' -%}
+            {%- assign kn = pre | append: 't' | append: i | append: '_n' -%}
+            <button type="button" data-vco-tint-step="{{ i }}" data-label="{{ kl | t | escape }}" data-note="{{ kn | t | escape }}">S{{ i }}</button>
+          {%- endfor -%}
+        </div>
+        <p class="vco-fine">{{ 'velluto.chromo.tint_disc' | t }}</p>
+      </div>
+    </div>
+    <p class="vco-cta-row" style="text-align:center"><a class="vco-btn" href="#angebot" data-vco-scroll>{{ 'velluto.chromo.cta2' | t: price: p1 }}</a></p>
+  </div></section>
+
+  {%- comment -%} VARIANTS {%- endcomment -%}
+  <section class="vco-sec" id="varianten"><div class="vco-wrap vco-grid2 vco-vshow" data-vco-vshow>
+    <div>
+      {%- assign vbig1 = section.settings.var_static_1 | default: section.settings.var_big_1 | default: section.settings.var_img_1 -%}
+      <div class="vco-vimgbox"><img data-vco-vimg src="{{ vbig1 | image_url: width: 900 }}" alt="{{ cnames[0] | escape }}" width="880" height="1168" style="aspect-ratio:3/4"></div>
+      <p class="vco-vname vco-muted" data-vco-vname>{{ cnames[0] }}</p>
+    </div>
+    <div>
+      <p class="vco-eyebrow vco-eyebrow--dark">{{ 'velluto.chromo.var_eyebrow' | t }}</p>
+      <h2 class="vco-h2">{{ 'velluto.chromo.var_h2' | t }}</h2>
+      <div class="vco-vthumbs" role="radiogroup">
+        {%- for i in (1..4) -%}
+          {%- assign vi = forloop.index0 -%}
+          {%- assign vimg_key = 'var_img_' | append: i -%}
+          {%- assign vimg = section.settings[vimg_key] -%}
+          {%- assign vbig_key = 'var_big_' | append: i -%}
+          {%- assign vstat_key = 'var_static_' | append: i -%}
+          {%- assign vbig = section.settings[vstat_key] | default: section.settings[vbig_key] | default: vimg -%}
+          {%- assign fk = 'velluto.chromo.fr_black' -%}
+          {%- if i > 2 -%}{%- assign fk = 'velluto.chromo.fr_white' -%}{%- endif -%}
+          {%- assign lk = 'velluto.chromo.ln_' | append: i -%}
+          <button type="button" role="radio" aria-checked="{% if i == 1 %}true{% else %}false{% endif %}" data-vco-vthumb data-img="{{ vbig | image_url: width: 900 }}" data-name="{{ cnames[vi] | escape }}" data-frame="{{ fk | t | escape }}" data-lens="{{ lk | t | escape }}" data-cat="{% if i == 3 %}S0–S2{% else %}S0–S3{% endif %}" aria-label="{{ cnames[vi] | escape }}">
+            <img src="{{ vimg | image_url: width: 240 }}" alt="" loading="lazy" width="80" height="56">
+          </button>
+        {%- endfor -%}
+      </div>
+      <dl class="vco-vdl">
+        <div><dt>{{ 'velluto.chromo.var_frame' | t }}</dt><dd data-vco-vframe></dd></div>
+        <div><dt>{{ 'velluto.chromo.var_lens' | t }}</dt><dd data-vco-vlens></dd></div>
+        <div><dt>{{ 'velluto.chromo.var_cat' | t }}</dt><dd data-vco-vcat></dd></div>
+      </dl>
+      <p><a class="vco-btn" href="#angebot" data-vco-scroll>{{ 'velluto.chromo.var_cta' | t }}</a></p>
+      <p class="vco-muted vco-small">{{ 'velluto.chromo.var_note' | t }}</p>
+    </div>
+  </div></section>
+
+  {%- comment -%} TIMELINE {%- endcomment -%}
+  <section class="vco-sec vco-alt"><div class="vco-wrap">
+    <div class="vco-center">
+      <p class="vco-eyebrow vco-eyebrow--dark">{{ 'velluto.chromo.tl_eyebrow' | t }}</p>
+      <h2 class="vco-h2 vco-h2--xl">{{ 'velluto.chromo.tl_h2a' | t }} <b>{{ 'velluto.chromo.tl_h2b' | t }}</b></h2>
+    </div>
+    <ol class="vco-tl">
+      {%- for i in (1..4) -%}
+        {%- assign kk = pre | append: 'tl' | append: i | append: '_k' -%}
+        {%- assign kd = pre | append: 'tl' | append: i | append: '_d' -%}
+        <li><span class="vco-tlk{% if i == 1 %} is-first{% endif %}">{{ kk | t }}</span><p>{{ kd | t }}</p></li>
+      {%- endfor -%}
+    </ol>
+  </div></section>
+
+  {%- comment -%} REVIEWS {%- endcomment -%}
+  <section class="vco-sec"><div class="vco-wrap">
+    <div class="vco-rvhead"><h2 class="vco-h2">{{ 'velluto.chromo.rv_h2' | t }}</h2><p class="vco-small">{{ 'velluto.chromo.rv_rating' | t }}</p></div>
+    <div class="vco-rvrow">
+      {%- assign rnames = 'Kenzo Droux|Rick Keijzer|Vera|Luigi Arciero|Nora Stegmann|Joni|Giovanni Esposito' | split: '|' -%}
+      {%- for i in (1..7) -%}
+        {%- assign kr = pre | append: 'rv' | append: i -%}
+        <article><p class="vco-rvn">{{ rnames[forloop.index0] }}</p><p class="vco-stars" aria-hidden="true">★★★★★</p><p class="vco-muted vco-small">„{{ kr | t }}“</p></article>
+      {%- endfor -%}
+    </div>
+    <p class="vco-fine">{{ 'velluto.chromo.rv_note' | t }}</p>
+  </div></section>
+
+  {%- comment -%} UGC (nur sichtbar, wenn Bilder gesetzt) {%- endcomment -%}
+  {%- assign has_ugc = false -%}
+  {%- for i in (1..6) -%}{%- assign uk = 'ugc_' | append: i -%}{%- if section.settings[uk] != blank -%}{%- assign has_ugc = true -%}{%- endif -%}{%- endfor -%}
+  {%- if has_ugc or section.settings.team_image != blank -%}
+  <section class="vco-sec vco-alt"><div class="vco-wrap">
+    <div class="vco-ugchead"><div><p class="vco-eyebrow vco-eyebrow--dark">{{ 'velluto.chromo.ugc_eyebrow' | t }}</p><h2 class="vco-h2 vco-h2--xl">{{ 'velluto.chromo.ugc_h2' | t }}</h2></div><p class="vco-muted vco-small vco-max">{{ 'velluto.chromo.ugc_p' | t }}</p></div>
+    {%- if has_ugc -%}
+    <div class="vco-ugcbar"><span class="vco-eyebrow vco-eyebrow--dark" data-vco-ugc-count></span><span><button type="button" data-vco-ugc-prev aria-label="{{ 'velluto.chromo.ugc_prev' | t | escape }}">←</button><button type="button" data-vco-ugc-next aria-label="{{ 'velluto.chromo.ugc_next' | t | escape }}">→</button></span></div>
+    <div class="vco-ugc" data-vco-ugc>
+      {%- for i in (1..6) -%}
+        {%- assign uk = 'ugc_' | append: i -%}{%- assign un = 'ugc_name_' | append: i -%}
+        {%- if section.settings[uk] != blank -%}
+          <figure><img src="{{ section.settings[uk] | image_url: width: 768 }}" alt="{{ 'velluto.chromo.ugc_alt' | t | escape }} – {{ section.settings[un] | escape }}" loading="lazy" width="768" height="1024"><figcaption>{{ section.settings[un] }}</figcaption></figure>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    {%- endif -%}
+    {%- if section.settings.team_image != blank -%}
+    <div class="vco-grid2 vco-team">
+      <img src="{{ section.settings.team_image | image_url: width: 1000 }}" alt="Volharding Cycling Team" loading="lazy" width="1000" height="625">
+      <div><p class="vco-badge">{{ 'velluto.chromo.team_badge' | t }}</p><blockquote>{{ 'velluto.chromo.team_quote' | t }}</blockquote></div>
+    </div>
+    {%- endif -%}
+  </div></section>
+  {%- endif -%}
+
+  {%- comment -%} COMPARISON {%- endcomment -%}
+  <section class="vco-sec vco-alt"><div class="vco-wrap vco-cmp">
+    <div>
+      <p class="vco-eyebrow vco-eyebrow--dark">{{ 'velluto.chromo.cmp_eyebrow' | t }}</p>
+      <h2 class="vco-h2 vco-h2--xl">{{ 'velluto.chromo.cmp_h2a' | t }} <b>{{ 'velluto.chromo.cmp_h2b' | t }}</b></h2>
+      <p class="vco-muted vco-max">{{ 'velluto.chromo.cmp_p' | t }}</p>
+    </div>
+    <div class="vco-tablewrap"><table>
+      <thead><tr><th></th><th class="is-us">Velluto Chromo</th><th>{{ 'velluto.chromo.cmp_c1' | t }}</th><th>{{ 'velluto.chromo.cmp_c2' | t }}</th></tr></thead>
+      <tbody>
+        {%- assign yes = 'velluto.chromo.yes' | t -%}{%- assign no = 'velluto.chromo.no' | t -%}
+        {%- assign mdl = 'velluto.chromo.cmp_model' | t -%}{%- assign brd = 'velluto.chromo.cmp_brand' | t -%}
+        <tr><td>{{ 'velluto.chromo.cmp_r1' | t }}</td><td class="is-us">✓ <span class="vco-sr">{{ yes }}</span></td><td>✗ <span class="vco-sr">{{ no }}</span></td><td>{{ mdl }}</td></tr>
+        <tr><td>{{ 'velluto.chromo.cmp_r2' | t }}</td><td class="is-us">✓ <span class="vco-sr">{{ yes }}</span></td><td>{{ mdl }}</td><td>✓ <span class="vco-sr">{{ yes }}</span></td></tr>
+        <tr><td>{{ 'velluto.chromo.cmp_r3' | t }}</td><td class="is-us">✓ <span class="vco-sr">{{ yes }}</span></td><td>✗ <span class="vco-sr">{{ no }}</span></td><td>✓ <span class="vco-sr">{{ yes }}</span></td></tr>
+        <tr><td>{{ 'velluto.chromo.cmp_r4' | t }}</td><td class="is-us">{{ 'velluto.chromo.cmp_25' | t }}</td><td>{{ mdl }}</td><td>{{ mdl }}</td></tr>
+        <tr><td>{{ 'velluto.chromo.cmp_r5' | t }}</td><td class="is-us">✓ <span class="vco-sr">{{ yes }}</span></td><td>✗ <span class="vco-sr">{{ no }}</span></td><td>{{ brd }}</td></tr>
+        <tr><td>{{ 'velluto.chromo.cmp_r6' | t }}</td><td class="is-us">✓ <span class="vco-sr">{{ yes }}</span></td><td>✗ <span class="vco-sr">{{ no }}</span></td><td>✗ <span class="vco-sr">{{ no }}</span></td></tr>
+        <tr><td>{{ 'velluto.chromo.cmp_r7' | t }}</td><td class="is-us">{{ p1 }}</td><td>{{ mdl }}</td><td>{{ mdl }}</td></tr>
+      </tbody>
+    </table></div>
+  </div></section>
+
+  {%- comment -%} IN THE BOX {%- endcomment -%}
+  <section class="vco-sec vco-alt"><div class="vco-wrap vco-center vco-boxsec">
+    <h2 class="vco-h2">{{ 'velluto.chromo.box_h2' | t }}</h2>
+    <ul class="vco-boxlist"><li>✓ {{ 'velluto.chromo.box1' | t }}</li><li>✓ {{ 'velluto.chromo.box2' | t }}</li></ul>
+    <p><a class="vco-btn" href="#angebot" data-vco-scroll>{{ 'velluto.chromo.cta2' | t: price: p1 }}</a></p>
+  </div></section>
+
+  {%- comment -%} FAQ {%- endcomment -%}
+  <section class="vco-sec"><div class="vco-wrap">
+    <h2 class="vco-h2 vco-center">{{ 'velluto.chromo.faq_h2' | t }}</h2>
+    <div class="vco-faq">
+      {%- for i in (1..8) -%}
+        {%- assign kq = pre | append: 'q' | append: i -%}{%- assign ka = pre | append: 'a' | append: i -%}
+        <details><summary>{{ kq | t }}<span aria-hidden="true">+</span></summary><p>{{ ka | t: price: p1, old: old2, date: endl }}</p></details>
+      {%- endfor -%}
+    </div>
+  </div></section>
+
+  {%- comment -%} STICKY MOBILE CTA {%- endcomment -%}
+  <div class="vco-sticky vco-deal" data-vco-sticky>
+    <div><small>{{ 'velluto.chromo.stk_ends' | t }}</small><span data-vco-count-compact>--:--:--:--</span></div>
+    <a class="vco-btn" href="#angebot" data-vco-scroll>{{ 'velluto.chromo.stk_cta' | t: price: p1 }}</a>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Velluto Chromo",
+  "brand": { "@type": "Brand", "name": "Velluto" },
+  "description": {{ 'velluto.chromo.seo_desc' | t: price: p1 | json }},
+  "image": {{ section.settings.detail_image | image_url: width: 1200 | json }},
+  "offers": { "@type": "Offer", "price": {{ price_raw | divided_by: 100.0 | json }}, "priceCurrency": {{ cart.currency.iso_code | json }}, "availability": "https://schema.org/InStock", "url": {{ shop.url | append: page.url | json }} }
+}
+</script>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+{%- for i in (1..8) -%}
+  {%- assign kq = pre | append: 'q' | append: i -%}{%- assign ka = pre | append: 'a' | append: i -%}
+  { "@type": "Question", "name": {{ kq | t | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ ka | t: price: p1, old: old2, date: endl | json }} } }{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+] }
+</script>
+<script>
+(function(){
+  var g=document.querySelector('[data-vco-gal]'); if(!g) return;
+  var tr=g.querySelector('[data-vco-gal-track]'), sl=tr.children, n=sl.length;
+  var dots=g.querySelector('[data-vco-gal-dots]'), prev=g.querySelector('[data-vco-gal-prev]'), next=g.querySelector('[data-vco-gal-next]');
+  if(n<2) return;
+  var cur=0, db=[];
+  function vids(){ return tr.querySelectorAll('video'); }
+  function go(i){ i=(i+n)%n; tr.scrollTo({left:i*tr.clientWidth,behavior:'smooth'}); }
+  function mark(i){
+    cur=i;
+    db.forEach(function(b,k){ if(k===i) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current'); });
+    vids().forEach(function(v){
+      var onSlide = sl[i] && sl[i].contains(v);
+      if(onSlide){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else { v.pause(); }
+    });
+  }
+  for(var i=0;i<n;i++){ (function(k){ var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label',(k+1)+' / '+n); b.addEventListener('click',function(){go(k);}); dots.appendChild(b); db.push(b); })(i); }
+  mark(0);
+  tr.addEventListener('scroll',function(){ var i=Math.round(tr.scrollLeft/tr.clientWidth); if(i!==cur) mark(i); },{passive:true});
+  prev.addEventListener('click',function(){ go(cur-1); });
+  next.addEventListener('click',function(){ go(cur+1); });
+  /* Klick auf eine Farbe in der Angebotsbox: Slideshow springt zum passenden Farbbild (Slide 1-4) */
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('.vco-pick4 button'); if(!b) return;
+    var all=b.parentNode.children, k=Array.prototype.indexOf.call(all,b);
+    if(k>=0 && k<4 && k<n){ go(k); }
+  });
+})();
+</script>
+<script src="{{ 'velluto-chromo-offer.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Velluto Chromo Offer",
+  "settings": [
+    { "type": "text", "id": "end_date", "label": "Angebotsende (ISO)", "default": "2026-11-30T23:59:59+01:00" },
+    { "type": "text", "id": "discount_code", "label": "Rabattcode (2 Brillen)", "default": "2x1" },
+    { "type": "text", "id": "slide_video", "label": "Video-URL (mp4) als letzter Slide der Slideshow" },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero-Bild (Fallback)" },
+    { "type": "image_picker", "id": "box_image", "label": "Deal-Grafik 2x1 (aktuell nicht verwendet)" },
+    { "type": "image_picker", "id": "detail_image", "label": "Produktbild breit (Slide 5)" },
+    { "type": "image_picker", "id": "tint_image", "label": "Toenungs-Demo-Bild" },
+    { "type": "image_picker", "id": "var_img_1", "label": "Thumbnail Farbe 1 (Nero Fumo)" },
+    { "type": "image_picker", "id": "var_img_2", "label": "Thumbnail Farbe 2 (Nero Fuoco)" },
+    { "type": "image_picker", "id": "var_img_3", "label": "Thumbnail Farbe 3 (Bianco Lago)" },
+    { "type": "image_picker", "id": "var_img_4", "label": "Thumbnail Farbe 4 (Bianco Viola)" },
+    { "type": "image_picker", "id": "var_big_1", "label": "Slideshow Farbe 1 (Nero Fumo)" },
+    { "type": "image_picker", "id": "var_big_2", "label": "Slideshow Farbe 2 (Nero Fuoco)" },
+    { "type": "image_picker", "id": "var_big_3", "label": "Slideshow Farbe 3 (Bianco Lago)" },
+    { "type": "image_picker", "id": "var_big_4", "label": "Slideshow Farbe 4 (Bianco Viola)" },
+    { "type": "image_picker", "id": "var_static_1", "label": "Farbauswahl gross, Static Farbe 1 (Nero Fumo)" },
+    { "type": "image_picker", "id": "var_static_2", "label": "Farbauswahl gross, Static Farbe 2 (Nero Fuoco)" },
+    { "type": "image_picker", "id": "var_static_3", "label": "Farbauswahl gross, Static Farbe 3 (Bianco Lago)" },
+    { "type": "image_picker", "id": "var_static_4", "label": "Farbauswahl gross, Static Farbe 4 (Bianco Viola)" },
+    { "type": "image_picker", "id": "logo_1", "label": "Logo 1 (Bikedress)" },
+    { "type": "image_picker", "id": "logo_2", "label": "Logo 2 (EnjoyYourBike)" },
+    { "type": "image_picker", "id": "logo_3", "label": "Logo 3 (Sport 2000)" },
+    { "type": "image_picker", "id": "team_image", "label": "Teamfoto Volharding (optional)" },
+    { "type": "image_picker", "id": "ugc_1", "label": "UGC 1 (optional)" }, { "type": "text", "id": "ugc_name_1", "label": "UGC 1 Name", "default": "Clara L." },
+    { "type": "image_picker", "id": "ugc_2", "label": "UGC 2 (optional)" }, { "type": "text", "id": "ugc_name_2", "label": "UGC 2 Name", "default": "Simona B." },
+    { "type": "image_picker", "id": "ugc_3", "label": "UGC 3 (optional)" }, { "type": "text", "id": "ugc_name_3", "label": "UGC 3 Name", "default": "Erik S." },
+    { "type": "image_picker", "id": "ugc_4", "label": "UGC 4 (optional)" }, { "type": "text", "id": "ugc_name_4", "label": "UGC 4 Name", "default": "Simon D." },
+    { "type": "image_picker", "id": "ugc_5", "label": "UGC 5 (optional)" }, { "type": "text", "id": "ugc_name_5", "label": "UGC 5 Name", "default": "Betty L." },
+    { "type": "image_picker", "id": "ugc_6", "label": "UGC 6 (optional)" }, { "type": "text", "id": "ugc_name_6", "label": "UGC 6 Name", "default": "Lisa M." }
+  ],
+  "presets": [ { "name": "Velluto Chromo Offer" } ]
+}
+{% endschema %}

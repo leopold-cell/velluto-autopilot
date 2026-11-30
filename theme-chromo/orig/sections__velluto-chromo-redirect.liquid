@@ -1,0 +1,17 @@
+{%- comment -%}
+  Die alte Chromo-PDP ist durch /pages/chromo ersetzt. Das Produkt bleibt im Online Store veroeffentlicht (die Seite liest Preise/Varianten daraus),
+  daher greift eine normale URL-Weiterleitung nicht. Dieses Template leitet per Meta-Refresh + JS weiter und setzt den Canonical auf die neue Seite.
+  Sprache: routes.root_url ist je nach Sprache "/" oder "/de" (ohne Schraegstrich am Ende), daher wird der Schraegstrich vor dem Anhaengen normalisiert.
+{%- endcomment -%}
+{%- assign base = routes.root_url | append: '/' | replace: '//', '/' -%}
+{%- assign target = base | append: 'pages/chromo' -%}
+{%- assign canon = shop.url | append: target -%}
+<link rel="canonical" href="{{ canon }}">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="refresh" content="0; url={{ target }}">
+<script>location.replace({{ target | json }} + location.search + location.hash);</script>
+<noscript><p style="padding:4rem 1.25rem;text-align:center"><a href="{{ target }}">Velluto Chromo</a></p></noscript>
+
+{% schema %}
+{ "name": "Chromo Redirect", "settings": [] }
+{% endschema %}

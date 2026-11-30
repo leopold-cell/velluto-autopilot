@@ -1,0 +1,59 @@
+{%- comment -%} Angebotsbox der Chromo-Offer-Page. Parameter: vids (Array der 4 Varianten-IDs der Einzelprodukte), section, p1, old2, ship_amt, endl, compact. Farbnamen sind feste Markennamen (nicht uebersetzt). Der <style>-Block setzt die H1 auf die Schrift der Homepage-Hero-Ueberschrift (Inter, normal, 39px), gibt der Partner-Logoleiste Platz, damit das vergroesserte Logo 1 (transform:scale) die Ueberschrift "Partner & Haendler" nicht ueberdeckt, und zeigt die 4 Farb-Thumbnails auf Mobile in einer Zeile. {%- endcomment -%}
+<style>.vco .vco-h1{font-family:Inter,sans-serif;font-weight:400;font-size:clamp(1.9rem,3.2vw,2.44rem);line-height:1.2;letter-spacing:0;text-transform:none}
+.vco .vco-logos{overflow:hidden}
+.vco .vco-logos .vco-eyebrow{position:relative;z-index:2}
+.vco .vco-logorow{margin-top:3.5rem;margin-bottom:1rem}
+@media(max-width:749px){.vco .vco-logorow{margin-top:2.5rem;gap:1rem}.vco .vco-logorow a:first-child img{transform:scale(1.7)!important}
+.vco .vco-vthumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:.45rem}.vco .vco-vthumbs button{padding:.15rem;min-width:0}.vco .vco-vthumbs img{width:100%;height:auto;aspect-ratio:10/7}}</style>
+{%- assign pre = 'velluto.chromo.' -%}
+{%- assign cnames = 'Nero Fumo|Nero Fuoco|Bianco Lago|Bianco Viola' | split: '|' -%}
+<div class="vco-box" data-vco-box data-bundle="2">
+  <div class="vco-packs" role="radiogroup" aria-label="{{ 'velluto.chromo.pack' | t | escape }}">
+    <button type="button" role="radio" aria-checked="false" class="vco-pack" data-vco-pack="1"><span>{{ 'velluto.chromo.one' | t }}</span><b>{{ p1 }}</b></button>
+    <button type="button" role="radio" aria-checked="true" class="vco-pack vco-pack--deal is-on" data-vco-pack="2">
+      <span class="vco-packbadge">{{ 'velluto.chromo.deal_badge' | t: save: p1 }}</span>
+      <span>{{ 'velluto.chromo.two' | t }}</span>
+      <span><s>{{ old2 }}</s> <b>{{ p1 }}</b></span>
+    </button>
+  </div>
+  <div class="vco-pickers">
+    {%- for n in (1..2) -%}
+      {%- assign pk = pre | append: 'pick' | append: n -%}
+      <fieldset data-vco-picker="{{ n }}"{% if n == 2 %} data-vco-picker2{% endif %}>
+        <legend>{{ pk | t }}</legend>
+        <div class="vco-pick4">
+          {%- for i in (1..4) -%}
+            {%- assign vi = forloop.index0 -%}
+            {%- assign vimg_key = 'var_img_' | append: i -%}
+            {%- assign vimg = section.settings[vimg_key] -%}
+            {%- assign sel = false -%}
+            {%- if n == 1 and i == 1 -%}{%- assign sel = true -%}{%- endif -%}
+            {%- if n == 2 and i == 3 -%}{%- assign sel = true -%}{%- endif -%}
+            <button type="button" aria-pressed="{{ sel }}" class="{% if sel %}is-on{% endif %}" data-vid="{{ vids[vi] }}" aria-label="{{ cnames[vi] | escape }}">
+              {%- if vimg != blank -%}<img src="{{ vimg | image_url: width: 240 }}" alt="" loading="lazy" width="120" height="80">{%- endif -%}
+              <small>{{ cnames[vi] }}</small>
+            </button>
+          {%- endfor -%}
+        </div>
+      </fieldset>
+    {%- endfor -%}
+  </div>
+  <button type="button" class="vco-btn vco-btn--block" data-vco-buy data-label2="{{ 'velluto.chromo.cta2' | t: price: p1 | escape }}" data-label1="{{ 'velluto.chromo.cta1' | t: price: p1 | escape }}" data-adding="{{ 'velluto.chromo.adding' | t | escape }}" data-err="{{ 'velluto.chromo.err' | t | escape }}">{{ 'velluto.chromo.cta2' | t: price: p1 }}</button>
+  <p class="vco-codenote vco-deal" data-vco-codenote>{{ 'velluto.chromo.code_note' | t }}</p>
+  {%- unless compact -%}
+  <ul class="vco-benefits">
+    <li>{{ 'velluto.chromo.li_guarantee' | t }}</li>
+    <li>{{ 'velluto.chromo.li_ship' | t: amount: ship_amt }}</li>
+    <li>{{ 'velluto.chromo.li_pay' | t }}</li>
+  </ul>
+  <div class="vco-cdrow vco-deal"><span>{{ 'velluto.chromo.ends_in' | t }}</span>
+    <div class="vco-cd" data-vco-count aria-live="off">
+      <div><b data-cd="d">--</b><small>{{ 'velluto.chromo.cd_d' | t }}</small></div>
+      <div><b data-cd="h">--</b><small>{{ 'velluto.chromo.cd_h' | t }}</small></div>
+      <div><b data-cd="m">--</b><small>{{ 'velluto.chromo.cd_m' | t }}</small></div>
+      <div><b data-cd="s">--</b><small>{{ 'velluto.chromo.cd_s' | t }}</small></div>
+    </div>
+  </div>
+  <p class="vco-fine">{{ 'velluto.chromo.delivery' | t }}</p>
+  {%- endunless -%}
+</div>

@@ -1,0 +1,40 @@
+{%- comment -%}
+  Chromo-PDP: photochrome Toenung als eigenstaendiger Block direkt unter dem Preis.
+  Anlass: In der Farb-Umfrage (07.08.2026) fragte ein Besucher auf der Chromo-Seite
+  nach einer "photochromatischen Variante" -> der Kern-USP wurde in der kleinen
+  USP-Kachel ueberlesen. Dieser Block macht ihn unuebersehbar und beantwortet
+  nebenbei die zweithaeufigste Frage der Umfrage ("ist ein Wechselglas dabei?").
+  Selbst-gated: nur Chromo, nur Pre-Order-Templates -> auf allen anderen PDPs unsichtbar.
+{%- endcomment -%}
+{%- if product.template_suffix contains 'pre-order' and product.handle contains 'chromo' -%}
+{%- liquid
+  assign t_label = 'Photochromic lens'
+  assign t_title = 'The tint adapts while you ride'
+  assign t_from = 'Clear'
+  assign t_from_sub = 'Overcast & dusk'
+  assign t_to = 'Fully mirrored'
+  assign t_to_sub = 'Bright sun'
+  assign t_note = 'One pair for every condition — no lens swap needed.'
+-%}
+{%- style -%}
+  .vphc{ border:1px solid #111; background:#fff; padding:.9rem .95rem 1rem; margin:.6rem 0 .25rem; display:flex; flex-direction:column; gap:.6rem; }
+  .vphc-label{ font-size:.6rem; font-weight:700; letter-spacing:.11em; text-transform:uppercase; color:#fff; background:#111; padding:.22em .5em; align-self:flex-start; }
+  .vphc-title{ margin:0; font-size:.95rem; font-weight:700; letter-spacing:-.01em; line-height:1.3; color:#111; }
+  .vphc-bar{ height:14px; border:1px solid #111; background:linear-gradient(90deg,#f2f0ec 0%,#dfe3e6 22%,#9aa7b2 48%,#4a5866 74%,#1b2430 100%); }
+  .vphc-ends{ display:flex; justify-content:space-between; gap:1rem; }
+  .vphc-ends span{ display:flex; flex-direction:column; gap:.1rem; font-size:.68rem; line-height:1.3; color:#666; letter-spacing:.02em; }
+  .vphc-ends .vphc-r{ text-align:right; }
+  .vphc-ends b{ font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#111; }
+  .vphc-note{ margin:0; padding-top:.55rem; border-top:1px solid #e4e1dc; font-size:.78rem; line-height:1.45; color:#555; }
+{%- endstyle -%}
+<div class="vphc">
+  <span class="vphc-label">{{ t_label }}</span>
+  <p class="vphc-title">{{ t_title }}</p>
+  <div class="vphc-bar" role="img" aria-label="{{ t_from }} to {{ t_to }}"></div>
+  <div class="vphc-ends">
+    <span><b>{{ t_from }}</b>{{ t_from_sub }}</span>
+    <span class="vphc-r"><b>{{ t_to }}</b>{{ t_to_sub }}</span>
+  </div>
+  <p class="vphc-note">{{ t_note }}</p>
+</div>
+{%- endif -%}

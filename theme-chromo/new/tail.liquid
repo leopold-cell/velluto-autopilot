@@ -1,0 +1,27 @@
+  {%- comment -%} IN THE BOX {%- endcomment -%}
+  <section class="vco-sec vco-alt"><div class="vco-wrap vco-center vco-boxsec">
+    <h2 class="vco-h2">{{ 'velluto.chromo.box_h2' | t }}</h2>
+    <ul class="vco-boxlist"><li>✓ {{ 'velluto.chromo.box_one' | t }}</li><li>✓ {{ 'velluto.chromo.box2' | t }}</li></ul>
+    <p><a class="vco-btn" href="#angebot" data-vco-scroll>{{ 'velluto.chromo.cta1' | t: price: p1 }}</a></p>
+  </div></section>
+
+  {%- comment -%} FAQ (Frage 2 zum 2-für-1-Angebot entfällt) {%- endcomment -%}
+  <section class="vco-sec"><div class="vco-wrap">
+    <h2 class="vco-h2 vco-center">{{ 'velluto.chromo.faq_h2' | t }}</h2>
+    <div class="vco-faq">
+      {%- for i in (1..8) -%}
+        {%- if i == 2 -%}{%- continue -%}{%- endif -%}
+        {%- assign kq = pre | append: 'q' | append: i -%}{%- assign ka = pre | append: 'a' | append: i -%}
+        <details><summary>{{ kq | t }}<span aria-hidden="true">+</span></summary><p>{{ ka | t: price: p1, old: old2, date: endl }}</p></details>
+      {%- endfor -%}
+    </div>
+  </div></section>
+
+  {%- comment -%} STICKY KAUFLEISTE (erscheint, wenn der Kauf-Button aus dem Bild ist) {%- endcomment -%}
+  <div class="vcn-sticky" data-vcn-sticky aria-hidden="true">
+    <img data-vcn-sticky-img src="{{ section.settings.var_img_1 | image_url: width: 160 }}" alt="" width="44" height="44" loading="lazy">
+    <div><b>Velluto Chromo</b><span data-vcn-sticky-name>{{ cnames[0] }}</span> · <span>{{ p1 }}</span></div>
+    <button type="button" class="vco-btn" data-vcn-sticky-buy tabindex="-1">{{ 'velluto.chromo.cta1' | t: price: p1 }}</button>
+  </div>
+</div>
+
