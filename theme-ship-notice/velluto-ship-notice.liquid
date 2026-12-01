@@ -5,6 +5,7 @@
   (Warenkorb-Seite und Warenkorb-Drawer). Der Button bleibt aktiv (z. B. Urlauber, die nach Hause bestellen).
   Test: ?vl_country=ES an die URL hängen (gilt für die Sitzung), ?vl_country=off zum Zurücksetzen.
   Text und Länderliste sind Section-Einstellungen; Übersetzungen über Translate & Adapt.
+  Dez 2026: nur ein Hinweis pro Warenkorb, immer über der ganzen Button-Gruppe (vorher doppelt im Drawer auf Mobile).
 {%- endcomment -%}
 {%- if section.settings.enabled and section.settings.text != blank -%}
 <template id="vl-ship-notice-tpl">
@@ -17,6 +18,7 @@
   .vl-ship-notice{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;padding:11px 14px;border:1px solid rgba(0,0,0,.14);border-left:3px solid #111;border-radius:6px;background:#f6f6f4;color:#111;font-size:14px;line-height:1.45;text-align:left}
   .vl-ship-notice svg{flex:0 0 auto;margin-top:1px}
   .vl-ship-notice span{flex:1 1 auto}
+  .button-group > .vl-ship-notice{display:none}
 </style>
 <script>
 (function(){
@@ -47,12 +49,17 @@
   var tpl = document.getElementById('vl-ship-notice-tpl');
   if (!tpl) return;
   function make(){ return tpl.content.firstElementChild.cloneNode(true); }
-  function before(el){
+  function before(el, scope){
     if (!el || !el.parentNode) return;
+    // Nur ein Hinweis pro Warenkorb (Drawer bzw. Formular).
+    if (scope && scope.querySelector('.vl-ship-notice')) return;
+    // Button-Gruppen (Warenkorb ansehen + Zur Kasse) nie aufbrechen: Hinweis immer über die ganze Gruppe.
+    var grp = el.closest && el.closest('.button-group');
+    if (grp) el = grp;
     for (var n = 0; n < 3 && el.parentNode && el.parentNode !== document.body; n++) {
       var cs = getComputedStyle(el.parentNode);
       var row = (cs.display.indexOf('flex') !== -1 && cs.flexDirection.indexOf('column') === -1) ||
-        (cs.display.indexOf('grid') !== -1 && cs.gridTemplateColumns.split(' ').length > 1);
+        (cs.display.indexOf('grid') !== -1 && (cs.gridTemplateColumns.split(' ').length > 1 || cs.gridAutoFlow.indexOf('column') !== -1));
       if (!row) break;
       el = el.parentNode;
     }
@@ -73,7 +80,7 @@
     }
     {%- endif %}
     var co = document.querySelectorAll('[name="checkout"]');
-    for (var k = 0; k < co.length; k++) before(co[k]);
+    for (var k = 0; k < co.length; k++) before(co[k], co[k].closest('cart-drawer, form, main'));
   }
   detect().then(function(code){
     if (!code || ALLOWED.indexOf(code) !== -1) return;
