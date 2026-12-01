@@ -1,0 +1,173 @@
+{%- comment -%}
+  Velluto Chromo – Startseiten-Feature (Dez 2026)
+  Split-Layout im Stil der Chromo-Seite: Lifestyle-Bild je Farbe links, Text + Farbwahl + CTA rechts.
+  Texte kommen aus den bestehenden Locale-Keys velluto.chromo.* (bereits in allen Shop-Sprachen übersetzt).
+  Klick auf "Jetzt sichern" führt zu /pages/chromo?c=<Farbe>, die Seite wählt die Farbe dann vor.
+{%- endcomment -%}
+{%- liquid
+  assign handles = 'velluto-chromo-nero-fumo|velluto-chromo-nero-fuoco|velluto-chromo-bianco-lago|velluto-chromo-bianco-viola' | split: '|'
+  assign cnames = 'Nero Fumo|Nero Fuoco|Bianco Lago|Bianco Viola' | split: '|'
+  assign p1 = all_products[handles[0]]
+  assign page_url = pages['chromo'].url | default: '/pages/chromo'
+  assign price = p1.price | default: 11900 | money_without_trailing_zeros
+-%}
+<section class="vch" aria-labelledby="vch-h-{{ section.id }}">
+  <div class="vch-wrap">
+    <div class="vch-media">
+      {%- for i in (1..4) -%}
+        {%- assign k = 'image_' | append: i -%}{%- assign img = section.settings[k] -%}
+        {%- if img != blank -%}
+          <a href="{{ page_url }}?c={{ i }}" class="vch-img" data-vch-img="{{ i }}"{% unless forloop.first %} hidden{% endunless %} tabindex="-1" aria-hidden="true">
+            {{ img | image_url: width: 1400 | image_tag: widths: '500, 800, 1100, 1400', sizes: '(min-width: 990px) 50vw, 100vw', loading: 'lazy', alt: img.alt | default: cnames[forloop.index0] }}
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+      <span class="vch-badge"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>{{ 'velluto.chromo_home.badge' | t }}</span>
+      <span class="vch-tag" data-vch-tag>{{ cnames[0] }}</span>
+    </div>
+    <div class="vch-body">
+      <p class="vch-eyebrow">{{ 'velluto.chromo_home.eyebrow' | t }}</p>
+      <h2 class="vch-h2" id="vch-h-{{ section.id }}">{{ 'velluto.chromo_home.h2' | t }}</h2>
+      <p class="vch-lead">{{ 'velluto.chromo_home.lead' | t }}</p>
+
+      {%- if section.settings.tint_image != blank -%}
+      <figure class="vch-tint" data-vch-tint>
+        <figcaption class="vch-tint-h">{{ 'velluto.chromo_home.scale_h' | t }}</figcaption>
+        <div class="vch-tint-row">
+          {%- assign tint_src = section.settings.tint_image | image_url: width: 900 -%}
+          {%- for i in (0..3) -%}
+            {%- assign lk = 'velluto.chromo_home.s' | append: i -%}{%- assign br = i | times: -17 | plus: 100 -%}{%- assign sa = i | times: -5 | plus: 100 -%}
+            <div class="vch-tint-step{% if forloop.first %} is-on{% endif %}" data-vch-step>
+              <span class="vch-tint-img" style="background-image:url('{{ tint_src }}');filter:brightness({{ br }}%) saturate({{ sa }}%)"></span>
+              <span class="vch-tint-l">{{ lk | t }}</span>
+              <span class="vch-tint-c">{{ 'velluto.chromo_home.cat' | t: n: i }}</span>
+            </div>
+          {%- endfor -%}
+        </div>
+        <div class="vch-tint-bar" aria-hidden="true"></div>
+        <p class="vch-tint-note">{{ 'velluto.chromo_home.scale_note' | t }}</p>
+      </figure>
+      {%- endif -%}
+      <p class="vch-price">{{ price }}</p>
+
+      <div class="vch-colour">
+        <p class="vch-colour-l">{{ 'velluto.chromo_home.colour' | t }}: <b data-vch-name>{{ cnames[0] }}</b></p>
+        <div class="vch-sw" role="radiogroup" aria-label="{{ 'velluto.chromo_home.colour' | t }}">
+          {%- for i in (1..4) -%}
+            {%- assign k = 'swatch_' | append: i -%}{%- assign sw = section.settings[k] -%}
+            <button type="button" role="radio" data-vch-sw="{{ i }}" data-name="{{ cnames[forloop.index0] }}" aria-checked="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="{{ cnames[forloop.index0] }}">
+              {%- if sw != blank -%}{{ sw | image_url: width: 240 | image_tag: width: 120, height: 80, loading: 'lazy', alt: '' }}{%- endif -%}
+            </button>
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <ul class="vch-feat">
+        <li><b>{{ 'velluto.chromo_home.f1' | t }}</b></li>
+        <li>{{ 'velluto.chromo_home.f2' | t }}</li>
+        <li>{{ 'velluto.chromo_home.f3' | t }}</li>
+      </ul>
+
+      <a class="vch-btn" href="{{ page_url }}?c=1" data-vch-cta>{{ 'velluto.chromo_home.cta' | t: price: price }}</a>
+      <p class="vch-fine">{{ 'velluto.chromo_home.fine' | t }}</p>
+    </div>
+  </div>
+</section>
+
+{%- style -%}
+  #shopify-section-{{ section.id }}{background:#fff}
+  .vch{--ink:#111;--muted:#6b6b6b;--line:#e4e4e4;--stone:#f4f3f0;color:var(--ink);font-family:Jost,sans-serif;line-height:1.55;padding:{{ section.settings.pad_mobile }}px 0}
+  .vch *{box-sizing:border-box}
+  .vch :where(h2,p,ul){margin:0}
+  .vch-wrap{max-width:76rem;margin:0 auto;padding:0 1rem;display:grid;grid-template-columns:minmax(0,1fr);gap:1.75rem}
+  .vch-media{position:relative;background:var(--stone);aspect-ratio:3/4;overflow:hidden}
+  .vch-img{position:absolute;inset:0;display:block}
+  .vch-img[hidden]{display:none}
+  .vch-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .vch-media:hover .vch-img img{transform:scale(1.02)}
+  .vch-tag{position:absolute;left:0;bottom:0;background:#fff;color:var(--ink);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;padding:.5rem .75rem}
+  .vch-badge{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:.5rem;background:#111;color:#fff;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;padding:.6rem .85rem}
+  .vch-tint{margin:0;padding:1rem 0 0;border-top:1px solid var(--line)}
+  .vch-tint-h{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:.7rem}
+  .vch-tint-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .vch-tint-step{display:flex;flex-direction:column;gap:.35rem;min-width:0}
+  .vch-tint-img{display:block;aspect-ratio:4/3;background-size:400% auto;background-position:50% 55%;outline:2px solid transparent;outline-offset:-2px;transition:outline-color .3s}
+  .vch-tint-step:nth-child(1) .vch-tint-img{background-position:0% 55%}
+  .vch-tint-step:nth-child(2) .vch-tint-img{background-position:33.3% 55%}
+  .vch-tint-step:nth-child(3) .vch-tint-img{background-position:66.6% 55%}
+  .vch-tint-step:nth-child(4) .vch-tint-img{background-position:100% 55%}
+  .vch-tint-step.is-on .vch-tint-img{outline-color:var(--ink)}
+  .vch-tint-l{font-size:.85rem;line-height:1.2}
+  .vch-tint-c{font-size:.7rem;color:var(--muted);letter-spacing:.06em}
+  .vch-tint-step.is-on .vch-tint-l{font-weight:600}
+  .vch-tint-bar{height:4px;margin-top:.7rem;background:linear-gradient(90deg,#e9eef2 0%,#9aa3a9 50%,#2b2f33 100%)}
+  .vch-tint-note{font-size:.7rem;color:var(--muted);margin-top:.45rem}
+  .vch-feat li b{font-weight:600}
+  .vch-body{display:flex;flex-direction:column;gap:1.1rem;min-width:0}
+  .vch-eyebrow{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+  .vch-h2{font-size:clamp(2rem,4.4vw,3.4rem);font-weight:300;line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+  .vch-lead{font-size:1rem;color:var(--muted);max-width:34rem;text-wrap:pretty}
+  .vch-price{font-size:1.6rem;font-weight:400}
+  .vch-colour-l{font-size:.9rem;margin-bottom:.6rem}
+  .vch-sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;max-width:30rem}
+  .vch-sw button{border:1px solid var(--line);border-radius:0;background:#fff;padding:.35rem;cursor:pointer;transition:border-color .2s}
+  .vch-sw button img{display:block;width:100%;height:auto}
+  .vch-sw button[aria-checked="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .vch-sw button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .vch-feat{list-style:none;padding:0;border-top:1px solid var(--line)}
+  .vch-feat li{padding:.7rem 0 .7rem 1.6rem;border-bottom:1px solid var(--line);position:relative;font-size:.95rem}
+  .vch-feat li::before{content:"";position:absolute;left:0;top:50%;width:.9rem;height:1px;background:var(--ink)}
+  .vch-btn{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 2.25rem;background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:0;font-family:Jost,sans-serif;font-size:15px;letter-spacing:.3px;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s;max-width:30rem}
+  .vch-btn:hover{background:#fff;color:var(--ink)}
+  .vch-fine{font-size:.78rem;color:var(--muted)}
+  @media(min-width:990px){
+    .vch{padding:{{ section.settings.pad_desktop }}px 0}
+    .vch-wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:4.5rem;align-items:center;padding:0 2rem}
+    .vch-media{aspect-ratio:4/5}
+  }
+{%- endstyle -%}
+
+<script>
+(function(){
+  var root=document.getElementById('shopify-section-{{ section.id }}'); if(!root) return;
+  var sws=[].slice.call(root.querySelectorAll('[data-vch-sw]')), imgs=[].slice.call(root.querySelectorAll('[data-vch-img]'));
+  var nameEl=root.querySelector('[data-vch-name]'), tag=root.querySelector('[data-vch-tag]'), cta=root.querySelector('[data-vch-cta]');
+  var base={{ page_url | json }};
+  sws.forEach(function(b){ b.addEventListener('click',function(){
+    var c=b.getAttribute('data-vch-sw');
+    sws.forEach(function(o){ o.setAttribute('aria-checked', o===b?'true':'false'); });
+    imgs.forEach(function(im){ im.hidden = im.getAttribute('data-vch-img')!==c; });
+    nameEl.textContent=tag.textContent=b.getAttribute('data-name');
+    cta.href=base+'?c='+c;
+  }); });
+  var tint=root.querySelector('[data-vch-tint]');
+  if(tint && !(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
+    var st=[].slice.call(tint.querySelectorAll('[data-vch-step]')), k=0;
+    setInterval(function(){ st[k].classList.remove('is-on'); k=(k+1)%st.length; st[k].classList.add('is-on'); },1600);
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Velluto Chromo Feature",
+  "class": "vch-section",
+  "settings": [
+    { "type": "header", "content": "Lifestyle-Bild je Farbe" },
+    { "type": "image_picker", "id": "image_1", "label": "Nero Fumo" },
+    { "type": "image_picker", "id": "image_2", "label": "Nero Fuoco" },
+    { "type": "image_picker", "id": "image_3", "label": "Bianco Lago" },
+    { "type": "image_picker", "id": "image_4", "label": "Bianco Viola" },
+    { "type": "image_picker", "id": "tint_image", "label": "Tönungs-Skala: Straßenbild (POV)" },
+    { "type": "header", "content": "Farbfelder (Produktbild)" },
+    { "type": "image_picker", "id": "swatch_1", "label": "Nero Fumo" },
+    { "type": "image_picker", "id": "swatch_2", "label": "Nero Fuoco" },
+    { "type": "image_picker", "id": "swatch_3", "label": "Bianco Lago" },
+    { "type": "image_picker", "id": "swatch_4", "label": "Bianco Viola" },
+    { "type": "header", "content": "Abstand" },
+    { "type": "range", "id": "pad_mobile", "label": "Abstand oben/unten mobil", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "pad_desktop", "label": "Abstand oben/unten Desktop", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 96 }
+  ],
+  "presets": [{ "name": "Velluto Chromo Feature" }]
+}
+{% endschema %}

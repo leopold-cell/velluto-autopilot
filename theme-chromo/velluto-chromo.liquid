@@ -377,7 +377,8 @@
     setColor(b.getAttribute('data-c'));
   }
   sws.forEach(function(b){ b.addEventListener('click',function(){ pick(b); }); });
-  pick(sws.filter(function(b){ return !b.disabled; })[0]);
+  var qc=new URLSearchParams(location.search).get('c'), pre=qc&&sws.filter(function(b){ return b.getAttribute('data-c')===qc&&!b.disabled; })[0];
+  pick(pre||sws.filter(function(b){ return !b.disabled; })[0]);
   function add(btn){
     if(!sel) return; var label=btn.textContent; btn.disabled=true; btn.textContent=buy.getAttribute('data-adding');
     fetch(SHOP+'cart/add.js',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({items:[{id:parseInt(sel.getAttribute('data-vid'),10),quantity:1}]})})
