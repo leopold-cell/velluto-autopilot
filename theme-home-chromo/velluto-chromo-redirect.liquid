@@ -1,0 +1,31 @@
+{%- comment -%}
+  Die alte Chromo-PDP ist durch /pages/chromo ersetzt. Das Produkt bleibt im Online Store veroeffentlicht (die Seite liest Preise/Varianten daraus),
+  daher greift eine normale URL-Weiterleitung nicht. Dieses Template leitet per Meta-Refresh + JS weiter und setzt den Canonical auf die neue Seite.
+  Sprache: routes.root_url ist je nach Sprache "/" oder "/de" (ohne Schraegstrich am Ende), daher wird der Schraegstrich vor dem Anhaengen normalisiert.
+  Dez 2026: Die Farbe des Produkts wird als ?c=1..4 mitgegeben, damit /pages/chromo sie vorauswaehlt (z. B. aus dem Startseiten-Slider).
+{%- endcomment -%}
+{%- liquid
+  case product.handle
+    when 'velluto-chromo-nero-fuoco'
+      assign c = 2
+    when 'velluto-chromo-bianco-lago'
+      assign c = 3
+    when 'velluto-chromo-bianco-viola'
+      assign c = 4
+    else
+      assign c = 1
+  endcase
+  assign base = routes.root_url | append: '/' | replace: '//', '/'
+  assign page_path = base | append: 'pages/chromo'
+  assign target = page_path | append: '?c=' | append: c
+  assign canon = shop.url | append: page_path
+-%}
+<link rel="canonical" href="{{ canon }}">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="refresh" content="0; url={{ target }}">
+<script>(function(){ var t={{ target | json }}, q=location.search.replace(/^\?/,''); location.replace(t+(q?'&'+q:'')+location.hash); })();</script>
+<noscript><p style="padding:4rem 1.25rem;text-align:center"><a href="{{ target }}">Velluto Chromo</a></p></noscript>
+
+{% schema %}
+{ "name": "Chromo Redirect", "settings": [] }
+{% endschema %}

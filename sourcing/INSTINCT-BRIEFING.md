@@ -55,6 +55,7 @@ Der Tab **„Regeln & Feedback“** im Sheet hat Vorrang vor diesem Briefing. Li
 - R10: Viral-Beleg ist immer Pflicht.
 - R11: Lieber 1 Top-Kandidat als 4 mittelmäßige.
 - R12: Kommunikation nur im Thread „[VELLUTO-PRODUKT] P001–P004“. Instincts Adresse seit 30.11.: 4b5051@mail.instinct.com.
+- R13 (seit 01.12.): Großhandel Hartje (meinhartje.com) ist zweite Quelle, auch für Markenware. Aufnahme nur bei VE/MOQ ≤ 30 und mindestens 35 % vom Netto-VK nach EK und Versand. Einzutragen sind EK netto, UVP, VE, Versand, Lieferzeit, EAN und Bildrechte. R1, R2, R3, R9 und R10 gelten dafür nicht. Licht und Reflektoren nur mit StVZO-Zulassung.
 
 ## Übergabe: Google Sheet
 **Sheet:** „Velluto Produkt-Pipeline“, Tab „Produkte“
