@@ -26,3 +26,15 @@
 - Chromo-Slider → Chromo-Seite mit Farbe.
 - Preise: Chromo 119 €, Starter Kit 69 €, Gläser 39 €/19 €.
 - Chromo ohne fremde Sterne. Keine JS-Fehler.
+
+## Umsetzung (01.12., Theme v26 + Menü)
+- 4: Text unter „Bestseller: StradaPro“: „Die StradaPro gibt es als Starter Vision Kit in vier Farben – der einfachste Einstieg.“
+- 5: Wechselgläser-Text beginnt mit „Für die StradaPro: …“.
+- 6: Kachel „PRODUKTE“ und Footer-Kachel heißen jetzt „Fahrradbrillen“.
+- 7: Zwei neue FAQ-Einträge: Unterschied StradaPro/Chromo, Funktion des photochromen Glases.
+- 8: Text „Stil + Komfort“ beschreibt jetzt die Brille statt eines Ersatzglases.
+- 9: „VellutoVisione™“ einheitlich im Laufband (DE-Übersetzung entfernt) und im Menü (live).
+- 10: Menüpunkt „Fahrradbrillen“ (live), zusätzlich ES/NB/SV/PL/PT übersetzt.
+- 12: Die zwei leeren Abstandhalter (rich_text_GaiFWP, rich_text_kBLhzh) sind ausgeblendet.
+- Alle neuen Texte sind in 11 Sprachen übersetzt (translationsRegister).
+- 1: Die 700+ setzen sich aus B2B- und D2C-Kunden zusammen (Info Leopold) und bleiben.
