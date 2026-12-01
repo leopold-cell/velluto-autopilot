@@ -38,3 +38,4 @@
 - 12: Die zwei leeren Abstandhalter (rich_text_GaiFWP, rich_text_kBLhzh) sind ausgeblendet.
 - Alle neuen Texte sind in 11 Sprachen übersetzt (translationsRegister).
 - 1: Die 700+ setzen sich aus B2B- und D2C-Kunden zusammen (Info Leopold) und bleiben.
+- Wechselgläser passen nur zur StradaPro (Info Leopold 01.12.): Hinweis in der Wechselgläser-Kollektion (live, 11 Sprachen) und in der FAQ-Antwort StradaPro vs. Chromo (v26).
