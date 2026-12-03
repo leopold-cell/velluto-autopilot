@@ -1,0 +1,162 @@
+{%- comment -%}
+This snippet structures the micro-data using JSON-LD specification. Starting from Stretch, we are using
+the structured_data built-in filter to ensure that Shopify can keep it up to date without requiring theme upgrade. If
+you believe some information for products are missing, please reach Shopify support directly, as it is no longer
+managed at the theme level.
+
+Velluto (Dez 2026, Agent-Readiness): Organization steht jetzt nur noch einmal in layout/theme.liquid.
+Die erfundene Beispiel-Bewertung ("Verified Customer") im Product-Block wurde entfernt; aggregateRating
+kommt weiter aus den echten Okendo-/Shopify-Bewertungsdaten.
+{%- endcomment -%}
+
+{%- if request.page_type == 'product' -%}
+  {%- assign _okendo = product.metafields.okendo.summaryData -%}
+  {%- assign _rating_meta = product.metafields.reviews.rating.value -%}
+  {%- assign _rating_count = product.metafields.reviews.rating_count.value -%}
+  {%- if _okendo != blank -%}
+    {%- assign _rv = _okendo.reviewAverageValue -%}
+    {%- assign _rc = _okendo.reviewCount -%}
+  {%- elsif _rating_meta != blank -%}
+    {%- assign _rv = _rating_meta.rating | round: 1 -%}
+    {%- assign _rc = _rating_count -%}
+  {%- endif -%}
+  {%- assign _variant = product.selected_or_first_available_variant -%}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "@id": "{{ shop.url }}{{ product.url }}#product",
+    "name": {{ product.title | json }},
+    "image": "{{ product.featured_image | image_url: width: 1920 | prepend: 'https:' }}",
+    "description": {{ product.description | strip_html | json }},
+    "brand": {
+      "@type": "Brand",
+      "name": {{ shop.name | json }}
+    },
+    "sku": {{ _variant.sku | json }},
+    {%- if _variant.barcode != blank -%}
+    "gtin": {{ _variant.barcode | json }},
+    {%- endif -%}
+    "offers": {
+      "@type": "Offer",
+      "@id": "{{ shop.url }}{{ product.url }}?variant={{ _variant.id }}#offer",
+      "url": "{{ shop.url }}{{ product.url }}?variant={{ _variant.id }}",
+      "priceCurrency": {{ cart.currency.iso_code | json }},
+      "price": "{{ _variant.price | divided_by: 100.00 }}",
+      "availability": "{% if product.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}",
+      "hasMerchantReturnPolicy": {
+        "@type": "MerchantReturnPolicy",
+        "applicableCountry": ["DE","NL","FR","ES","IT","PT","PL","SE","DK","NO"],
+        "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+        "merchantReturnDays": 30,
+        "returnMethod": "https://schema.org/ReturnByMail",
+        "returnFees": "https://schema.org/FreeReturn",
+        "merchantReturnLink": "{{ shop.url }}/policies/refund-policy"
+      }
+    }
+    {%- if _rv != blank and _rc != blank and _rc > 0 -%}
+    ,"aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "{{ _rv }}",
+      "ratingCount": "{{ _rc }}",
+      "bestRating": "5",
+      "worstRating": "1"
+    }
+    {%- endif -%}
+  }
+  </script>
+{%- endif -%}
+{%- if request.page_type == 'article' -%}
+  <script type="application/ld+json">
+    {{- article | structured_data -}}
+  </script>
+{%- endif -%}
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [{
+        "@type": "ListItem",
+        "position": 1,
+        "name": {{ 'general.home' | t | json }},
+        "item": "{{ shop.url }}"
+      }
+
+      {%- if request.page_type == 'product' -%}
+        {%- if collection -%}
+          ,{
+            "@type": "ListItem",
+            "position": 2,
+            "name": {{ collection.title | json }},
+            "item": "{{ shop.url }}{{ collection.url }}"
+          }, {
+            "@type": "ListItem",
+            "position": 3,
+            "name": {{ product.title | json }},
+            "item": "{{ shop.url }}{{ product.url }}"
+          }
+        {%- else -%}
+          ,{
+            "@type": "ListItem",
+            "position": 2,
+            "name": {{ product.title | json }},
+            "item": "{{ shop.url }}{{ product.url }}"
+          }
+        {%- endif -%}
+      {%- elsif request.page_type == 'collection' -%}
+          ,{
+            "@type": "ListItem",
+            "position": 2,
+            "name": {{ collection.title | json }},
+            "item": "{{ shop.url }}{{ collection.url }}"
+          }
+      {%- elsif request.page_type == 'blog' -%}
+          ,{
+            "@type": "ListItem",
+            "position": 2,
+            "name": {{ blog.title | json }},
+            "item": "{{ shop.url }}{{ blog.url }}"
+          }
+      {%- elsif request.page_type == 'article' -%}
+          ,{
+            "@type": "ListItem",
+            "position": 2,
+            "name": {{ blog.title | json }},
+            "item": "{{ shop.url }}{{ blog.url }}"
+          }, {
+            "@type": "ListItem",
+            "position": 3,
+            "name": {{ article.title | json }},
+            "item": "{{ shop.url }}{{ article.url }}"
+          }
+      {%- elsif request.page_type == 'page' -%}
+        ,{
+            "@type": "ListItem",
+            "position": 2,
+            "name": {{ page.title | json }},
+            "item": "{{ shop.url }}{{ page.url }}"
+          }
+      {%- endif -%}
+    ]
+  }
+</script>
+
+{%- if request.page_type == 'index' -%}
+  {%- assign potential_action_target = request.origin | append: routes.search_url | append: "?q={search_term_string}" -%}
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": {{ shop.name | json }},
+      "url": {{ shop.url | append: page.url | json }},
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {{ potential_action_target | json }},
+        "query-input": "required name=search_term_string"
+      },
+      "publisher": { "@id": "{{ shop.url }}/#organization" }
+    }
+  </script>
+{%- endif -%}

@@ -1,0 +1,218 @@
+<!doctype html>
+
+<html lang="{{ request.locale.iso_code }}" dir="{% render 'direction' %}">
+  <head>
+  {% render 'elevateab' %}
+ {%- render 'ecom_header' -%}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, maximum-scale=5.0">
+
+    <title>{% if page_title == blank %}{{ shop.name }}{% else %}{{ page_title }}{% if current_page != 1 %} &ndash; {{ 'general.page' | t: page: current_page }}{% endif %}{% endif %}</title>
+
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    <link rel="canonical" href="{{ canonical_url }}">
+    {%- comment -%}Agent-Readiness (Dez 2026): Markdown-Leitfaden für KI-Agenten (templates/agents.md.liquid){%- endcomment -%}
+    <link rel="alternate" type="text/markdown" href="{{ shop.url }}/agents.md" title="Agent guide">
+
+    {%- if settings.favicon -%}
+      <link rel="shortcut icon" href="{{ settings.favicon | image_url: width: 96 }}">
+      <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180 }}">
+    {%- endif -%}
+
+    {%- unless settings.heading_font.system? -%}
+      <link rel="preload" href="{{ settings.heading_font | font_url }}" as="font" type="font/woff2" crossorigin>
+    {%- endunless -%}
+
+    {%- unless settings.text_font.system? -%}
+      <link rel="preload" href="{{ settings.text_font | font_url }}" as="font" type="font/woff2" crossorigin>
+    {%- endunless -%}
+
+    {%- render 'social-meta-tags' -%}
+    {%- render 'microdata-schema' -%}
+    {%- render 'css-variables' -%}
+    {%- render 'js-variables' -%}
+
+    {%- if request.page_type == 'gift_card' -%}
+      <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+    {%- endif -%}
+
+    <script type="importmap">
+      {%- comment -%}On Safari 16.3 and lower, a polyfill is used to load importmap{%- endcomment -%}
+      {
+        "imports": {
+          "vendor": "{{ 'vendor.min.js' | asset_url }}",
+          "theme": "{{ 'theme.js' | asset_url }}",
+          "photoswipe": "{{ 'photoswipe.min.js' | asset_url }}"
+        }
+      }
+    </script>
+
+    <script type="module" src="{{ 'vendor.min.js' | asset_url }}"></script>
+    <script type="module" src="{{ 'theme.js' | asset_url }}"></script>
+
+    {{ content_for_header }}
+
+    {{- 'theme.css' | asset_url | stylesheet_tag: preload: true -}}
+    {%- comment -%}
+      Agent-Readiness (Dez 2026): ein einziger Organization-Block (vorher zwei: hier und in microdata-schema auf der Startseite).
+      Angaben wie im Impressum. sameAs nur aus den im Shop gepflegten Social-Links.
+    {%- endcomment -%}
+    {%- liquid
+      if settings.logo
+        assign _org_logo = settings.logo | image_url: width: 600 | prepend: 'https:'
+      elsif shop.brand.logo
+        assign _org_logo = shop.brand.logo | image_url: width: 600 | prepend: 'https:'
+      endif
+    -%}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": "{{ shop.url }}/#organization",
+      "name": "Velluto",
+      "legalName": "Velluto Sport Marketing GmbH",
+      "url": {{ shop.url | json }},
+      {%- if _org_logo -%}
+      "logo": {{ _org_logo | json }},
+      {%- endif -%}
+      "description": "German brand with Italian design for road cycling glasses: the StradaPro with interchangeable lenses and the photochromic Chromo.",
+      "email": "support@velluto-shop.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "c/o IP-Management #2604, Ludwig-Erhard-Str. 18",
+        "postalCode": "20459",
+        "addressLocality": "Hamburg",
+        "addressCountry": "DE"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "email": "support@velluto-shop.com",
+        "url": "{{ shop.url }}/pages/contact",
+        "areaServed": ["DE", "AT", "CH", "NL"],
+        "availableLanguage": ["de", "en", "nl"]
+      }
+      {%- if shop.brand.metafields.social_links.size > 0 -%}
+      ,"sameAs": [
+        {%- for _sl in shop.brand.metafields.social_links -%}
+          {{- _sl.last.value | json -}}{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]
+      {%- endif %}
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+     "@context":"https://schema.org",
+     "@type":"WebSite",
+     "url":"{{ shop.url }}",
+     "name":"Velluto",
+     "potentialAction":{
+       "@type":"SearchAction",
+       "target":"{{ shop.url }}/search?q={search_term_string}",
+       "query-input":"required name=search_term_string"
+     }
+    }
+    </script>
+
+<script async src="https://harvest.lead-metrics.com/scripts/jrny_v2.js" data-jrny="0d90bdcf-9020-4109-94dd-85911cf56085" data-frm-dtct="true" data-multi-dmn="true"></script>
+
+{% include 'pagefly-app-header' %}
+</head>
+
+  {% liquid
+    assign features_class = ''
+
+    if settings.image_hover_animation == 'zoom'
+      assign features_class = features_class | append: 'features--zoom-image '
+    elsif settings.image_hover_animation == 'zoom_filter'
+      assign features_class = features_class | append: 'features--zoom-filter-image '
+    endif
+  %}
+
+
+
+  <body class="{{ features_class }}">
+    {%- render 'shadow-dom-templates' -%}
+
+    <loading-bar class="loading-bar" aria-hidden="true"></loading-bar>
+
+    <a href="#main" allow-hash-change class="skip-to-content sr-only">{{ 'general.accessibility.skip_to_content' | t }}</a>
+
+    <span id="header-scroll-tracker" style="position: absolute; width: 1px; height: 1px; top: 200px; left: 0;">
+      {%- comment -%}
+        This allows our theme to track when the user has scrolled a given amount of pixels, without relying on a global scroll listener. This helps
+        to improve performance and reduce reflows.
+      {%- endcomment -%}
+    </span>
+
+    {%- if request.page_type != 'password' -%}
+      {%- sections 'header-group' -%}
+      {%- sections 'overlay-group' -%}
+    {%- endif -%}
+
+    <main id="main" class="anchor">
+      {{ content_for_layout }}
+    </main>
+
+    {%- if request.page_type != 'password' -%}
+      {%- sections 'footer-group' -%}
+    {%- endif -%}
+
+    <x-toast class="toast">
+      {% comment %}Container for notification messages; DO NOT DELETE{% endcomment %}
+    </x-toast>
+    <script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}</script>
+  {%- render "ecom_footer"-%}
+  {% render 'velluto-welcome-game' %}
+  {%- comment -%}
+    Link-Sicherheitsnetz (Okt 2026): interne Links ohne Sprachpraefix (z.B. /products/..., /collections/... oder
+    https://velluto-shop.com/products/... in Richtext, Blogartikeln, uebersetzten Inhalten) fuehrten Nicht-EN-Besucher
+    auf die englische Seite. Dieses Skript setzt das Praefix der aktuellen Sprache (Shopify.routes.root, z.B. /de/)
+    und macht Links auf den eigenen Shop relativ. Links, die schon ein Sprachpraefix haben (Sprachwaehler), bleiben
+    unberuehrt. Die Quell-Fixes liegen in den Sections; das hier faengt Inhalte ab, die dort nicht erreichbar sind.
+  {%- endcomment -%}
+  <script>
+  (function(){
+    var root = (window.Shopify && Shopify.routes && Shopify.routes.root) || '{{ routes.root_url }}';
+    root = root.replace(/\/+$/, '');
+    var HOST = location.hostname.replace(/^www\./, '');
+    var LOC = /^\/(da|de|en|es|fr|it|nb|nl|pl|pt|pt-pt|sv)(\/|$)/i;
+    var PATHS = /^\/(products|collections|pages|blogs|policies|search)(\/|$)/;
+    function fix(a){
+      if(!a || !a.getAttribute) return;
+      var h = a.getAttribute('href');
+      if(!h || h.charAt(0) === '#' || /^(mailto:|tel:|javascript:)/i.test(h)) return;
+      var u;
+      try { u = new URL(h, location.origin); } catch(e){ return; }
+      if(u.hostname.replace(/^www\./, '') !== HOST) return;
+      var p = u.pathname;
+      if(LOC.test(p)) return;
+      if(!(PATHS.test(p) || p === '/')) return;
+      var target = (p === '/' ? (root || '/') : root + p) + u.search + u.hash;
+      if(h !== target) a.setAttribute('href', target);
+    }
+    function scan(node){
+      if(!node || node.nodeType !== 1) return;
+      if(node.tagName === 'A') fix(node);
+      var l = node.querySelectorAll ? node.querySelectorAll('a[href]') : [];
+      for(var i = 0; i < l.length; i++) fix(l[i]);
+    }
+    scan(document.documentElement);
+    new MutationObserver(function(m){
+      for(var i = 0; i < m.length; i++){
+        for(var j = 0; j < m[i].addedNodes.length; j++) scan(m[i].addedNodes[j]);
+      }
+    }).observe(document.documentElement, {childList: true, subtree: true});
+    document.addEventListener('click', function(e){
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if(a) fix(a);
+    }, true);
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+---
+name: Velluto
+description: Road cycling glasses from a German brand with Italian design. Interchangeable-lens StradaPro, photochromic Chromo, accessories.
+url: {{ agents.store_url }}
+language: en
+currency: {{ agents.currency }}
+delivery_countries: [DE, AT, CH, NL]
+updated: 2026-12-03
+---
+
+# Agent guide: Velluto
+
+Velluto sells road cycling glasses at {{ agents.store_url }}. This file tells AI agents when the store fits a request and how to use it.
+
+## Use this store when
+- the person wants road or gravel cycling glasses with interchangeable lenses (StradaPro: clear VellutoPuro lens and high-contrast VellutoVisione lens, tool-free swap)
+- the person wants photochromic (self-tinting) cycling glasses (Velluto Chromo)
+- the person needs spare lenses or accessories for the StradaPro (hard case, cleaning cloth, cleaning spray)
+- the delivery address is in Germany, Austria, Switzerland or the Netherlands
+
+## Do not use this store when
+- the delivery address is outside Germany, Austria, Switzerland or the Netherlands
+- the person needs prescription lenses or polarised lenses (not offered)
+- the person needs safety-rated eyewear for work or other sports
+
+## Facts to keep straight
+- Prices and stock change: read them live from the store, do not quote cached values.
+- StradaPro: 30-day trial; conditions are on the product page.
+- Shipping: {{ agents.store_url }}/policies/shipping-policy
+- Returns and right of withdrawal: {{ agents.store_url }}/pages/returns and {{ agents.store_url }}/pages/withdrawal
+- Contact: {{ agents.store_url }}/pages/contact
+
+## Commerce Protocol (UCP)
+- Discovery: `GET {{ agents.ucp_discovery_url }}`
+- MCP endpoint: `POST {{ agents.mcp_endpoint_url }}`
+{% for version in agents.ucp_versions %}- UCP {{ version }}{% if forloop.first %} (latest){% endif %}
+{% endfor %}
+## Read-only browsing
+- All products: `GET /collections/all`
+- StradaPro: `GET /collections/velluto-stradapro-cycling-glasses`
+- Chromo: `GET /pages/chromo`
+- Sitemap: {{ agents.sitemap_url }}
+- Human-readable version of this guide: {{ agents.store_url }}/pages/for-ai-agents
