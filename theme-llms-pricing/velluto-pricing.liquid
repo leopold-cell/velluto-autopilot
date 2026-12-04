@@ -1,0 +1,95 @@
+{%- comment -%}
+  Velluto Preisliste (Dez 2026, Agent-Readiness / Ora-Scan):
+  Alle Preise kommen live aus den Kollektionen (| money), nichts ist fest eingetragen.
+  Dazu ItemList/Offer-JSON-LD aus denselben Liquid-Werten.
+  Einleitung = Seiteninhalt (im Admin unter Seiten > Pricing pflegbar, übersetzbar).
+{%- endcomment -%}
+{%- assign _currency = cart.currency.iso_code -%}
+<div class="color-scheme color-scheme--{{ section.settings.color_scheme.id }}">
+  <div class="container section-spacing">
+    <div class="vl-pricing prose">
+      <h1>{{ page.title }}</h1>
+      {%- if page.content != blank -%}
+        <div class="vl-pricing__intro">{{ page.content }}</div>
+      {%- endif -%}
+
+      {%- for _col in section.settings.collections -%}
+        {%- if _col.products_count > 0 -%}
+          <h2>{{ _col.title }}</h2>
+          <table class="vl-pricing__table">
+            <tbody>
+              {%- for _p in _col.products -%}
+                <tr>
+                  <td><a href="{{ _p.url }}">{{ _p.title }}</a></td>
+                  <td class="vl-pricing__price">
+                    {%- if _p.price_varies -%}{{ _p.price_min | money }} – {{ _p.price_max | money }}{%- else -%}{{ _p.price | money }}{%- endif -%}
+                  </td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+<style>
+  .vl-pricing { max-width: 760px; margin-inline: auto; text-align: left; }
+  .vl-pricing__table { width: 100%; border-collapse: collapse; margin: 0 0 32px; }
+  .vl-pricing__table td { text-align: left; padding: 12px 0; border-bottom: 1px solid rgb(var(--text-color, 0 0 0) / .12); vertical-align: top; }
+  .vl-pricing .vl-pricing__table td:first-child { text-align: left !important; }
+  .vl-pricing .vl-pricing__table td.vl-pricing__price { text-align: right !important; }
+  .vl-pricing__price { text-align: right; white-space: nowrap; padding-left: 16px !important; font-weight: 500; }
+</style>
+
+{%- assign _pos = 0 -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": {{ page.title | json }},
+  "url": {{ shop.url | append: page.url | json }},
+  "itemListElement": [
+    {%- for _col in section.settings.collections -%}
+      {%- for _p in _col.products -%}
+        {%- assign _pos = _pos | plus: 1 -%}
+        {%- assign _v = _p.selected_or_first_available_variant -%}
+        {%- if _pos > 1 -%},{%- endif -%}
+        {
+          "@type": "ListItem",
+          "position": {{ _pos }},
+          "item": {
+            "@type": "Product",
+            "name": {{ _p.title | json }},
+            "url": {{ shop.url | append: _p.url | json }},
+            {%- if _p.featured_image -%}"image": {{ _p.featured_image | image_url: width: 800 | prepend: 'https:' | json }},{%- endif -%}
+            "brand": { "@type": "Brand", "name": "Velluto" },
+            {%- if _v.sku != blank -%}"sku": {{ _v.sku | json }},{%- endif -%}
+            "offers": {
+              "@type": "Offer",
+              "url": {{ shop.url | append: _p.url | json }},
+              "price": "{{ _v.price | divided_by: 100.0 }}",
+              "priceCurrency": {{ _currency | json }},
+              "availability": "{% if _v.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}"
+            }
+          }
+        }
+      {%- endfor -%}
+    {%- endfor -%}
+  ]
+}
+</script>
+
+{% schema %}
+{
+  "name": "Velluto Preisliste",
+  "class": "shopify-section--velluto-pricing",
+  "tag": "section",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:global.colors.scheme", "default": "scheme-2" },
+    { "type": "collection_list", "id": "collections", "label": "Kollektionen (Reihenfolge = Reihenfolge auf der Seite)" }
+  ],
+  "presets": [{ "name": "Velluto Preisliste" }]
+}
+{% endschema %}
