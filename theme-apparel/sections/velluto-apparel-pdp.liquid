@@ -1,0 +1,541 @@
+{%- comment -%}
+  Velluto Bekleidung PDP (Dez 2026). Gliederung nach Alpensattel-Vorbild, Look der Night-Glow-Seite.
+  - Galerie: Produktmedien; Bilder mit deutschem Text werden ausserhalb von /de durch die englische Datei ersetzt (Einstellung en_map).
+  - Kaufbox-Haken und Akkordeons kommen aus der (uebersetzten) Produktbeschreibung, getrennt an den <h3>-Ueberschriften.
+  - Farbfelder: Einstellung colour_map (Optionswert-ID:Hex).
+  - Kit: Optionswert "XS + M" wird als zwei Groessenreihen (Trikot / Hose) angezeigt.
+{%- endcomment -%}
+{%- liquid
+  assign cur = product.selected_or_first_available_variant
+  assign va_map = ''
+  if request.locale.iso_code != 'de'
+    assign va_map = section.settings.en_map | strip_newlines | split: '|'
+  endif
+  assign cmap = section.settings.colour_map | strip_newlines | split: '|'
+  assign parts = product.description | split: '<h3>'
+  assign intro = parts.first
+  assign checklist = ''
+  if parts.size > 1
+    assign c1 = parts[1] | split: '</h3>'
+    assign checklist = c1.last
+  endif
+  assign size_idx = parts.size | minus: 2
+  assign hl_count = 0
+  for block in section.blocks
+    if block.type == 'highlight'
+      if block.settings.only_handle == blank or block.settings.only_handle == product.handle
+        assign hl_count = hl_count | plus: 1
+      endif
+    endif
+  endfor
+-%}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
+
+<div class="va" id="va-root" data-section="{{ section.id }}">
+  <div class="va-wrap">
+    <div class="va-buy">
+      {%- comment -%} Galerie {%- endcomment -%}
+      <div class="va-gal">
+        <div class="va-thumbs" role="tablist" aria-label="{{ product.title | escape }}">
+          {%- for media in product.media -%}
+            {%- liquid
+              assign k = 'm' | append: media.id | append: '='
+              assign en = ''
+              for e in va_map
+                if e contains k
+                  assign en = e | remove_first: k | strip | file_url
+                endif
+              endfor
+            -%}
+            <button type="button" class="va-thumb" data-i="{{ forloop.index0 }}" data-media="{{ media.id }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="{{ media.alt | escape }}">
+              {%- if en != blank -%}<img src="{{ en }}&width=160" alt="" width="64" height="64" loading="lazy">{%- else -%}<img src="{{ media.preview_image | image_url: width: 160 }}" alt="" width="64" height="64" loading="lazy">{%- endif -%}
+            </button>
+          {%- endfor -%}
+        </div>
+        <div class="va-main">
+          <div class="va-track" id="va-track">
+            {%- for media in product.media -%}
+              {%- liquid
+                assign k = 'm' | append: media.id | append: '='
+                assign en = ''
+                for e in va_map
+                  if e contains k
+                    assign en = e | remove_first: k | strip | file_url
+                  endif
+                endfor
+              -%}
+              <div class="va-slide" data-media="{{ media.id }}">
+                {%- if en != blank -%}
+                  <img src="{{ en }}&width=1100" srcset="{{ en }}&width=600 600w, {{ en }}&width=1100 1100w, {{ en }}&width=1600 1600w" sizes="(max-width: 990px) 100vw, 640px" alt="{{ media.alt | escape }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+                {%- else -%}
+                  <img src="{{ media.preview_image | image_url: width: 1100 }}" srcset="{{ media.preview_image | image_url: width: 600 }} 600w, {{ media.preview_image | image_url: width: 1100 }} 1100w, {{ media.preview_image | image_url: width: 1600 }} 1600w" sizes="(max-width: 990px) 100vw, 640px" alt="{{ media.alt | escape }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          </div>
+          {%- if product.media.size > 1 -%}
+            <button type="button" class="va-arrow prev" id="va-prev" aria-label="{{ 'general.slider.previous_slide' | t | default: 'Previous' }}">&#8249;</button>
+            <button type="button" class="va-arrow next" id="va-next" aria-label="{{ 'general.slider.next_slide' | t | default: 'Next' }}">&#8250;</button>
+            <div class="va-count" id="va-count" aria-live="polite">1 / {{ product.media.size }}</div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- comment -%} Kaufbox {%- endcomment -%}
+      <div class="va-info">
+        <h1 class="va-title">{{ product.title }}</h1>
+        <div class="va-priceline">
+          <span class="va-price" id="va-price">{{ cur.price | money }}</span>
+          {%- if cur.compare_at_price > cur.price -%}<s class="va-strike">{{ cur.compare_at_price | money }}</s>{%- endif -%}
+        </div>
+        {%- if section.settings.tax_note != blank -%}<p class="va-tax">{{ section.settings.tax_note }}</p>{%- endif -%}
+        {%- liquid
+          assign p1 = section.settings.part_a
+          assign p2 = section.settings.part_b
+          assign showsave = false
+          if p1 and p2 and product.id != p1.id and product.id != p2.id
+            assign sum = p1.price_min | plus: p2.price_min
+            assign save = sum | minus: cur.price
+            if save > 0
+              assign showsave = true
+            endif
+          endif
+        -%}
+        {%- if showsave and section.settings.savings_text != blank -%}
+          {%- assign sum_m = sum | money -%}{%- assign save_m = save | money -%}
+          <p class="va-save">{{ section.settings.savings_text | replace: '[sum]', sum_m | replace: '[save]', save_m }}</p>
+        {%- endif -%}
+
+        {%- if checklist != blank -%}<div class="va-check">{{ checklist }}</div>{%- endif -%}
+
+        <product-form>
+        {%- form 'product', product, id: 'va-form', class: 'va-form', novalidate: 'novalidate' -%}
+          <input type="hidden" name="id" id="va-vid" value="{{ cur.id }}">
+          {%- for option in product.options_with_values -%}
+            {%- liquid
+              assign is_colour = false
+              for value in option.values
+                assign ck = value.id | append: ':'
+                for c in cmap
+                  if c contains ck
+                    assign is_colour = true
+                  endif
+                endfor
+              endfor
+              assign first_val = option.values.first.name
+              assign is_combo = false
+              if first_val contains ' + '
+                assign is_combo = true
+              endif
+            -%}
+            {%- if is_combo -%}
+              {%- liquid
+                assign lefts = ''
+                assign rights = ''
+                for value in option.values
+                  assign lr = value.name | split: ' + '
+                  assign lk = '|' | append: lr[0] | append: '|'
+                  assign rk = '|' | append: lr[1] | append: '|'
+                  unless lefts contains lk
+                    assign lefts = lefts | append: lk
+                  endunless
+                  unless rights contains rk
+                    assign rights = rights | append: rk
+                  endunless
+                endfor
+                assign lefts = lefts | replace: '||', '|' | remove_first: '|' | split: '|'
+                assign rights = rights | replace: '||', '|' | remove_first: '|' | split: '|'
+                assign sel = option.selected_value | split: ' + '
+              -%}
+              <fieldset class="va-opt" data-index="{{ forloop.index0 }}" data-combo="true">
+                <legend class="va-lab">{{ section.settings.combo_left_label }}: <strong data-combo-l-out>{{ sel[0] }}</strong>
+                  {%- if forloop.first == false and section.settings.size_link_label != blank -%} <a class="va-sizelink" href="#va-acc-size">{{ section.settings.size_link_label }}</a>{%- endif -%}
+                </legend>
+                <div class="va-pills" data-side="l">
+                  {%- for s in lefts -%}<button type="button" class="va-pill" data-v="{{ s | escape }}" aria-pressed="{% if s == sel[0] %}true{% else %}false{% endif %}">{{ s }}</button>{%- endfor -%}
+                </div>
+                <p class="va-lab va-lab2">{{ section.settings.combo_right_label }}: <strong data-combo-r-out>{{ sel[1] }}</strong></p>
+                <div class="va-pills" data-side="r">
+                  {%- for s in rights -%}<button type="button" class="va-pill" data-v="{{ s | escape }}" aria-pressed="{% if s == sel[1] %}true{% else %}false{% endif %}">{{ s }}</button>{%- endfor -%}
+                </div>
+              </fieldset>
+            {%- else -%}
+              <fieldset class="va-opt" data-index="{{ forloop.index0 }}">
+                <legend class="va-lab">{{ option.name }}: <strong data-out>{{ option.selected_value }}</strong>
+                  {%- unless is_colour -%}{%- if section.settings.size_link_label != blank -%} <a class="va-sizelink" href="#va-acc-size">{{ section.settings.size_link_label }}</a>{%- endif -%}{%- endunless -%}
+                </legend>
+                <div class="{% if is_colour %}va-swatches{% else %}va-pills{% endif %}">
+                  {%- for value in option.values -%}
+                    {%- liquid
+                      assign hex = ''
+                      assign ck = value.id | append: ':'
+                      for c in cmap
+                        if c contains ck
+                          assign hex = c | remove_first: ck | strip
+                        endif
+                      endfor
+                    -%}
+                    {%- if is_colour -%}
+                      <button type="button" class="va-sw" data-v="{{ value.name | escape }}" aria-pressed="{% if value.selected %}true{% else %}false{% endif %}" aria-label="{{ value.name | escape }}" title="{{ value.name | escape }}"><span style="background:{{ hex | default: '#ccc' }}"></span></button>
+                    {%- else -%}
+                      <button type="button" class="va-pill" data-v="{{ value.name | escape }}" aria-pressed="{% if value.selected %}true{% else %}false{% endif %}">{{ value.name }}</button>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+              </fieldset>
+            {%- endif -%}
+          {%- endfor -%}
+
+          <button type="submit" name="add" class="va-atc" id="va-atc" {% unless cur.available %}disabled{% endunless %}>
+            <span data-atc-label>{% if cur.available %}{{ section.settings.atc_label }}{% else %}{{ section.settings.soldout_label }}{% endif %}</span>
+            <span class="va-atc-price" id="va-atc-price">{{ cur.price | money }}</span>
+          </button>
+        {%- endform -%}
+        </product-form>
+
+        {%- if section.settings.delivery_note != blank -%}
+          <div class="va-delivery">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7" cy="17" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="17" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            <div>{{ section.settings.delivery_note }}</div>
+          </div>
+        {%- endif -%}
+
+        <ul class="va-trust">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'trust' -%}
+              <li {{ block.shopify_attributes }}>
+                {%- case block.settings.icon -%}
+                  {%- when 'truck' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7" cy="17" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="17" r="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+                  {%- when 'return' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H5V3M5.5 7.5A8 8 0 1 1 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                  {%- else -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                {%- endcase -%}
+                <span>{{ block.settings.text }}</span>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+
+        <div class="va-pay">{%- for type in shop.enabled_payment_types limit: 8 -%}{{ type | payment_type_svg_tag: class: 'va-payicon' }}{%- endfor -%}</div>
+
+        {%- comment -%} Akkordeons aus der Produktbeschreibung {%- endcomment -%}
+        <div class="va-accs">
+          <details class="va-acc" open>
+            <summary>{{ section.settings.desc_label }}</summary>
+            <div class="va-acc-body">{{ intro }}{%- if parts.size > 1 -%}{%- assign c1 = parts[1] | split: '</h3>' -%}<h3>{{ c1.first }}</h3>{{ c1.last }}{%- endif -%}</div>
+          </details>
+          {%- for p in parts offset: 2 -%}
+            {%- assign c = p | split: '</h3>' -%}
+            {%- assign pos = forloop.index | plus: 1 -%}
+            <details class="va-acc"{% if pos == size_idx %} id="va-acc-size"{% endif %}>
+              <summary>{{ c.first | strip_html }}</summary>
+              <div class="va-acc-body">{{ c.last }}</div>
+            </details>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} Highlights {%- endcomment -%}
+  {%- if hl_count > 0 -%}
+    <section class="va-sec va-hl" aria-labelledby="va-hl-h">
+      <div class="va-wrap">
+        <h2 class="va-h2" id="va-hl-h">{{ section.settings.highlights_heading }}</h2>
+        {%- assign n = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'highlight' -%}
+            {%- if block.settings.only_handle == blank or block.settings.only_handle == product.handle -%}
+              {%- assign n = n | plus: 1 -%}
+              {%- assign odd = n | modulo: 2 -%}
+              <div class="va-hl-row{% if odd == 0 %} rev{% endif %}" {{ block.shopify_attributes }}>
+                <div class="va-hl-img">
+                  {%- if block.settings.image -%}{{ block.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '600, 900, 1200', sizes: '(max-width: 990px) 100vw, 560px', alt: block.settings.title }}{%- endif -%}
+                </div>
+                <div class="va-hl-txt">
+                  <h3>{{ block.settings.title }}</h3>
+                  <div class="va-rte">{{ block.settings.text }}</div>
+                </div>
+              </div>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- comment -%} Passt dazu {%- endcomment -%}
+  {%- assign coll = section.settings.collection -%}
+  {%- if coll != blank -%}
+    {%- assign shown = 0 -%}
+    {%- capture cards -%}
+      {%- for p in coll.products limit: 8 -%}
+        {%- if p.id != product.id -%}
+          {%- assign shown = shown | plus: 1 -%}
+          <a class="va-card" href="{{ p.url }}">
+            <span class="va-card-img">{%- if p.featured_media -%}{{ p.featured_media | image_url: width: 700 | image_tag: loading: 'lazy', widths: '350, 500, 700', sizes: '(max-width: 990px) 50vw, 360px', alt: p.title }}{%- endif -%}</span>
+            <span class="va-card-t">{{ p.title }}</span>
+            <span class="va-card-p">{{ p.price | money }}</span>
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if shown > 0 -%}
+      <section class="va-sec va-x" aria-labelledby="va-x-h">
+        <div class="va-wrap">
+          <h2 class="va-h2" id="va-x-h">{{ section.settings.crosssell_heading }}</h2>
+          <div class="va-cards">{{ cards }}</div>
+        </div>
+      </section>
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- comment -%} FAQ {%- endcomment -%}
+  {%- assign faq_n = section.blocks | where: 'type', 'faq' | size -%}
+  {%- if faq_n > 0 -%}
+    <section class="va-sec va-faq" aria-labelledby="va-faq-h">
+      <div class="va-wrap va-faq-grid">
+        <div>
+          <h2 class="va-h2" id="va-faq-h">{{ section.settings.faq_heading }}</h2>
+          {%- if section.settings.faq_sub != blank -%}<div class="va-rte va-faq-sub">{{ section.settings.faq_sub }}</div>{%- endif -%}
+        </div>
+        <div>
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'faq' -%}
+              <details class="va-acc" {{ block.shopify_attributes }}>
+                <summary>{{ block.settings.q }}</summary>
+                <div class="va-acc-body">{{ block.settings.a }}</div>
+              </details>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  <div class="va-sticky" id="va-sticky" hidden>
+    <div class="va-sticky-t"><span>{{ product.title }}</span><strong id="va-sticky-price">{{ cur.price | money }}</strong></div>
+    <button type="button" class="va-atc va-atc-sm" id="va-sticky-btn">{{ section.settings.atc_label }}</button>
+  </div>
+
+  <script type="application/json" id="va-variants">{{ product.variants | json }}</script>
+  <script type="application/json" id="va-money">{{ shop.money_format | json }}</script>
+</div>
+
+<style>
+.va{--bg:#fffdfb;--ink:#1e1e1e;--mut:#5b5656;--line:#e7e3e1;--red:#f01818;--red2:#d61010;--cream:#faf4f0;--pill:#f4f0ee;--ease:cubic-bezier(.23,1,.32,1);background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+.va *,.va *:before,.va *:after{box-sizing:border-box}
+.va img{max-width:100%;display:block;height:auto}
+.va h1,.va h2,.va h3{font-family:"Inter Tight","Inter",system-ui,sans-serif;color:var(--ink);letter-spacing:-.03em;margin:0;text-transform:none;text-wrap:balance}
+.va p{margin:0}
+.va a{color:inherit}
+.va button{font-family:inherit}
+.va-wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.va-buy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:56px;padding:32px 0 72px;align-items:start}
+.va-gal{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;position:sticky;top:24px}
+.va-thumbs{display:flex;flex-direction:column;gap:10px;max-height:640px;overflow:auto;scrollbar-width:none}
+.va-thumbs::-webkit-scrollbar{display:none}
+.va-thumb{flex:0 0 auto;width:64px;height:64px;border-radius:8px;overflow:hidden;border:1px solid var(--line);padding:0;background:#fff;cursor:pointer;opacity:.65;transition:opacity 160ms var(--ease),border-color 160ms var(--ease)}
+.va-thumb img{width:100%;height:100%;object-fit:cover}
+.va-thumb:hover{opacity:1}
+.va-thumb[aria-current=true]{opacity:1;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.va-main{position:relative;min-width:0}
+.va-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:10px;background:#f2f2f2}
+.va-track::-webkit-scrollbar{display:none}
+.va-slide{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:1/1}
+.va-slide img{width:100%;height:100%;object-fit:cover}
+.va-arrow{position:absolute;top:50%;margin-top:-20px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:var(--ink);font-size:24px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(30,30,30,.2);transition:transform 160ms var(--ease)}
+.va-arrow:active{transform:scale(.94)}
+.va-arrow.prev{left:12px}.va-arrow.next{right:12px}
+.va-count{position:absolute;right:12px;bottom:12px;background:rgba(30,30,30,.72);color:#fff;padding:3px 10px;border-radius:99px;font-size:12px}
+.va-info{min-width:0}
+.va-title{font-size:clamp(26px,2.6vw,34px);line-height:1.1;font-weight:800;letter-spacing:-.02em!important;margin-bottom:16px!important}
+.va-priceline{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.va-price{font-family:"Inter Tight","Inter",sans-serif;font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.va-strike{font-size:18px;color:#8f8888}
+.va-tax{font-size:13px;color:var(--mut);margin-top:4px}
+.va-save{display:inline-block;margin-top:10px;background:#fde8e8;color:#b30d0d;font-weight:600;font-size:14px;padding:5px 12px;border-radius:99px}
+.va-check{margin:20px 0 4px}
+.va-check ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.va-check li{position:relative;padding-left:30px;font-size:15px;line-height:1.4}
+.va-check li:before{content:"";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.va-form{margin-top:22px}
+.va-opt{border:0;padding:0;margin:0 0 18px;min-width:0}
+.va-lab{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-bottom:10px;padding:0}
+.va-lab strong{color:var(--ink);font-weight:600}
+.va-lab2{margin-top:14px}
+.va-sizelink{margin-left:auto;font-size:13px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.va-swatches{display:flex;flex-wrap:wrap;gap:10px}
+.va-sw{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;padding:4px;cursor:pointer;transition:border-color 160ms var(--ease),box-shadow 160ms var(--ease)}
+.va-sw span{display:block;width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.va-sw[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.va-pills{display:flex;flex-wrap:wrap;gap:8px}
+.va-pill{min-width:54px;height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:border-color 160ms var(--ease),background-color 160ms var(--ease)}
+.va-pill:hover{border-color:#bdb6b3}
+.va-pill[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.va-pill[data-na=true]{color:#a29b98;text-decoration:line-through}
+.va-sw:focus-visible,.va-pill:focus-visible,.va-thumb:focus-visible,.va-atc:focus-visible,.va-acc summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.va-atc{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;border:0;border-radius:12px;background:var(--red);color:#fff;font-size:17px;font-weight:700;cursor:pointer;margin-top:6px;transition:background-color 160ms var(--ease),transform 160ms var(--ease)}
+.va-atc:hover{background:var(--red2)}
+.va-atc:active{transform:scale(.99)}
+.va-atc[disabled]{background:#bdb6b3;cursor:not-allowed}
+.va-atc-price{font-weight:600;opacity:.9}
+.va-atc-price:before{content:"·";margin-right:12px}
+.va-delivery{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--cream);font-size:14px;line-height:1.45}
+.va-delivery svg{flex:0 0 22px;width:22px;height:22px;margin-top:1px}
+.va-trust{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.va-trust li{display:flex;align-items:center;gap:10px;font-size:14px}
+.va-trust svg{flex:0 0 20px;width:20px;height:20px}
+.va-pay{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.va-payicon{width:38px;height:24px}
+.va-accs{margin-top:28px;border-top:1px solid var(--line)}
+.va-acc{border-bottom:1px solid var(--line)}
+.va-acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-weight:600;font-size:16px}
+.va-acc summary::-webkit-details-marker{display:none}
+.va-acc summary:after{content:"+";font-size:22px;font-weight:400;line-height:1;transition:transform 160ms var(--ease)}
+.va-acc[open] summary:after{transform:rotate(45deg)}
+.va-acc-body{padding:0 0 20px;font-size:15px;color:#3b3737}
+.va-acc-body p+p,.va-acc-body p+ul,.va-acc-body ul+p{margin-top:10px}
+.va-acc-body h3{font-size:15px;letter-spacing:0;margin:16px 0 8px}
+.va-acc-body ul{margin:0;padding-left:20px}
+.va-acc-body li{margin:3px 0}
+.va-sec{padding:72px 0}
+.va-h2{font-size:clamp(28px,3.4vw,44px);line-height:1.08;font-weight:800;margin-bottom:44px!important}
+.va-hl{background:var(--cream)}
+.va-hl-row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.va-hl-row+.va-hl-row{margin-top:48px}
+.va-hl-row.rev .va-hl-img{order:2}
+.va-hl-img{border-radius:14px;overflow:hidden;background:#eee;aspect-ratio:1/1}
+.va-hl-img img{width:100%;height:100%;object-fit:cover}
+.va-hl-txt{max-width:440px}
+.va-hl-txt h3{font-size:clamp(22px,2.2vw,30px);line-height:1.1;font-weight:800;margin-bottom:12px}
+.va-rte{font-size:16px;color:#3b3737}
+.va-rte p+p{margin-top:10px}
+.va-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.va-card{text-decoration:none;display:grid;gap:8px}
+.va-card-img{display:block;border-radius:12px;overflow:hidden;background:#f2f2f2;aspect-ratio:1/1}
+.va-card-img img{width:100%;height:100%;object-fit:cover;transition:transform 400ms var(--ease)}
+.va-card:hover .va-card-img img{transform:scale(1.03)}
+.va-card-t{font-weight:600;font-size:15px;line-height:1.3}
+.va-card-p{font-size:15px;color:var(--mut)}
+.va-faq{border-top:1px solid var(--line)}
+.va-faq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:56px}
+.va-faq .va-h2{margin-bottom:16px!important}
+.va-faq-sub{color:var(--mut)}
+.va-sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(30,30,30,.08)}
+.va-sticky-t{display:grid;min-width:0;flex:1;font-size:13px;line-height:1.3}
+.va-sticky-t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.va-atc-sm{width:auto;min-height:46px;padding:0 20px;margin:0;font-size:15px}
+@media (min-width:991px){.va-sticky{display:none!important}}
+@media (max-width:990px){
+  .va-buy{grid-template-columns:1fr;gap:24px;padding:12px 0 48px}
+  .va-gal{position:static;grid-template-columns:1fr}
+  .va-thumbs{order:2;flex-direction:row;max-height:none;overflow-x:auto}
+  .va-thumb{width:56px;height:56px}
+  .va-wrap{padding:0 16px}
+  .va-sec{padding:52px 0}
+  .va-hl-row,.va-faq-grid{grid-template-columns:1fr;gap:20px}
+  .va-hl-row.rev .va-hl-img{order:0}
+  .va-hl-row+.va-hl-row{margin-top:40px}
+  .va-h2{margin-bottom:24px}
+  .va-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+}
+@media (prefers-reduced-motion:reduce){.va *{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<script>
+(function(){
+  var root=document.getElementById('va-root'); if(!root) return;
+  var track=document.getElementById('va-track'), thumbs=root.querySelectorAll('.va-thumb'), slides=root.querySelectorAll('.va-slide'), count=document.getElementById('va-count');
+  var cur=0;
+  function go(i,smooth){ if(!slides.length) return; i=Math.max(0,Math.min(slides.length-1,i)); cur=i; track.scrollTo({left:slides[i].offsetLeft-track.offsetLeft,behavior:smooth===false?'auto':'smooth'}); mark(i); }
+  function mark(i){ thumbs.forEach(function(t,k){t.setAttribute('aria-current',k===i?'true':'false')}); if(count) count.textContent=(i+1)+' / '+slides.length; }
+  thumbs.forEach(function(t){ t.addEventListener('click',function(){ go(+t.dataset.i); }); });
+  var p=document.getElementById('va-prev'), n=document.getElementById('va-next');
+  if(p) p.addEventListener('click',function(){go(cur-1)}); if(n) n.addEventListener('click',function(){go(cur+1)});
+  var raf; track && track.addEventListener('scroll',function(){ cancelAnimationFrame(raf); raf=requestAnimationFrame(function(){ var i=Math.round(track.scrollLeft/track.clientWidth); if(i!==cur){cur=i;mark(i);} }); },{passive:true});
+
+  var variants=JSON.parse(document.getElementById('va-variants').textContent||'[]');
+  var fmt=JSON.parse(document.getElementById('va-money').textContent||'""');
+  function money(c){ var v=(c/100).toFixed(2), parts=v.split('.'); var r=fmt; var withComma=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+parts[1]; var withDot=parts[0].replace(/\B(?=(\d{3})+(?!\d))/g,',')+'.'+parts[1];
+    return r.replace(/\{\{\s*amount_with_comma_separator\s*\}\}/,withComma).replace(/\{\{\s*amount_no_decimals\s*\}\}/,parts[0]).replace(/\{\{\s*amount\s*\}\}/,withDot); }
+  var opts=root.querySelectorAll('.va-opt'), vid=document.getElementById('va-vid'), atc=document.getElementById('va-atc');
+  function selected(){ var s=[]; opts.forEach(function(o){ var i=+o.dataset.index;
+      if(o.dataset.combo){ var l=o.querySelector('[data-side=l] [aria-pressed=true]'), r=o.querySelector('[data-side=r] [aria-pressed=true]'); s[i]=(l?l.dataset.v:'')+' + '+(r?r.dataset.v:''); }
+      else { var b=o.querySelector('[aria-pressed=true]'); s[i]=b?b.dataset.v:''; } }); return s; }
+  function find(s){ for(var k=0;k<variants.length;k++){ var v=variants[k], ok=true; for(var j=0;j<s.length;j++){ if(v.options[j]!==s[j]){ok=false;break;} } if(ok) return v; } return null; }
+  function update(){ var s=selected(), v=find(s);
+    opts.forEach(function(o){ var i=+o.dataset.index; if(o.dataset.combo){ var lr=s[i].split(' + '); var lo=o.querySelector('[data-combo-l-out]'), ro=o.querySelector('[data-combo-r-out]'); if(lo) lo.textContent=lr[0]; if(ro) ro.textContent=lr[1]; } else { var out=o.querySelector('[data-out]'); if(out) out.textContent=s[i]; } });
+    var label=atc.querySelector('[data-atc-label]');
+    if(!v){ atc.disabled=true; return; }
+    vid.value=v.id; atc.disabled=!v.available;
+    label.textContent=v.available?{{ section.settings.atc_label | json }}:{{ section.settings.soldout_label | json }};
+    var pr=money(v.price); document.getElementById('va-price').textContent=pr; document.getElementById('va-atc-price').textContent=pr; var sp=document.getElementById('va-sticky-price'); if(sp) sp.textContent=pr;
+    if(v.featured_media){ for(var k=0;k<slides.length;k++){ if(slides[k].dataset.media==String(v.featured_media.id)){ go(k); break; } } }
+    try{ var u=new URL(location.href); u.searchParams.set('variant',v.id); history.replaceState(null,'',u.toString()); }catch(e){}
+  }
+  root.querySelectorAll('.va-sw,.va-pill').forEach(function(b){ b.addEventListener('click',function(){ var g=b.parentElement; g.querySelectorAll('[aria-pressed]').forEach(function(x){x.setAttribute('aria-pressed','false')}); b.setAttribute('aria-pressed','true'); update(); }); });
+  root.querySelectorAll('.va-sizelink').forEach(function(a){ a.addEventListener('click',function(e){ var d=document.getElementById('va-acc-size'); if(d){ e.preventDefault(); d.open=true; d.scrollIntoView({behavior:'smooth',block:'start'}); } }); });
+
+  var sticky=document.getElementById('va-sticky'), sbtn=document.getElementById('va-sticky-btn');
+  if(sticky && atc && 'IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ sticky.hidden=e.isIntersecting||e.boundingClientRect.top>0; }); }).observe(atc); }
+  if(sbtn) sbtn.addEventListener('click',function(){ atc.scrollIntoView({behavior:'smooth',block:'center'}); });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "Velluto Bekleidung PDP",
+  "tag": "section",
+  "class": "section-velluto-apparel-pdp",
+  "settings": [
+    { "type": "header", "content": "Texte" },
+    { "type": "text", "id": "tax_note", "label": "Hinweis unter dem Preis", "default": "inkl. MwSt., zzgl. Versand" },
+    { "type": "text", "id": "atc_label", "label": "Button: In den Warenkorb", "default": "In den Warenkorb" },
+    { "type": "text", "id": "soldout_label", "label": "Button: Nicht verfügbar", "default": "Nicht verfügbar" },
+    { "type": "text", "id": "size_link_label", "label": "Link zur Größentabelle", "default": "Größentabelle" },
+    { "type": "text", "id": "combo_left_label", "label": "Kit: Beschriftung Größe Trikot", "default": "Größe Trikot" },
+    { "type": "text", "id": "combo_right_label", "label": "Kit: Beschriftung Größe Hose", "default": "Größe Hose" },
+    { "type": "richtext", "id": "delivery_note", "label": "Lieferhinweis in der Kaufbox" },
+    { "type": "text", "id": "desc_label", "label": "Akkordeon: Beschreibung", "default": "Beschreibung" },
+    { "type": "text", "id": "highlights_heading", "label": "Überschrift Highlights", "default": "Die Highlights" },
+    { "type": "text", "id": "crosssell_heading", "label": "Überschrift Passt dazu", "default": "Passt dazu" },
+    { "type": "text", "id": "faq_heading", "label": "Überschrift FAQ", "default": "Häufige Fragen" },
+    { "type": "richtext", "id": "faq_sub", "label": "Text unter der FAQ-Überschrift" },
+    { "type": "header", "content": "Set-Ersparnis (nur Kit)" },
+    { "type": "product", "id": "part_a", "label": "Einzelteil 1 (Trikot)" },
+    { "type": "product", "id": "part_b", "label": "Einzelteil 2 (Hose)" },
+    { "type": "text", "id": "savings_text", "label": "Ersparnis-Text ([sum] = Einzelpreise, [save] = Ersparnis)", "default": "Einzeln [sum], du sparst [save]" },
+    { "type": "header", "content": "Inhalte" },
+    { "type": "collection", "id": "collection", "label": "Kollektion für Passt dazu" },
+    { "type": "textarea", "id": "colour_map", "label": "Farbfelder", "info": "Optionswert-ID:Farbe, getrennt mit |, z. B. 10322420760917:#c9a015" },
+    { "type": "textarea", "id": "en_map", "label": "Englische Bilder", "info": "Für Bilder mit deutschem Text: m<Medien-ID>=<Dateiname in Dateien>, getrennt mit |. Gilt für alle Sprachen außer Deutsch." }
+  ],
+  "blocks": [
+    {
+      "type": "trust", "name": "Vertrauenspunkt",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Symbol", "options": [ { "value": "truck", "label": "Versand" }, { "value": "return", "label": "Rückgabe" }, { "value": "shield", "label": "Schild" } ], "default": "truck" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "highlight", "name": "Highlight",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Bild" },
+        { "type": "text", "id": "title", "label": "Überschrift" },
+        { "type": "richtext", "id": "text", "label": "Text" },
+        { "type": "text", "id": "only_handle", "label": "Nur bei Produkt (Handle)", "info": "Leer = bei allen Produkten mit dieser Vorlage" }
+      ]
+    },
+    {
+      "type": "faq", "name": "FAQ",
+      "settings": [
+        { "type": "text", "id": "q", "label": "Frage" },
+        { "type": "richtext", "id": "a", "label": "Antwort" }
+      ]
+    }
+  ]
+}
+{% endschema %}
