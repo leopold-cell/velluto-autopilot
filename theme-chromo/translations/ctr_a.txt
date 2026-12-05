@@ -1,0 +1,342 @@
+@fr
+adding|Ajout au panier…
+box2|1 étui
+box_h2|Tout ce qu’il vous faut. Prêt à rouler.
+cmp_25|environ 25 g
+cmp_brand|Selon la marque
+cmp_c1|Lunettes de sport standard
+cmp_c2|Lunettes de marque premium
+cmp_eyebrow|Comparaison directe
+cmp_h2a|Pourquoi la
+cmp_model|Selon le modèle
+cmp_p|Les caractéristiques essentielles en un coup d’œil – sans promesses non prouvées.
+cmp_r1|Photochromique
+cmp_r3|Antibuée
+cmp_r4|Poids
+cmp_r5|Design italien
+cmp_r6|Essai de 30 jours sans risque
+cta1|Je la veux pour {{ price }}
+delivery|Livraison en 2 à 3 jours ouvrés
+det_alt|Velluto Chromo à monture noire et verre clair sur une pierre claire
+det_h2|Moins de poids. Plus de visibilité.
+err|Une erreur s’est produite. Veuillez réessayer.
+faq_h2|Questions fréquentes
+fr_black|Noir mat
+fr_white|Blanc mat
+h1|Une paire pour chaque lumière.
+li_guarantee|Essai de 30 jours sans risque
+li_pay|Paiement sécurisé
+li_ship|Livraison offerte dès {{ amount }}
+ln_1|clair → gris
+ln_2|REVO noir-rouge
+ln_3|clair → bleu
+ln_4|REVO violet
+logos_h|Partenaires et revendeurs
+m3_l|Protection UVA et UVB
+m4_l|Conçue en Italie
+m4_v|Lac de Garde
+no|Non
+rating|4,7/5 pour nos Velluto StradaPro
+rv_h2|Ce qu’en disent les cyclistes
+rv_note|Avis sur les Velluto StradaPro publiés sur velluto-shop.com. La Chromo reprend la même construction de monture.
+rv_rating|★★★★★ 4,7/5 pour les Velluto StradaPro
+sit_h2|Ça vous parle ?
+team_badge|Portée par l’équipe cycliste Volharding
+team_quote|« La Velluto Chromo s’adapte parfaitement aux conditions de lumière et ne serre pas sur les longues sorties. Parfaite pour la course comme pour les sorties tranquilles. »
+tint_alt|Vue du cycliste sur la route – simulation de la teinte photochromique
+tint_aria|Intensité lumineuse
+tint_disc|Simulation de la teinte du verre, pas une représentation mesurée des performances optiques.
+tint_h3|Une paire pour chaque lumière.
+tint_hi|Beaucoup d’UV
+tint_lo|Peu d’UV
+tint_p|Les verres photochromiques adaptent leur teinte à l’intensité des UV. De presque clair à foncé – S0–S3, S0–S2 pour Bianco Lago.
+tl_eyebrow|Dès le premier essai
+tl_h2a|Vos 30 premiers
+tl_h2b|jours.
+ugc_next|Image suivante
+ugc_prev|Image précédente
+use_road|Route
+use_running|Course à pied
+var_cat|Catégorie de filtre
+var_eyebrow|Choisissez votre couleur
+var_frame|Monture
+var_h2|Une paire. Quatre couleurs.
+var_lens|Verre
+yes|Oui
+f1_t|Légère sur les longues sorties.
+f1_d|Environ 25 g et des plaquettes nasales souples pour un port confortable.
+f2_t|Vision claire dans les montées.
+f2_d|Le traitement antibuée et la ventilation aident à éviter la buée sur les verres.
+f3_t|Protégé. Même en plein soleil.
+f3_d|L’UV400 filtre 100 % des rayons UVA et UVB.
+s1_t|Lumière changeante
+s1_d|De la route dégagée à l’ombre.
+s2_t|Verres embués
+s2_d|Quand la pente se raidit.
+s3_t|Points de pression après des heures
+s3_d|Quand la sortie s’allonge.
+t0_l|Tunnel
+t0_n|verre presque clair
+t1_l|Nuages
+t1_n|légèrement teinté
+t2_l|Soleil
+t2_n|teinte moyenne
+t3_l|Midi
+t3_n|teinte maximale
+tl1_k|Jour 1
+tl1_d|Vous les mettez, casque sur la tête, et c’est parti. Rien ne serre.
+tl2_k|Semaine 1
+tl2_d|Sortie matinale, tunnel, soleil de midi. Vous ne les enlevez plus.
+tl3_k|Semaine 2
+tl3_d|Pluie, montée, descente. Une vision claire dans toutes les situations.
+tl4_k|Jour 30
+tl4_d|Vous ne voulez plus d’autres lunettes. Et si c’est le cas : renvoyez-les simplement.
+rv1|Exactement ce que je cherchais. Légères, bien ajustées, elles restent en place sans qu’il faille les réajuster. Fiables à chaque sortie jusqu’ici.
+rv2|Je ne vais pas mentir, je les ai surtout achetées pour le look, mais elles sont vraiment performantes.
+rv3|L’ajustement est parfait, le design est super élégant et la qualité fait premium. L’étui est un vrai plus.
+rv4|Soleil, éclaboussures ou pluie : les StradaPro restent parfaitement nettes. La protection UV est excellente, rien ne s’embue.
+rv5|D’habitude, mes lunettes s’embuent un peu quand je monte lentement, surtout sans vent. Avec celles-ci, je n’ai pas eu ce problème du tout.
+rv6|Je les remarque à peine quand je roule, et c’est exactement ce que je veux. Elles ne glissent pas, ne s’embuent pas, juste une vision claire.
+rv7|Qualité et performance au top.
+q1|Est-ce qu’elles vont sous mon casque ?
+a1|La Chromo est conçue pour les casques route et gravel. Testez-la 30 jours avec votre casque – si elle ne convient pas, renvoyez-la.
+q3|À quelle vitesse le verre photochromique réagit-il ?
+a3|Le verre adapte sa teinte à l’intensité des UV et s’éclaircit à nouveau quand il y a moins d’UV, de la catégorie 0 (clair) à la catégorie 3 (variante bleue : jusqu’à la catégorie 2).
+q4|Est-ce qu’elles s’embuent ?
+a4|La ventilation et le traitement antibuée gardent votre vision claire, même dans une montée raide.
+q5|Les plaquettes nasales serrent-elles ?
+a5|Non. Avec environ 25 g et des plaquettes souples, vous pouvez les porter même après de longues sorties sans points de pression.
+q6|Que signifie UV400 ?
+a6|L’UV400 filtre 100 % des rayons UVA et UVB jusqu’à 400 nanomètres. C’est la norme la plus élevée pour les lunettes de soleil.
+q7|Quand serai-je livré ?
+a7|La livraison prend 2 à 3 jours ouvrés.
+q8|Puis-je aussi les utiliser en gravel ou en VTT ?
+a8|Oui. La Chromo est conçue pour la route et le gravel et s’adapte à toutes les lumières, sur la route comme en forêt.
+@it
+adding|Aggiunta al carrello…
+box2|1 custodia
+box_h2|Tutto ciò che ti serve. Pronto a pedalare.
+cmp_25|circa 25 g
+cmp_brand|Dipende dal marchio
+cmp_c1|Occhiali sportivi standard
+cmp_c2|Occhiali di marca premium
+cmp_eyebrow|Confronto diretto
+cmp_h2a|Perché gli
+cmp_model|Dipende dal modello
+cmp_p|Le caratteristiche principali in sintesi – senza promesse non dimostrate.
+cmp_r1|Fotocromatici
+cmp_r3|Antiappannamento
+cmp_r4|Peso
+cmp_r5|Design italiano
+cmp_r6|Prova di 30 giorni senza rischi
+cta1|Prendili a {{ price }}
+delivery|Consegna in 2–3 giorni lavorativi
+det_alt|Velluto Chromo con montatura nera e lente chiara su una pietra chiara
+det_h2|Meno peso. Più visibilità.
+err|Si è verificato un errore. Riprova.
+faq_h2|Domande frequenti
+fr_black|Nero opaco
+fr_white|Bianco opaco
+h1|Un paio per ogni luce.
+li_guarantee|Prova di 30 giorni senza rischi
+li_pay|Pagamento sicuro
+li_ship|Spedizione gratuita da {{ amount }}
+ln_1|chiara → grigia
+ln_2|REVO nero-rosso
+ln_3|chiara → blu
+ln_4|REVO viola
+logos_h|Partner e rivenditori
+m3_l|Protezione UVA e UVB
+m4_l|Progettati in Italia
+m4_v|Lago di Garda
+no|No
+rating|4,7/5 per i nostri Velluto StradaPro
+rv_h2|Cosa dicono i ciclisti
+rv_note|Recensioni dei Velluto StradaPro su velluto-shop.com. I Chromo hanno la stessa costruzione della montatura.
+rv_rating|★★★★★ 4,7/5 per i Velluto StradaPro
+sit_h2|Ti suona familiare?
+team_badge|Usati dal Volharding Cycling Team
+team_quote|“I Velluto Chromo si adattano perfettamente alle condizioni di luce e non stringono nelle uscite lunghe. Perfetti per le gare e per le uscite tranquille.”
+tint_alt|Vista del ciclista sulla strada – simulazione della tinta fotocromatica
+tint_aria|Intensità della luce
+tint_disc|Simulazione della tinta della lente, non una rappresentazione misurata delle prestazioni ottiche.
+tint_h3|Un paio per ogni luce.
+tint_hi|Molta luce UV
+tint_lo|Poca luce UV
+tint_p|Le lenti fotocromatiche adattano la tinta all’intensità dei raggi UV. Da quasi trasparenti a scure – S0–S3, S0–S2 per Bianco Lago.
+tl_eyebrow|Dalla prima prova
+tl_h2a|I tuoi primi
+tl_h2b|30 giorni.
+ugc_next|Immagine successiva
+ugc_prev|Immagine precedente
+use_road|Strada
+use_running|Corsa
+var_cat|Categoria filtro
+var_eyebrow|Scegli il tuo colore
+var_frame|Montatura
+var_h2|Un paio. Quattro colori.
+var_lens|Lente
+yes|Sì
+f1_t|Leggeri nelle uscite lunghe.
+f1_d|Circa 25 g e naselli morbidi per una calzata comoda.
+f2_t|Visuale chiara in salita.
+f2_d|Il trattamento antiappannamento e la ventilazione aiutano a evitare che le lenti si appannino.
+f3_t|Protetti. Anche al sole.
+f3_d|L’UV400 filtra il 100% dei raggi UVA e UVB.
+s1_t|Luce che cambia
+s1_d|Dalla strada aperta all’ombra.
+s2_t|Lenti appannate
+s2_d|Quando la salita si fa più ripida.
+s3_t|Pressione dopo ore
+s3_d|Quando l’uscita si allunga.
+t0_l|Galleria
+t0_n|lente quasi trasparente
+t1_l|Nuvole
+t1_n|leggermente colorata
+t2_l|Sole
+t2_n|tinta media
+t3_l|Mezzogiorno
+t3_n|tinta piena
+tl1_k|Giorno 1
+tl1_d|Li indossi, metti il casco e parti. Niente stringe.
+tl2_k|Settimana 1
+tl2_d|Uscita mattutina, galleria, sole di mezzogiorno. Non li togli più.
+tl3_k|Settimana 2
+tl3_d|Pioggia, salita, discesa. Visione chiara in ogni situazione.
+tl4_k|Giorno 30
+tl4_d|Non vuoi altri occhiali. E se invece sì: rimandaceli e basta.
+rv1|Esattamente quello che cercavo. Leggeri, calzano bene e restano al loro posto senza doverli sistemare. Finora affidabili in ogni uscita.
+rv2|Non mento, li ho comprati soprattutto per l’estetica, ma funzionano davvero.
+rv3|La calzata è perfetta, il design è elegantissimo e la qualità sembra premium. La custodia è un vero punto forte.
+rv4|Sole, schizzi o pioggia: gli StradaPro restano perfettamente nitidi. Ottima protezione UV, non si appanna nulla.
+rv5|Di solito gli occhiali iniziano ad appannarsi un po’ quando salgo piano, soprattutto senza vento. Con questi non ho avuto affatto questo problema.
+rv6|Quando pedalo quasi non li sento, ed è esattamente quello che voglio. Non scivolano, non si appannano, solo visione chiara.
+rv7|Qualità e prestazioni al top.
+q1|Stanno sotto il mio casco?
+a1|I Chromo sono pensati per caschi da strada e gravel. Provali 30 giorni con il tuo casco – se non vanno bene, rimandali indietro.
+q3|Quanto velocemente reagisce la lente fotocromatica?
+a3|La lente adatta la tinta all’intensità dei raggi UV e si schiarisce di nuovo quando c’è meno luce UV, dalla categoria 0 (trasparente) alla categoria 3 (variante blu: fino alla categoria 2).
+q4|Si appannano?
+a4|La ventilazione e il trattamento antiappannamento mantengono la visuale chiara anche su una salita ripida.
+q5|I naselli stringono?
+a5|No. Con circa 25 g e naselli morbidi puoi indossarli anche dopo uscite lunghe senza punti di pressione.
+q6|Cosa significa UV400?
+a6|L’UV400 filtra il 100% dei raggi UVA e UVB fino a 400 nanometri. È lo standard più elevato per gli occhiali da sole.
+q7|Quando arriva l’ordine?
+a7|La consegna richiede 2–3 giorni lavorativi.
+q8|Posso usarli anche per gravel o MTB?
+a8|Sì. I Chromo sono pensati per strada e gravel e si adattano a ogni luce, su strada come nel bosco.
+@es
+adding|Añadiendo a la cesta…
+box2|1 funda
+box_h2|Todo lo que necesitas. Listo para rodar.
+cmp_25|unos 25 g
+cmp_brand|Según la marca
+cmp_c1|Gafas deportivas estándar
+cmp_c2|Gafas de marca premium
+cmp_eyebrow|Comparación directa
+cmp_h2a|Por qué las
+cmp_model|Según el modelo
+cmp_p|Las características clave de un vistazo, sin promesas sin demostrar.
+cmp_r1|Fotocromáticas
+cmp_r3|Antivaho
+cmp_r4|Peso
+cmp_r5|Diseño italiano
+cmp_r6|Prueba de 30 días sin riesgo
+cta1|Consíguelas por {{ price }}
+delivery|Entrega en 2–3 días laborables
+det_alt|Velluto Chromo con montura negra y lente clara sobre una piedra clara
+det_h2|Menos peso. Más visión.
+err|Algo ha salido mal. Inténtalo de nuevo.
+faq_h2|Preguntas frecuentes
+fr_black|Negro mate
+fr_white|Blanco mate
+h1|Unas gafas para cada luz.
+li_guarantee|Prueba de 30 días sin riesgo
+li_pay|Pago seguro
+li_ship|Envío gratis desde {{ amount }}
+ln_1|clara → gris
+ln_2|REVO negro-rojo
+ln_3|clara → azul
+ln_4|REVO morado
+logos_h|Socios y distribuidores
+m3_l|Protección UVA y UVB
+m4_l|Diseñadas en Italia
+m4_v|Lago de Garda
+no|No
+rating|4,7/5 para nuestras Velluto StradaPro
+rv_h2|Lo que dicen los ciclistas
+rv_note|Opiniones sobre las Velluto StradaPro en velluto-shop.com. Las Chromo tienen la misma construcción de montura.
+rv_rating|★★★★★ 4,7/5 para las Velluto StradaPro
+sit_h2|¿Te suena?
+team_badge|Usadas por el Volharding Cycling Team
+team_quote|«Las Velluto Chromo se adaptan perfectamente a las condiciones de luz y no aprietan en las salidas largas. Perfectas para competir y para salidas tranquilas.»
+tint_alt|Vista del ciclista en la carretera – simulación del tintado fotocromático
+tint_aria|Intensidad de la luz
+tint_disc|Simulación del tintado de la lente, no una representación medida del rendimiento óptico.
+tint_h3|Unas gafas para cada luz.
+tint_hi|Mucha luz UV
+tint_lo|Poca luz UV
+tint_p|Las lentes fotocromáticas adaptan su tono a la intensidad UV. De casi transparentes a oscuras – S0–S3, S0–S2 en Bianco Lago.
+tl_eyebrow|Desde la primera prueba
+tl_h2a|Tus primeros
+tl_h2b|30 días.
+ugc_next|Imagen siguiente
+ugc_prev|Imagen anterior
+use_road|Carretera
+use_running|Running
+var_cat|Categoría de filtro
+var_eyebrow|Elige tu color
+var_frame|Montura
+var_h2|Unas gafas. Cuatro colores.
+var_lens|Lente
+yes|Sí
+f1_t|Ligeras en salidas largas.
+f1_d|Unos 25 g y almohadillas nasales suaves para un ajuste cómodo.
+f2_t|Visión clara en la subida.
+f2_d|El tratamiento antivaho y la ventilación ayudan a evitar que las lentes se empañen.
+f3_t|Protegido. Incluso al sol.
+f3_d|El UV400 filtra el 100 % de los rayos UVA y UVB.
+s1_t|Luz cambiante
+s1_d|De la carretera abierta a la sombra.
+s2_t|Lentes empañadas
+s2_d|Cuando la subida se empina.
+s3_t|Presión tras horas
+s3_d|Cuando la salida se alarga.
+t0_l|Túnel
+t0_n|lente casi transparente
+t1_l|Nubes
+t1_n|ligeramente tintada
+t2_l|Sol
+t2_n|tono medio
+t3_l|Mediodía
+t3_n|tono completo
+tl1_k|Día 1
+tl1_d|Te las pones, casco puesto y a rodar. Nada aprieta.
+tl2_k|Semana 1
+tl2_d|Salida matinal, túnel, sol de mediodía. Ya no te las quitas.
+tl3_k|Semana 2
+tl3_d|Lluvia, subida, bajada. Visión clara en cualquier situación.
+tl4_k|Día 30
+tl4_d|No quieres otras gafas. Y si no te convencen, simplemente devuélvelas.
+rv1|Justo lo que buscaba. Ligeras, buen ajuste y se quedan en su sitio sin tener que recolocarlas. Fiables en todas las salidas hasta ahora.
+rv2|No voy a mentir, las compré sobre todo por el look, pero de verdad rinden.
+rv3|El ajuste es perfecto, el diseño es elegantísimo y la calidad se nota premium. La funda es todo un acierto.
+rv4|Con sol, salpicaduras o lluvia, las StradaPro se mantienen perfectamente nítidas. La protección UV es excelente, nada se empaña.
+rv5|Normalmente las gafas se me empañan un poco cuando subo despacio, sobre todo sin viento. Con estas no he tenido ese problema en absoluto.
+rv6|Casi no las noto cuando ruedo, que es justo lo que quiero. No resbalan, no se empañan, solo visión clara.
+rv7|Calidad y rendimiento de primera.
+q1|¿Caben bajo mi casco?
+a1|Las Chromo están hechas para cascos de carretera y gravel. Pruébalas 30 días con tu casco; si no encajan, devuélvelas.
+q3|¿Con qué rapidez reacciona la lente fotocromática?
+a3|La lente adapta su tono a la intensidad UV y vuelve a aclararse cuando hay menos luz UV, de la categoría 0 (transparente) a la categoría 3 (variante azul: hasta la categoría 2).
+q4|¿Se empañan?
+a4|La ventilación y el tratamiento antivaho mantienen tu visión clara incluso en una subida empinada.
+q5|¿Aprietan las almohadillas nasales?
+a5|No. Con unos 25 g y almohadillas suaves puedes llevarlas incluso después de salidas largas sin puntos de presión.
+q6|¿Qué significa UV400?
+a6|El UV400 filtra el 100 % de los rayos UVA y UVB hasta 400 nanómetros. Es el estándar más alto para gafas de sol.
+q7|¿Cuándo llega mi pedido?
+a7|La entrega tarda 2–3 días laborables.
+q8|¿Puedo usarlas también para gravel o MTB?
+a8|Sí. Las Chromo están hechas para carretera y gravel y se adaptan a cualquier luz, en la carretera y en el bosque.

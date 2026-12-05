@@ -1,0 +1,342 @@
+@nl
+adding|Toevoegen aan winkelwagen…
+box2|1 etui
+box_h2|Alles wat je nodig hebt. Klaar om te rijden.
+cmp_25|ca. 25 g
+cmp_brand|Afhankelijk van het merk
+cmp_c1|Standaard sportbrillen
+cmp_c2|Premium merkbrillen
+cmp_eyebrow|Direct vergeleken
+cmp_h2a|Waarom de
+cmp_model|Afhankelijk van het model
+cmp_p|De belangrijkste kenmerken in één oogopslag – zonder onbewezen beloftes.
+cmp_r1|Fotochromisch
+cmp_r3|Anti-condens
+cmp_r4|Gewicht
+cmp_r5|Italiaans design
+cmp_r6|30 dagen risicoloos testen
+cta1|Bestel nu voor {{ price }}
+delivery|Levering in 2–3 werkdagen
+det_alt|Velluto Chromo met zwart montuur en heldere lens op een lichte steen
+det_h2|Minder gewicht. Meer zicht.
+err|Er ging iets mis. Probeer het opnieuw.
+faq_h2|Veelgestelde vragen
+fr_black|Mat zwart
+fr_white|Mat wit
+h1|Eén bril voor elk licht.
+li_guarantee|30 dagen risicoloos testen
+li_pay|Veilig betalen
+li_ship|Gratis verzending vanaf {{ amount }}
+ln_1|helder → grijs
+ln_2|REVO zwart-rood
+ln_3|helder → blauw
+ln_4|REVO paars
+logos_h|Partners en verkooppunten
+m3_l|UVA- en UVB-bescherming
+m4_l|Ontworpen in Italië
+m4_v|Gardameer
+no|Nee
+rating|4,7/5 voor onze Velluto StradaPro
+rv_h2|Wat renners zeggen
+rv_note|Reviews van de Velluto StradaPro op velluto-shop.com. De Chromo heeft dezelfde montuurconstructie.
+rv_rating|★★★★★ 4,7/5 voor de Velluto StradaPro
+sit_h2|Herkenbaar?
+team_badge|Gereden door het Volharding Cycling Team
+team_quote|“De Velluto Chromo past zich perfect aan de lichtomstandigheden aan en drukt niet tijdens lange ritten. Perfect voor wedstrijden en voor ontspannen ritten.”
+tint_alt|Zicht van de renner op de weg – simulatie van de fotochrome tint
+tint_aria|Lichtintensiteit
+tint_disc|Simulatie van de lenstint, geen gemeten weergave van de optische prestaties.
+tint_h3|Eén bril voor elk licht.
+tint_hi|Veel uv-licht
+tint_lo|Weinig uv-licht
+tint_p|Fotochrome lenzen passen hun tint aan de uv-intensiteit aan. Van bijna helder tot donker – S0–S3, S0–S2 bij Bianco Lago.
+tl_eyebrow|Vanaf de eerste keer opzetten
+tl_h2a|Je eerste
+tl_h2b|30 dagen.
+ugc_next|Volgende afbeelding
+ugc_prev|Vorige afbeelding
+use_road|Racefiets
+use_running|Hardlopen
+var_cat|Lichtcategorie
+var_eyebrow|Kies je kleur
+var_frame|Montuur
+var_h2|Eén bril. Vier kleuren.
+var_lens|Lens
+yes|Ja
+f1_t|Licht op lange ritten.
+f1_d|Ca. 25 g en zachte neuspads voor een comfortabele pasvorm.
+f2_t|Helder zicht bij het klimmen.
+f2_d|Anti-condenscoating en ventilatie helpen voorkomen dat de lenzen beslaan.
+f3_t|Beschermd. Ook in de zon.
+f3_d|UV400 filtert 100% van de UVA- en UVB-straling.
+s1_t|Wisselend licht
+s1_d|Van de open weg de schaduw in.
+s2_t|Beslagen lenzen
+s2_d|Als de klim steiler wordt.
+s3_t|Drukplekken na uren
+s3_d|Als de rit langer wordt.
+t0_l|Tunnel
+t0_n|lens bijna helder
+t1_l|Bewolkt
+t1_n|licht getint
+t2_l|Zon
+t2_n|middelmatige tint
+t3_l|Middag
+t3_n|volledige tint
+tl1_k|Dag 1
+tl1_d|Opzetten, helm op, wegrijden. Niets drukt.
+tl2_k|Week 1
+tl2_d|Ochtendrit, tunnel, middagzon. Je zet hem niet meer af.
+tl3_k|Week 2
+tl3_d|Regen, klim, afdaling. Helder zicht in elke situatie.
+tl4_k|Dag 30
+tl4_d|Je wilt geen andere bril meer. En als je dat wel wilt: stuur hem gewoon terug.
+rv1|Precies wat ik zocht. Licht, goede pasvorm en hij blijft zitten zonder dat je hem hoeft bij te stellen. Tot nu toe bij elke rit betrouwbaar.
+rv2|Eerlijk is eerlijk, ik kocht hem vooral voor de look, maar hij presteert echt.
+rv3|De pasvorm is perfect, het design ziet er ontzettend strak uit en de kwaliteit voelt premium. Het etui is echt een hoogtepunt.
+rv4|Zon, spatwater of regen: de StradaPro blijft perfect helder. De uv-bescherming is uitstekend, er beslaat niets.
+rv5|Normaal beginnen brillen bij langzaam klimmen een beetje te beslaan, vooral zonder wind. Met deze had ik daar helemaal geen last van.
+rv6|Ik merk hem tijdens het rijden nauwelijks, en dat is precies wat ik wil. Geen wegglijden, geen beslaan, gewoon helder zicht.
+rv7|Topkwaliteit en topprestaties.
+q1|Past hij onder mijn helm?
+a1|De Chromo is gemaakt voor race- en gravelhelmen. Test hem 30 dagen met je helm – past hij niet, stuur hem dan terug.
+q3|Hoe snel reageert de fotochrome lens?
+a3|De lens past zijn tint aan de uv-intensiteit aan en wordt weer lichter bij minder uv-licht, van categorie 0 (helder) tot categorie 3 (blauwe variant: tot categorie 2).
+q4|Beslaat hij?
+a4|De ventilatie en de anti-condenscoating houden je zicht helder, zelfs op een steile klim.
+q5|Drukken de neuspads?
+a5|Nee. Met ca. 25 g en zachte pads draag je hem ook na lange ritten zonder drukplekken.
+q6|Wat betekent UV400?
+a6|UV400 filtert 100% van de UVA- en UVB-straling tot 400 nanometer. Dat is de hoogste standaard voor zonnebrillen.
+q7|Wanneer wordt hij geleverd?
+a7|De levering duurt 2–3 werkdagen.
+q8|Kan ik hem ook voor gravel of MTB gebruiken?
+a8|Ja. De Chromo is gemaakt voor racefiets en gravel en past zich aan elk licht aan, op de weg en in het bos.
+@da
+adding|Lægger i kurven…
+box2|1 etui
+box_h2|Alt, hvad du har brug for. Klar til at køre.
+cmp_25|ca. 25 g
+cmp_brand|Afhænger af mærket
+cmp_c1|Almindelige sportsbriller
+cmp_c2|Premium-mærkebriller
+cmp_eyebrow|Direkte sammenligning
+cmp_h2a|Derfor
+cmp_model|Afhænger af modellen
+cmp_p|De vigtigste egenskaber på et øjeblik – uden udokumenterede løfter.
+cmp_r1|Fotokromisk
+cmp_r3|Anti-dug
+cmp_r4|Vægt
+cmp_r5|Italiensk design
+cmp_r6|30 dages risikofri prøveperiode
+cta1|Køb nu til {{ price }}
+delivery|Levering på 2–3 hverdage
+det_alt|Velluto Chromo med sort stel og klart glas på en lys sten
+det_h2|Mindre vægt. Mere udsyn.
+err|Noget gik galt. Prøv igen.
+faq_h2|Ofte stillede spørgsmål
+fr_black|Mat sort
+fr_white|Mat hvid
+h1|Ét par til alt lys.
+li_guarantee|30 dages risikofri prøveperiode
+li_pay|Sikker betaling
+li_ship|Gratis fragt fra {{ amount }}
+ln_1|klar → grå
+ln_2|REVO sort-rød
+ln_3|klar → blå
+ln_4|REVO lilla
+logos_h|Partnere og forhandlere
+m3_l|UVA- og UVB-beskyttelse
+m4_l|Designet i Italien
+m4_v|Gardasøen
+no|Nej
+rating|4,7/5 for vores Velluto StradaPro
+rv_h2|Det siger rytterne
+rv_note|Anmeldelser af Velluto StradaPro fra velluto-shop.com. Chromo har samme stelkonstruktion.
+rv_rating|★★★★★ 4,7/5 for Velluto StradaPro
+sit_h2|Kender du det?
+team_badge|Kørt af Volharding Cycling Team
+team_quote|“Velluto Chromo tilpasser sig perfekt til lysforholdene og trykker ikke på lange ture. Perfekt til løb og til afslappede ture.”
+tint_alt|Rytterens udsyn over vejen – simulering af den fotokromiske toning
+tint_aria|Lysintensitet
+tint_disc|Simulering af glassets toning, ikke en målt gengivelse af den optiske ydeevne.
+tint_h3|Ét par til alt lys.
+tint_hi|Meget UV-lys
+tint_lo|Lidt UV-lys
+tint_p|Fotokromiske glas tilpasser toningen til UV-intensiteten. Fra næsten klar til mørk – S0–S3, S0–S2 for Bianco Lago.
+tl_eyebrow|Fra første gang du tager dem på
+tl_h2a|Dine første
+tl_h2b|30 dage.
+ugc_next|Næste billede
+ugc_prev|Forrige billede
+use_road|Landevej
+use_running|Løb
+var_cat|Lyskategori
+var_eyebrow|Vælg din farve
+var_frame|Stel
+var_h2|Ét par. Fire farver.
+var_lens|Glas
+yes|Ja
+f1_t|Lette på lange ture.
+f1_d|Ca. 25 g og bløde næsepuder for en behagelig pasform.
+f2_t|Klart udsyn på stigningen.
+f2_d|Anti-dug-belægning og ventilation hjælper med at holde glassene fri for dug.
+f3_t|Beskyttet. Også i solen.
+f3_d|UV400 filtrerer 100 % af UVA- og UVB-strålingen.
+s1_t|Skiftende lys
+s1_d|Fra den åbne vej ind i skyggen.
+s2_t|Duggede glas
+s2_d|Når stigningen bliver stejlere.
+s3_t|Tryk efter flere timer
+s3_d|Når turen bliver længere.
+t0_l|Tunnel
+t0_n|glas næsten klart
+t1_l|Skyer
+t1_n|let tonet
+t2_l|Sol
+t2_n|middel toning
+t3_l|Middag
+t3_n|fuld toning
+tl1_k|Dag 1
+tl1_d|Tag dem på, hjelmen på, og kør. Intet trykker.
+tl2_k|Uge 1
+tl2_d|Morgentur, tunnel, middagssol. Du tager dem aldrig af.
+tl3_k|Uge 2
+tl3_d|Regn, stigning, nedkørsel. Klart udsyn i alle situationer.
+tl4_k|Dag 30
+tl4_d|Du vil ikke have andre briller. Og hvis du vil: send dem bare tilbage.
+rv1|Præcis hvad jeg ledte efter. Lette, god pasform, og de sidder fast uden at skulle justeres. Pålidelige på hver tur indtil nu.
+rv2|Jeg vil ikke lyve, jeg købte dem mest for udseendet, men de præsterer faktisk.
+rv3|Pasformen er perfekt, designet ser utroligt elegant ud, og kvaliteten føles premium. Etuiet er et rigtigt højdepunkt.
+rv4|Uanset sol, sprøjt eller regn forbliver StradaPro helt klare. UV-beskyttelsen er fremragende, intet dugger.
+rv5|Normalt begynder briller at dugge lidt, når jeg kører langsomt op ad bakke, især uden vind. Med disse havde jeg slet ikke det problem.
+rv6|Jeg mærker dem knap, når jeg kører, og det er præcis, hvad jeg vil have. Ingen glidning, ingen dug, bare klart udsyn.
+rv7|Topkvalitet og topydelse.
+q1|Passer de under min hjelm?
+a1|Chromo er lavet til landevejs- og gravelhjelme. Test den i 30 dage med din hjelm – passer den ikke, så send den tilbage.
+q3|Hvor hurtigt reagerer det fotokromiske glas?
+a3|Glasset tilpasser toningen til UV-intensiteten og bliver lysere igen, når der er mindre UV-lys, fra kategori 0 (klar) til kategori 3 (blå variant: op til kategori 2).
+q4|Dugger de?
+a4|Ventilationen og anti-dug-belægningen holder dit udsyn klart, selv på en stejl stigning.
+q5|Trykker næsepuderne?
+a5|Nej. Med ca. 25 g og bløde puder kan du bære dem efter lange ture uden trykmærker.
+q6|Hvad betyder UV400?
+a6|UV400 filtrerer 100 % af UVA- og UVB-strålingen op til 400 nanometer. Det er den højeste standard for solbriller.
+q7|Hvornår bliver de leveret?
+a7|Leveringen tager 2–3 hverdage.
+q8|Kan jeg også bruge dem til gravel eller MTB?
+a8|Ja. Chromo er lavet til landevej og gravel og tilpasser sig alt lys, på vejen som i skoven.
+@nb
+adding|Legger i handlekurven…
+box2|1 etui
+box_h2|Alt du trenger. Klar til å sykle.
+cmp_25|ca. 25 g
+cmp_brand|Avhenger av merket
+cmp_c1|Vanlige sportsbriller
+cmp_c2|Premium merkebriller
+cmp_eyebrow|Direkte sammenligning
+cmp_h2a|Derfor
+cmp_model|Avhenger av modellen
+cmp_p|De viktigste egenskapene på et øyeblikk – uten udokumenterte løfter.
+cmp_r1|Fotokromatisk
+cmp_r3|Anti-dugg
+cmp_r4|Vekt
+cmp_r5|Italiensk design
+cmp_r6|30 dagers risikofri prøveperiode
+cta1|Kjøp nå for {{ price }}
+delivery|Levering på 2–3 virkedager
+det_alt|Velluto Chromo med svart innfatning og klart glass på en lys stein
+det_h2|Mindre vekt. Mer utsyn.
+err|Noe gikk galt. Prøv igjen.
+faq_h2|Ofte stilte spørsmål
+fr_black|Matt svart
+fr_white|Matt hvit
+h1|Ett par for alt lys.
+li_guarantee|30 dagers risikofri prøveperiode
+li_pay|Sikker betaling
+li_ship|Gratis frakt fra {{ amount }}
+ln_1|klar → grå
+ln_2|REVO svart-rød
+ln_3|klar → blå
+ln_4|REVO lilla
+logos_h|Partnere og forhandlere
+m3_l|UVA- og UVB-beskyttelse
+m4_l|Designet i Italia
+m4_v|Gardasjøen
+no|Nei
+rating|4,7/5 for vår Velluto StradaPro
+rv_h2|Dette sier syklistene
+rv_note|Anmeldelser av Velluto StradaPro fra velluto-shop.com. Chromo har samme innfatningskonstruksjon.
+rv_rating|★★★★★ 4,7/5 for Velluto StradaPro
+sit_h2|Kjenner du deg igjen?
+team_badge|Brukt av Volharding Cycling Team
+team_quote|“Velluto Chromo tilpasser seg perfekt til lysforholdene og trykker ikke på lange turer. Perfekt til ritt og til rolige turer.”
+tint_alt|Syklistens utsyn over veien – simulering av den fotokromatiske tonen
+tint_aria|Lysintensitet
+tint_disc|Simulering av glassets toning, ikke en målt gjengivelse av den optiske ytelsen.
+tint_h3|Ett par for alt lys.
+tint_hi|Mye UV-lys
+tint_lo|Lite UV-lys
+tint_p|Fotokromatiske glass tilpasser toningen til UV-intensiteten. Fra nesten klart til mørkt – S0–S3, S0–S2 for Bianco Lago.
+tl_eyebrow|Fra første gang du tar dem på
+tl_h2a|Dine første
+tl_h2b|30 dager.
+ugc_next|Neste bilde
+ugc_prev|Forrige bilde
+use_road|Landevei
+use_running|Løping
+var_cat|Lyskategori
+var_eyebrow|Velg din farge
+var_frame|Innfatning
+var_h2|Ett par. Fire farger.
+var_lens|Glass
+yes|Ja
+f1_t|Lette på lange turer.
+f1_d|Ca. 25 g og myke neseputer for behagelig passform.
+f2_t|Klart utsyn i motbakken.
+f2_d|Anti-dugg-belegg og ventilasjon bidrar til å holde glassene fri for dugg.
+f3_t|Beskyttet. Også i sola.
+f3_d|UV400 filtrerer 100 % av UVA- og UVB-strålingen.
+s1_t|Skiftende lys
+s1_d|Fra den åpne veien inn i skyggen.
+s2_t|Duggete glass
+s2_d|Når bakken blir brattere.
+s3_t|Trykk etter flere timer
+s3_d|Når turen blir lengre.
+t0_l|Tunnel
+t0_n|glass nesten klart
+t1_l|Skyer
+t1_n|lett tonet
+t2_l|Sol
+t2_n|middels toning
+t3_l|Midt på dagen
+t3_n|full toning
+tl1_k|Dag 1
+tl1_d|Ta dem på, hjelmen på, og sykle. Ingenting trykker.
+tl2_k|Uke 1
+tl2_d|Morgentur, tunnel, middagssol. Du tar dem aldri av.
+tl3_k|Uke 2
+tl3_d|Regn, motbakke, utforkjøring. Klart utsyn i alle situasjoner.
+tl4_k|Dag 30
+tl4_d|Du vil ikke ha andre briller. Og hvis du vil: bare send dem tilbake.
+rv1|Akkurat det jeg lette etter. Lette, god passform, og de sitter på plass uten å måtte justeres. Pålitelige på hver tur så langt.
+rv2|Skal ikke lyve, jeg kjøpte dem mest for utseendet, men de leverer faktisk.
+rv3|Passformen er perfekt, designet ser utrolig stilig ut, og kvaliteten føles premium. Etuiet er et skikkelig høydepunkt.
+rv4|Sol, sprut eller regn: StradaPro holder seg helt klare. UV-beskyttelsen er utmerket, ingenting dugger.
+rv5|Vanligvis begynner briller å dugge litt når jeg klatrer sakte, spesielt uten vind. Med disse hadde jeg ikke det problemet i det hele tatt.
+rv6|Jeg merker dem knapt når jeg sykler, og det er akkurat det jeg vil. Ingen skliing, ingen dugg, bare klart utsyn.
+rv7|Toppkvalitet og toppytelse.
+q1|Passer de under hjelmen min?
+a1|Chromo er laget for landeveis- og gravelhjelmer. Test den i 30 dager med hjelmen din – passer den ikke, sender du den tilbake.
+q3|Hvor raskt reagerer det fotokromatiske glasset?
+a3|Glasset tilpasser toningen til UV-intensiteten og blir lysere igjen når det er mindre UV-lys, fra kategori 0 (klart) til kategori 3 (blå variant: opptil kategori 2).
+q4|Dugger de?
+a4|Ventilasjonen og anti-dugg-belegget holder utsynet klart, selv i en bratt motbakke.
+q5|Trykker neseputene?
+a5|Nei. Med ca. 25 g og myke puter kan du bruke dem etter lange turer uten trykkmerker.
+q6|Hva betyr UV400?
+a6|UV400 filtrerer 100 % av UVA- og UVB-strålingen opptil 400 nanometer. Det er den høyeste standarden for solbriller.
+q7|Når blir de levert?
+a7|Leveringen tar 2–3 virkedager.
+q8|Kan jeg også bruke dem til gravel eller MTB?
+a8|Ja. Chromo er laget for landevei og gravel og tilpasser seg alt lys, på veien som i skogen.
