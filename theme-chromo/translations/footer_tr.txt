@@ -1,0 +1,230 @@
+@de
+buy|JETZT KAUFEN
+contact|KONTAKT
+chat|LASS UNS SCHREIBEN
+commsub|COMMUNITY
+join|WERDE TEIL DER COMMUNITY
+about|ÜBER UNS
+more|MEHR ERFAHREN
+glasses|FAHRRADBRILLEN
+ourcomm|UNSERE COMMUNITY
+t1|30 Tage risikofrei testen
+c1|Teste die Velluto Brille 30 Tage risikofrei mit deinem Helm. Passt sie nicht? Schick sie einfach zurück.
+t2|Schneller Versand
+c2|Blitzschnell versendet – innerhalb von 48 Stunden.
+t3|Kundenservice
+c3|Wir sind Montag bis Freitag für dich da – persönlich & zuverlässig.     <a href="mailto:support@velluto-brand.com" target="_blank" title="mailto:support@velluto-brand.com">support@velluto-brand.com</a>
+t4|Sichere Zahlung
+c4|Deine Zahlungsdaten sind bei uns sicher verschlüsselt. Alle gängigen Zahlungsmethoden werden unterstützt.
+abouttitle|ÜBER UNS
+aboutbody|<p>Velluto [italienisch: Samt] wurde im Sommer 2023 am Ostufer des Gardasees gegründet.<br/><br/>Inspiriert von langen Ausfahrten, gekühltem Weißwein und sonnigen Nachmittagen war die Idee einfach und klar: Performance-Brillen mit italienischer Seele zu schaffen.</p>
+nlt|Erhalte Zugang zu exklusiven Angeboten
+nlc|<p>Neukunden erhalten einmalig 10 % Rabatt.</p>
+nld|<p>Mit der Anmeldung zu unserem Newsletter stimmst du unserer Datenschutzerklärung zu.</p>
+@nl
+buy|NU KOPEN
+contact|CONTACT
+chat|STUUR ONS EEN BERICHT
+commsub|COMMUNITY
+join|WORD DEEL VAN DE COMMUNITY
+about|OVER ONS
+more|MEER WETEN
+glasses|FIETSBRILLEN
+ourcomm|ONZE COMMUNITY
+t1|30 dagen risicoloos testen
+c1|Test de Velluto-bril 30 dagen risicoloos met je helm. Past hij niet? Stuur hem gewoon terug.
+t2|Snelle verzending
+c2|Bliksemsnel verzonden – binnen 48 uur.
+t3|Klantenservice
+c3|We staan van maandag tot vrijdag voor je klaar – persoonlijk en betrouwbaar.     <a href="mailto:support@velluto-brand.com" target="_blank" title="mailto:support@velluto-brand.com">support@velluto-brand.com</a>
+t4|Veilig betalen
+c4|Je betaalgegevens worden bij ons veilig versleuteld. Alle gangbare betaalmethoden worden ondersteund.
+abouttitle|OVER ONS
+aboutbody|<p>Velluto [Italiaans: fluweel] werd in de zomer van 2023 opgericht aan de oostelijke oever van het Gardameer.<br/><br/>Geïnspireerd door lange ritten, gekoelde witte wijn en zonnige middagen was het idee simpel en helder: prestatiebrillen maken met een Italiaanse ziel.</p>
+nlt|Krijg toegang tot exclusieve aanbiedingen
+nlc|<p>Nieuwe klanten krijgen eenmalig 10% korting.</p>
+nld|<p>Door je aan te melden voor onze nieuwsbrief ga je akkoord met ons privacybeleid.</p>
+@fr
+buy|ACHETER
+contact|CONTACT
+chat|ÉCRIVEZ-NOUS
+commsub|COMMUNAUTÉ
+join|REJOIGNEZ LA COMMUNAUTÉ
+about|À PROPOS
+more|EN SAVOIR PLUS
+glasses|LUNETTES DE VÉLO
+ourcomm|NOTRE COMMUNAUTÉ
+t1|Essai de 30 jours sans risque
+c1|Testez les lunettes Velluto pendant 30 jours sans risque avec votre casque. Elles ne conviennent pas ? Renvoyez-les simplement.
+t2|Expédition rapide
+c2|Expédiées très rapidement – sous 48 heures.
+t3|Service client
+c3|Nous sommes là pour vous du lundi au vendredi – de façon personnelle et fiable.     <a href="mailto:support@velluto-brand.com" target="_blank" title="mailto:support@velluto-brand.com">support@velluto-brand.com</a>
+t4|Paiement sécurisé
+c4|Vos données de paiement sont chiffrées en toute sécurité. Tous les moyens de paiement courants sont acceptés.
+abouttitle|À PROPOS
+aboutbody|<p>Velluto [italien : velours] a été fondée à l’été 2023 sur la rive est du lac de Garde.<br/><br/>Inspirée par les longues sorties, le vin blanc bien frais et les après-midis ensoleillés, l’idée était simple et claire : créer des lunettes de performance à l’âme italienne.</p>
+nlt|Accédez à des offres exclusives
+nlc|<p>Les nouveaux clients bénéficient d’une remise unique de 10 %.</p>
+nld|<p>En vous inscrivant à notre newsletter, vous acceptez notre politique de confidentialité.</p>
+@it
+buy|ACQUISTA ORA
+contact|CONTATTI
+chat|SCRIVICI
+commsub|COMMUNITY
+join|ENTRA NELLA COMMUNITY
+about|CHI SIAMO
+more|SCOPRI DI PIÙ
+glasses|OCCHIALI DA CICLISMO
+ourcomm|LA NOSTRA COMMUNITY
+t1|Prova di 30 giorni senza rischi
+c1|Prova gli occhiali Velluto per 30 giorni senza rischi con il tuo casco. Non vanno bene? Rimandaceli e basta.
+t2|Spedizione rapida
+c2|Spediti in un lampo – entro 48 ore.
+t3|Servizio clienti
+c3|Siamo a tua disposizione dal lunedì al venerdì – in modo personale e affidabile.     <a href="mailto:support@velluto-brand.com" target="_blank" title="mailto:support@velluto-brand.com">support@velluto-brand.com</a>
+t4|Pagamento sicuro
+c4|I tuoi dati di pagamento sono crittografati in modo sicuro. Sono supportati tutti i metodi di pagamento più comuni.
+abouttitle|CHI SIAMO
+aboutbody|<p>Velluto è nata nell’estate del 2023 sulla sponda orientale del Lago di Garda.<br/><br/>Ispirata da lunghe uscite in bici, vino bianco fresco e pomeriggi assolati, l’idea era semplice e chiara: creare occhiali performanti con un’anima italiana.</p>
+nlt|Accedi a offerte esclusive
+nlc|<p>I nuovi clienti ricevono uno sconto una tantum del 10%.</p>
+nld|<p>Iscrivendoti alla nostra newsletter accetti la nostra informativa sulla privacy.</p>
+@es
+buy|COMPRAR AHORA
+contact|CONTACTO
+chat|ESCRÍBENOS
+commsub|COMUNIDAD
+join|ÚNETE A LA COMUNIDAD
+about|SOBRE NOSOTROS
+more|MÁS INFORMACIÓN
+glasses|GAFAS DE CICLISMO
+ourcomm|NUESTRA COMUNIDAD
+t1|Prueba de 30 días sin riesgo
+c1|Prueba las gafas Velluto 30 días sin riesgo con tu casco. ¿No te quedan bien? Simplemente devuélvelas.
+t2|Envío rápido
+c2|Enviadas rapidísimo, en un plazo de 48 horas.
+t3|Atención al cliente
+c3|Estamos a tu disposición de lunes a viernes, de forma personal y fiable.     <a href="mailto:support@velluto-brand.com" target="_blank" title="mailto:support@velluto-brand.com">support@velluto-brand.com</a>
+t4|Pago seguro
+c4|Tus datos de pago se cifran de forma segura. Aceptamos todos los métodos de pago habituales.
+abouttitle|SOBRE NOSOTROS
+aboutbody|<p>Velluto [en italiano: terciopelo] se fundó en el verano de 2023 en la orilla este del lago de Garda.<br/><br/>Inspirada en largas rutas, vino blanco bien frío y tardes de sol, la idea era simple y clara: crear gafas de alto rendimiento con alma italiana.</p>
+nlt|Accede a ofertas exclusivas
+nlc|<p>Los nuevos clientes reciben un descuento único del 10 %.</p>
+nld|<p>Al suscribirte a nuestra newsletter, aceptas nuestra política de privacidad.</p>
+@da
+buy|KØB NU
+contact|KONTAKT
+chat|SKRIV TIL OS
+commsub|COMMUNITY
+join|BLIV EN DEL AF COMMUNITYET
+about|OM OS
+more|LÆS MERE
+glasses|CYKELBRILLER
+ourcomm|VORES COMMUNITY
+t1|30 dages risikofri prøveperiode
+c1|Test Velluto-brillerne i 30 dage uden risiko med din hjelm. Passer de ikke? Send dem bare tilbage.
+t2|Hurtig levering
+c2|Sendes lynhurtigt – inden for 48 timer.
+t3|Kundeservice
+c3|Vi er her for dig mandag til fredag – personligt og pålideligt.     <a href="mailto:support@velluto-brand.com" target="_blank" title="mailto:support@velluto-brand.com">support@velluto-brand.com</a>
+t4|Sikker betaling
+c4|Dine betalingsoplysninger er sikkert krypteret hos os. Alle almindelige betalingsmetoder understøttes.
+abouttitle|OM OS
+aboutbody|<p>Velluto [italiensk: fløjl] blev grundlagt i sommeren 2023 ved Gardasøens østlige bred.<br/><br/>Inspireret af lange ture, kølig hvidvin og solrige eftermiddage var idéen enkel og klar: at skabe performancebriller med en italiensk sjæl.</p>
+nlt|Få adgang til eksklusive tilbud
+nlc|<p>Nye kunder får en engangsrabat på 10 %.</p>
+nld|<p>Ved at tilmelde dig vores nyhedsbrev accepterer du vores privatlivspolitik.</p>
+@nb
+buy|KJØP NÅ
+contact|KONTAKT
+chat|SKRIV TIL OSS
+commsub|COMMUNITY
+join|BLI EN DEL AV COMMUNITYET
+about|OM OSS
+more|LES MER
+glasses|SYKKELBRILLER
+ourcomm|VÅRT COMMUNITY
+t1|30 dagers risikofri prøveperiode
+c1|Test Velluto-brillene i 30 dager uten risiko med hjelmen din. Passer de ikke? Bare send dem tilbake.
+t2|Rask levering
+c2|Sendes lynraskt – innen 48 timer.
+t3|Kundeservice
+c3|Vi er her for deg mandag til fredag – personlig og pålitelig.     <a href="mailto:support@velluto-brand.com" target="_blank" title="mailto:support@velluto-brand.com">support@velluto-brand.com</a>
+t4|Sikker betaling
+c4|Betalingsopplysningene dine er sikkert kryptert hos oss. Alle vanlige betalingsmetoder støttes.
+abouttitle|OM OSS
+aboutbody|<p>Velluto [italiensk: fløyel] ble grunnlagt sommeren 2023 ved Gardasjøens østlige bredd.<br/><br/>Inspirert av lange turer, kald hvitvin og solfylte ettermiddager var ideen enkel og klar: å lage ytelsesbriller med en italiensk sjel.</p>
+nlt|Få tilgang til eksklusive tilbud
+nlc|<p>Nye kunder får en engangsrabatt på 10 %.</p>
+nld|<p>Ved å melde deg på nyhetsbrevet vårt godtar du personvernerklæringen vår.</p>
+@sv
+buy|KÖP NU
+contact|KONTAKT
+chat|SKRIV TILL OSS
+commsub|COMMUNITY
+join|BLI EN DEL AV COMMUNITYT
+about|OM OSS
+more|LÄS MER
+glasses|CYKELGLASÖGON
+ourcomm|VÅR COMMUNITY
+t1|30 dagars riskfri provperiod
+c1|Testa Velluto-glasögonen i 30 dagar utan risk med din hjälm. Passar de inte? Skicka bara tillbaka dem.
+t2|Snabb leverans
+c2|Skickas blixtsnabbt – inom 48 timmar.
+t3|Kundservice
+c3|Vi finns här för dig måndag till fredag – personligt och pålitligt.     <a href="mailto:support@velluto-brand.com" target="_blank" title="mailto:support@velluto-brand.com">support@velluto-brand.com</a>
+t4|Säker betalning
+c4|Dina betalningsuppgifter krypteras säkert hos oss. Alla vanliga betalningsmetoder stöds.
+abouttitle|OM OSS
+aboutbody|<p>Velluto [italienska: sammet] grundades sommaren 2023 vid Gardasjöns östra strand.<br/><br/>Inspirerat av långa turer, kylt vitt vin och soliga eftermiddagar var idén enkel och tydlig: att skapa prestandaglasögon med en italiensk själ.</p>
+nlt|Få tillgång till exklusiva erbjudanden
+nlc|<p>Nya kunder får en engångsrabatt på 10 %.</p>
+nld|<p>Genom att anmäla dig till vårt nyhetsbrev godkänner du vår integritetspolicy.</p>
+@pl
+buy|KUP TERAZ
+contact|KONTAKT
+chat|NAPISZ DO NAS
+commsub|SPOŁECZNOŚĆ
+join|DOŁĄCZ DO SPOŁECZNOŚCI
+about|O NAS
+more|DOWIEDZ SIĘ WIĘCEJ
+glasses|OKULARY ROWEROWE
+ourcomm|NASZA SPOŁECZNOŚĆ
+t1|30 dni testu bez ryzyka
+c1|Przetestuj okulary Velluto przez 30 dni bez ryzyka ze swoim kaskiem. Nie pasują? Po prostu je odeślij.
+t2|Szybka wysyłka
+c2|Wysyłka błyskawiczna – w ciągu 48 godzin.
+t3|Obsługa klienta
+c3|Jesteśmy do Twojej dyspozycji od poniedziałku do piątku – osobiście i niezawodnie.     <a href="mailto:support@velluto-brand.com" target="_blank" title="mailto:support@velluto-brand.com">support@velluto-brand.com</a>
+t4|Bezpieczna płatność
+c4|Twoje dane płatnicze są u nas bezpiecznie szyfrowane. Obsługujemy wszystkie popularne metody płatności.
+abouttitle|O NAS
+aboutbody|<p>Velluto [wł. aksamit] powstało latem 2023 roku na wschodnim brzegu jeziora Garda.<br/><br/>Zainspirowani długimi trasami, schłodzonym białym winem i słonecznymi popołudniami, mieliśmy prosty i jasny pomysł: stworzyć sportowe okulary z włoską duszą.</p>
+nlt|Uzyskaj dostęp do ekskluzywnych ofert
+nlc|<p>Nowi klienci otrzymują jednorazowy rabat 10%.</p>
+nld|<p>Zapisując się do naszego newslettera, akceptujesz naszą politykę prywatności.</p>
+@pt-PT
+buy|COMPRAR AGORA
+contact|CONTACTO
+chat|ESCREVA-NOS
+commsub|COMUNIDADE
+join|JUNTE-SE À COMUNIDADE
+about|SOBRE NÓS
+more|SAIBA MAIS
+glasses|ÓCULOS DE CICLISMO
+ourcomm|A NOSSA COMUNIDADE
+t1|30 dias de teste sem risco
+c1|Teste os óculos Velluto durante 30 dias sem risco com o seu capacete. Não servem? Basta devolvê-los.
+t2|Envio rápido
+c2|Enviados num instante – no prazo de 48 horas.
+t3|Apoio ao cliente
+c3|Estamos disponíveis de segunda a sexta-feira – de forma pessoal e fiável.     <a href="mailto:support@velluto-brand.com" target="_blank" title="mailto:support@velluto-brand.com">support@velluto-brand.com</a>
+t4|Pagamento seguro
+c4|Os seus dados de pagamento são encriptados com segurança. São aceites todos os métodos de pagamento habituais.
+abouttitle|SOBRE NÓS
+aboutbody|<p>A Velluto [em italiano: veludo] foi fundada no verão de 2023 na margem oriental do Lago de Garda.<br/><br/>Inspirada por longas voltas, vinho branco fresco e tardes de sol, a ideia era simples e clara: criar óculos de alto desempenho com alma italiana.</p>
+nlt|Aceda a ofertas exclusivas
+nlc|<p>Os novos clientes recebem um desconto único de 10%.</p>
+nld|<p>Ao subscrever a nossa newsletter, aceita a nossa política de privacidade.</p>
