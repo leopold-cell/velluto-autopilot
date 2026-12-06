@@ -173,7 +173,7 @@
 
 /* VERGLEICH */
 .vc-cmp{display:grid;gap:2rem}
-.vc-table{overflow-x:auto;border:1px solid var(--vc-line);background:#fff}
+.vc-table{position:relative;overflow-x:auto;border:1px solid var(--vc-line);background:#fff}
 .vc-table table{width:100%;border-collapse:collapse;min-width:34rem;font-size:.9rem}
 .vc-table th,.vc-table td{padding:.9rem 1rem;border-bottom:1px solid var(--vc-line);text-align:left}
 .vc-table thead th{font-weight:500;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--vc-muted)}
