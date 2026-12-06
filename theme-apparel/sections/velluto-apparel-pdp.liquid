@@ -321,6 +321,10 @@
 
   <script type="application/json" id="va-variants">{{ product.variants | json }}</script>
   <script type="application/json" id="va-money">{{ shop.money_format | json }}</script>
+  {%- comment -%} Dez 2026: Produkte mit mehr als 250 Varianten (Winter-Set: 504). product.variants liefert in Liquid nur 250;
+    fehlende Kombinationen laedt das Skript ueber ?option_values=…&section_id=… nach (va-cur der Antwort). {%- endcomment -%}
+  <script type="application/json" id="va-cur">{{ cur | json }}</script>
+  <script type="application/json" id="va-ovmap">[{%- for option in product.options_with_values -%}{ {%- for value in option.values -%}{{ value.name | json }}:{{ value.id }}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%} }{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]</script>
 </div>
 
 <style>
@@ -476,10 +480,28 @@
       if(o.dataset.combo){ var l=o.querySelector('[data-side=l] [aria-pressed=true]'), r=o.querySelector('[data-side=r] [aria-pressed=true]'); s[i]=(l?l.dataset.v:'')+' + '+(r?r.dataset.v:''); }
       else { var b=o.querySelector('[aria-pressed=true]'); s[i]=b?b.dataset.v:''; } }); return s; }
   function find(s){ for(var k=0;k<variants.length;k++){ var v=variants[k], ok=true; for(var j=0;j<s.length;j++){ if(v.options[j]!==s[j]){ok=false;break;} } if(ok) return v; } return null; }
+  var ovmap=[]; try{ ovmap=JSON.parse(document.getElementById('va-ovmap').textContent||'[]'); }catch(e){}
+  var vcache={}, vreq=0;
+  function fetchVariant(s, done){
+    var ids=[]; for(var j=0;j<s.length;j++){ var m=ovmap[j]||{}; if(!(s[j] in m)){ done(null); return; } ids.push(m[s[j]]); }
+    var key=ids.join(','); if(key in vcache){ done(vcache[key]); return; }
+    var my=++vreq;
+    fetch(location.pathname+'?option_values='+key+'&section_id='+encodeURIComponent(root.dataset.section),{credentials:'same-origin'})
+      .then(function(r){ return r.text(); })
+      .then(function(t){ var d=new DOMParser().parseFromString(t,'text/html'), el=d.getElementById('va-cur'), v=null;
+        try{ v=el?JSON.parse(el.textContent):null; }catch(e){ v=null; }
+        if(v && v.options){ for(var j=0;j<s.length;j++){ if(v.options[j]!==s[j]){ v=null; break; } } }
+        vcache[key]=v; if(v){ variants.push(v); } if(my===vreq) done(v); })
+      .catch(function(){ if(my===vreq) done(null); });
+  }
   function update(){ var s=selected(), v=find(s);
     opts.forEach(function(o){ var i=+o.dataset.index; if(o.dataset.combo){ var lr=s[i].split(' + '); var lo=o.querySelector('[data-combo-l-out]'), ro=o.querySelector('[data-combo-r-out]'); if(lo) lo.textContent=lr[0]; if(ro) ro.textContent=lr[1]; } else { var out=o.querySelector('[data-out]'); if(out) out.textContent=s[i]; } });
+    if(v){ apply(v); return; }
+    atc.disabled=true; vreq++;
+    fetchVariant(s, function(fv){ var now=selected(); if(now.join('|')!==s.join('|')) return; if(fv) apply(fv); else atc.disabled=true; });
+  }
+  function apply(v){
     var label=atc.querySelector('[data-atc-label]');
-    if(!v){ atc.disabled=true; return; }
     vid.value=v.id; atc.disabled=!v.available;
     label.textContent=v.available?{{ section.settings.atc_label | json }}:{{ section.settings.soldout_label | json }};
     var pr=money(v.price); document.getElementById('va-price').textContent=pr; document.getElementById('va-atc-price').textContent=pr; var sp=document.getElementById('va-sticky-price'); if(sp) sp.textContent=pr;
