@@ -88,7 +88,9 @@
         <h1 class="va-title">{{ product.title }}</h1>
         <div class="va-priceline">
           <span class="va-price" id="va-price">{{ cur.price | money }}</span>
-          {%- if cur.compare_at_price > cur.price -%}<s class="va-strike">{{ cur.compare_at_price | money }}</s>{%- endif -%}
+          <s class="va-strike" id="va-strike"{% unless cur.compare_at_price > cur.price %} hidden{% endunless %}>{{ cur.compare_at_price | money }}</s>
+          {%- assign cur_save = cur.compare_at_price | minus: cur.price -%}
+          <span class="va-savebadge" id="va-savebadge"{% unless cur_save > 0 %} hidden{% endunless %}>{%- if cur_save > 0 -%}{{ section.settings.pack_save | replace: '[save]', cur_save | money }}{%- endif -%}</span>
         </div>
         {%- if section.settings.tax_note != blank -%}<p class="va-tax">{{ section.settings.tax_note }}</p>{%- endif -%}
         {%- liquid
@@ -129,6 +131,12 @@
               if first_val contains ' + '
                 assign is_combo = true
               endif
+              assign oi = forloop.index0
+              assign fc = first_val | slice: 0
+              assign is_pack = false
+              if fc == '1' and option.values.size > 1 and is_colour == false
+                assign is_pack = true
+              endif
             -%}
             {%- if is_combo -%}
               {%- liquid
@@ -159,6 +167,34 @@
                 <p class="va-lab va-lab2">{{ section.settings.combo_right_label }}: <strong data-combo-r-out>{{ sel[1] }}</strong></p>
                 <div class="va-pills" data-side="r">
                   {%- for s in rights -%}<button type="button" class="va-pill" data-v="{{ s | escape }}" aria-pressed="{% if s == sel[1] %}true{% else %}false{% endif %}">{{ s }}</button>{%- endfor -%}
+                </div>
+              </fieldset>
+            {%- elsif is_pack -%}
+              <fieldset class="va-opt" data-index="{{ forloop.index0 }}">
+                <legend class="va-lab">{{ option.name }}: <strong data-out>{{ option.selected_value }}</strong></legend>
+                <div class="va-packs">
+                  {%- for value in option.values -%}
+                    {%- liquid
+                      assign pv = nil
+                      for v in product.variants
+                        if v.options[oi] == value.name
+                          assign pv = v
+                          break
+                        endif
+                      endfor
+                      assign qty = value.name | split: ' ' | first | plus: 0
+                      if qty < 1
+                        assign qty = 1
+                      endif
+                      assign per = pv.price | divided_by: qty
+                      assign psave = pv.compare_at_price | minus: pv.price
+                    -%}
+                    <button type="button" class="va-pill va-pack" data-v="{{ value.name | escape }}" aria-pressed="{% if value.selected %}true{% else %}false{% endif %}">
+                      <span class="va-pack-top"><span class="va-pack-n">{{ value.name }}</span>{%- if psave > 0 -%}<span class="va-pack-badge">{{ section.settings.pack_save | replace: '[save]', psave | money }}</span>{%- endif -%}</span>
+                      <span class="va-pack-pr"><strong>{{ pv.price | money }}</strong>{%- if psave > 0 -%} <s>{{ pv.compare_at_price | money }}</s>{%- endif -%}</span>
+                      {%- if qty > 1 and section.settings.pack_unit != blank -%}<span class="va-pack-u">{{ section.settings.pack_unit | replace: '[price]', per | money }}</span>{%- endif -%}
+                    </button>
+                  {%- endfor -%}
                 </div>
               </fieldset>
             {%- else -%}
@@ -261,6 +297,63 @@
             {%- endif -%}
           {%- endif -%}
         {%- endfor -%}
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- comment -%} Vorteile {%- endcomment -%}
+  {%- assign ben_n = section.blocks | where: 'type', 'benefit' | size -%}
+  {%- if ben_n > 0 -%}
+    <section class="va-sec va-ben" aria-labelledby="va-ben-h">
+      <div class="va-wrap">
+        <h2 class="va-h2 va-center" id="va-ben-h">{{ section.settings.benefits_heading }}</h2>
+        <div class="va-ben-grid">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'benefit' -%}
+              <div class="va-ben-item" {{ block.shopify_attributes }}>
+                <span class="va-ico">{%- render 'velluto-pdp-icon', name: block.settings.icon -%}</span>
+                <h3>{{ block.settings.title }}</h3>
+                <p>{{ block.settings.text }}</p>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- comment -%} Darauf kannst du dich verlassen {%- endcomment -%}
+  {%- assign pro_n = section.blocks | where: 'type', 'promise' | size -%}
+  {%- if pro_n > 0 -%}
+    <section class="va-sec va-pro" aria-labelledby="va-pro-h">
+      <div class="va-wrap">
+        <h2 class="va-h2 va-center" id="va-pro-h">{{ section.settings.promise_heading }}</h2>
+        <div class="va-pro-grid">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'promise' -%}
+              <div class="va-pro-card" {{ block.shopify_attributes }}>
+                <span class="va-ico">{%- render 'velluto-pdp-icon', name: block.settings.icon -%}</span>
+                <h3>{{ block.settings.title }}</h3>
+                <div class="va-rte">{{ block.settings.text }}</div>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- comment -%} Marke {%- endcomment -%}
+  {%- if section.settings.story_title != blank -%}
+    <section class="va-story" aria-labelledby="va-story-h">
+      <div class="va-wrap va-story-grid">
+        <div class="va-story-img">{%- if section.settings.story_image -%}{{ section.settings.story_image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '700, 1000, 1400', sizes: '(max-width: 990px) 100vw, 600px', alt: section.settings.story_title }}{%- endif -%}</div>
+        <div class="va-story-txt">
+          {%- if section.settings.story_kicker != blank -%}<p class="va-kicker">{{ section.settings.story_kicker }}</p>{%- endif -%}
+          <h2 class="va-h2" id="va-story-h">{{ section.settings.story_title }}</h2>
+          <div class="va-rte">{{ section.settings.story_text }}</div>
+          {%- if section.settings.story_link_label != blank -%}<a class="va-btn" href="{{ section.settings.story_link | default: routes.all_products_collection_url }}">{{ section.settings.story_link_label }}</a>{%- endif -%}
+        </div>
       </div>
     </section>
   {%- endif -%}
@@ -438,6 +531,41 @@
 .va-faq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:56px}
 .va-faq .va-h2{margin-bottom:16px!important}
 .va-faq-sub{color:var(--mut)}
+.va-savebadge{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;align-self:center}
+.va-savebadge[hidden],.va-strike[hidden]{display:none}
+.va-packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.va-pill.va-pack{height:auto;min-height:88px;padding:12px 14px;display:grid;gap:4px;text-align:left;align-content:start;border-radius:12px;position:relative}
+.va-pack-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.va-pack-n{font-weight:700;font-size:16px}
+.va-pack-badge{background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.va-pack-pr{font-size:15px}.va-pack-pr strong{font-size:18px;font-weight:700}
+.va-pack-pr s{color:#8f8888;margin-left:6px;font-size:14px}
+.va-pack-u{font-size:13px;color:var(--mut)}
+.va-pill.va-pack[aria-pressed=true]{background:#fff;color:var(--ink);border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.va-pill.va-pack[aria-pressed=true] .va-pack-u{color:var(--mut)}
+.va-center{text-align:center}
+.va-ico{display:inline-flex;width:56px;height:56px;border-radius:50%;align-items:center;justify-content:center;background:#fde8e8;color:var(--red)}
+.va-ico svg{width:28px;height:28px}
+.va-ben{border-top:1px solid var(--line)}
+.va-ben-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;text-align:center}
+.va-ben-item{display:grid;justify-items:center;gap:10px}
+.va-ben-item h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.va-ben-item p{color:var(--mut);font-size:15px;max-width:300px}
+.va-pro{background:var(--cream)}
+.va-pro-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.va-pro-card{background:#fff;border-radius:14px;padding:24px;display:grid;gap:10px;align-content:start;border:1px solid var(--line)}
+.va-pro-card h3{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.va-pro-card .va-rte{font-size:15px}
+.va-story{background:#1e1e1e;color:#fff;padding:72px 0}
+.va-story-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.va-story-img{border-radius:14px;overflow:hidden;aspect-ratio:1/1;background:#333}
+.va-story-img img{width:100%;height:100%;object-fit:cover}
+.va-story h2{color:#fff;margin-bottom:18px!important}
+.va-story .va-rte{color:#d9d4d2;font-size:17px}
+.va-kicker{text-transform:uppercase;letter-spacing:.12em;font-size:13px;font-weight:700;color:var(--red);margin-bottom:12px!important}
+.va-btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;margin-top:24px;border-radius:12px;background:var(--red);color:#fff!important;font-weight:700;text-decoration:none}
+.va-btn:hover{background:var(--red2)}
+@media (max-width:990px){.va-ben-grid{grid-template-columns:1fr;gap:28px}.va-pro-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.va-pro-card{padding:18px}.va-story{padding:52px 0}.va-story-grid{grid-template-columns:1fr;gap:24px}}
 .va-sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(30,30,30,.08)}
 .va-sticky-t{display:grid;min-width:0;flex:1;font-size:13px;line-height:1.3}
 .va-sticky-t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -504,7 +632,10 @@
     var label=atc.querySelector('[data-atc-label]');
     vid.value=v.id; atc.disabled=!v.available;
     label.textContent=v.available?{{ section.settings.atc_label | json }}:{{ section.settings.soldout_label | json }};
-    var pr=money(v.price); document.getElementById('va-price').textContent=pr; document.getElementById('va-atc-price').textContent=pr; var sp=document.getElementById('va-sticky-price'); if(sp) sp.textContent=pr;
+    var pr=money(v.price); document.getElementById('va-price').textContent=pr;
+    var st=document.getElementById('va-strike'), sb=document.getElementById('va-savebadge'), cap=v.compare_at_price||0;
+    if(st){ if(cap>v.price){ st.textContent=money(cap); st.hidden=false; } else { st.hidden=true; } }
+    if(sb){ if(cap>v.price){ sb.textContent={{ section.settings.pack_save | json }}.replace('[save]',money(cap-v.price)); sb.hidden=false; } else { sb.hidden=true; } } document.getElementById('va-atc-price').textContent=pr; var sp=document.getElementById('va-sticky-price'); if(sp) sp.textContent=pr;
     if(v.featured_media){ for(var k=0;k<slides.length;k++){ if(slides[k].dataset.media==String(v.featured_media.id)){ go(k); break; } } }
     try{ var u=new URL(location.href); u.searchParams.set('variant',v.id); history.replaceState(null,'',u.toString()); }catch(e){}
   }
@@ -536,6 +667,17 @@
     { "type": "text", "id": "crosssell_heading", "label": "Überschrift Passt dazu", "default": "Passt dazu" },
     { "type": "text", "id": "faq_heading", "label": "Überschrift FAQ", "default": "Häufige Fragen" },
     { "type": "richtext", "id": "faq_sub", "label": "Text unter der FAQ-Überschrift" },
+    { "type": "text", "id": "pack_save", "label": "Pack: Ersparnis ([save])", "default": "Du sparst [save]" },
+    { "type": "text", "id": "pack_unit", "label": "Pack: Preis pro Stück ([price])", "default": "[price] pro Paar" },
+    { "type": "text", "id": "benefits_heading", "label": "Überschrift Vorteile", "default": "Vorteile, wenn du bei Velluto bestellst" },
+    { "type": "text", "id": "promise_heading", "label": "Überschrift Verlassen", "default": "Darauf kannst du dich verlassen" },
+    { "type": "header", "content": "Marke" },
+    { "type": "image_picker", "id": "story_image", "label": "Bild" },
+    { "type": "text", "id": "story_kicker", "label": "Dachzeile" },
+    { "type": "text", "id": "story_title", "label": "Überschrift" },
+    { "type": "richtext", "id": "story_text", "label": "Text" },
+    { "type": "text", "id": "story_link_label", "label": "Button-Text" },
+    { "type": "url", "id": "story_link", "label": "Button-Link" },
     { "type": "header", "content": "Set-Ersparnis (nur Kit)" },
     { "type": "product", "id": "part_a", "label": "Einzelteil 1 (Trikot)" },
     { "type": "product", "id": "part_b", "label": "Einzelteil 2 (Hose)" },
@@ -560,6 +702,22 @@
         { "type": "text", "id": "title", "label": "Überschrift" },
         { "type": "richtext", "id": "text", "label": "Text" },
         { "type": "text", "id": "only_handle", "label": "Nur bei Produkt (Handle)", "info": "Leer = bei allen Produkten mit dieser Vorlage" }
+      ]
+    },
+    {
+      "type": "benefit", "name": "Vorteil",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Symbol", "options": [ { "value": "truck", "label": "Versand" }, { "value": "return", "label": "Rückgabe" }, { "value": "box", "label": "Paket" }, { "value": "shield", "label": "Schild" }, { "value": "mail", "label": "Mail" }, { "value": "ruler", "label": "Maß" }, { "value": "lock", "label": "Schloss" } ], "default": "truck" },
+        { "type": "text", "id": "title", "label": "Überschrift" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "promise", "name": "Verlassen-Karte",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Symbol", "options": [ { "value": "truck", "label": "Versand" }, { "value": "return", "label": "Rückgabe" }, { "value": "box", "label": "Paket" }, { "value": "shield", "label": "Schild" }, { "value": "mail", "label": "Mail" }, { "value": "ruler", "label": "Maß" }, { "value": "lock", "label": "Schloss" } ], "default": "shield" },
+        { "type": "text", "id": "title", "label": "Überschrift" },
+        { "type": "richtext", "id": "text", "label": "Text" }
       ]
     },
     {
