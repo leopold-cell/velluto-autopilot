@@ -27,11 +27,12 @@ Antworte Leopold IMMER auf Deutsch. Kurz, ohne Rückfragen, wo ein sinnvoller St
 ## OFFEN: Velluto Thermo Socken (Entwurf)
 - Produkt gid://shopify/Product/11875776725333, Handle velluto-thermal-socks, Status DRAFT, Template apparel, Tags apparel/Bekleidung/winter.
 - EN-Titel „Velluto Thermal Socks“, DE-Titel soll „Velluto Thermo Socken“ sein.
-- Varianten: Black × M (EU 42–44), L (EU 44,5–46,5), je 24,90 € (Preisvorschlag, Freigabe Leopold ausstehend), CONTINUE, nicht lagergeführt.
+- Varianten: Black × M/L × Pack (1 Pair 24,90 € / 3 Pairs 49,90 €, von Leopold freigegeben), CONTINUE, nicht lagergeführt. Pack-Option in 10 Sprachen übersetzt.
+- Material (Leopold): 76 % Polyacryl, 12 % Wolle, 11 % Polyamid, 1 % Elasthan. Lieferzeit 4–7 Tage bestätigt. Body in 10 Sprachen aktualisiert.
 - Bild: Leopolds Foto (schwarz, graues Velluto-Logo hinten) hochgeladen.
 - Optionen Colour/Size/Black in 10 Sprachen übersetzt.
-- **To do:** title, body_html, meta_title, meta_description in 10 Sprachen registrieren (Digests vorher per translatableResource holen). EN-Body steht bereits im Produkt.
-- Fehlt von Leopold: Material in % (Pflicht vor Live-Gang), EK/Lieferant (Alibaba-Listing „Radsport-Leistungssocken“, Custom-Logo, Oeko-Tex 100 beim Lieferanten – nicht als eigenes Siegel bewerben), ob „Thermo“ belegt ist (Listing beschreibt Mesh/Kühlung!), Lieferzeit.
+- Erledigt (7.12.): title, body_html, meta_title, meta_description in allen 10 Sprachen per translationsRegister registriert (DE-Titel „Velluto Thermo Socken“), ohne Wärme-/Material-Claims; Material-Zeile lautet „Angaben folgen“. Bei neuem EN-Body (z. B. Material) müssen die Übersetzungen neu registriert werden (Digest ändert sich).
+- Fehlt von Leopold: EK/Lieferant (Alibaba-Listing „Radsport-Leistungssocken“, Custom-Logo, Oeko-Tex 100 beim Lieferanten – nicht als eigenes Siegel bewerben). „Thermo“ (Winter-Qualität) und Material laut Lieferant/Etikett von Leopold bestätigt (7.12.). Offen nur: Live-Gang-OK; dann Status ACTIVE + Online Store veröffentlichen (Produkt ist aktuell in keinem Verkaufskanal).
 - Vorbild Struktur: alpensattel.de/products/thermo-socken (Beschreibung, Produktdetails, Highlights) – nur eigene Worte, keine fremden Claims (deren Material Polyacryl/Wolle gilt nicht für uns).
 
 ## Sonstiges offen
