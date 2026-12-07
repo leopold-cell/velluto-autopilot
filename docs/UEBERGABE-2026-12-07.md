@@ -1,0 +1,39 @@
+# Übergabe (7.12.2026) – Velluto Autopilot
+
+Antworte Leopold IMMER auf Deutsch. Kurz, ohne Rückfragen, wo ein sinnvoller Standard existiert.
+
+## Dauerregeln (Leopold)
+- Übersetzungen IMMER per Shopify Translate & Adapt API (translationsRegister), 10 Sprachen: de, nl, fr, it, es, da, nb, sv, pl, pt-PT. Basissprache der Produkte ist Englisch.
+- Shopify GraphQL ist dauerhaft freigegeben (.claude/settings.json). Nicht deswegen nachfragen.
+- Kein Theme veröffentlichen ohne OK. Live-Theme (MAIN) ist per API nicht beschreibbar.
+- Preise/Zahlarten nicht ohne Freigabe ändern. EK-Preise nur intern.
+- Nie „Herstellerangabe“/„laut Hersteller“ schreiben (Velluto ist der Hersteller).
+- Keine unbelegten Claims (wasserdicht, Aero/Pro, „italienisches Design“ bei Bekleidung, Prüfsiegel, Fake-Bewertungen, Herkunftsversprechen, Fake-Dringlichkeit).
+- Alpensattel nicht wörtlich kopieren (Struktur als Vorbild ok, Text eigen, nur belegte Fakten).
+- Instinct-Mails nur im Thread 1a226863af9ea9a3 an 4b5051@mail.instinct.com, nie neuer Thread.
+- Higgsfield-Credits sparen.
+
+## Theme
+- Live: v28 (209707368789). Fertig und getestet: **V29 „Velluto v29 Bekleidung-Feinschliff (Entwurf)“ (209830510933)**, wartet auf Veröffentlichung durch Leopold im Admin.
+- V29 enthält: Trust-Bar aus auf Kollektion velluto-cycling-apparel, Alt-Text-Fallback Galerie, Chromo-Tabelle ohne Querscrollen (mobil), Nachladen von Varianten >250 über ?option_values=…&section_id=… (Kit hat 504 Varianten; in v28 sind Kits mit Trikot Braun/Gelb nicht bestellbar!).
+- Quelldateien: theme-apparel/sections/velluto-apparel-pdp.liquid, theme-apparel/sections/velluto-trust-bar.liquid, theme-chromo/v2/velluto-chromo.css. Upload: stagedUploadsCreate → curl PUT → themeFilesUpsert (nur unveröffentlichte Themes).
+
+## Bekleidung (live)
+- Trikot gid://shopify/Product/11868899148117: XS–XXL (kein 3XL), 149,90.
+- Hose gid://shopify/Product/11868899508565: XS–3XL, 169,90, 85 % Nylon / 15 % Elasthan.
+- Kit gid://shopify/Product/11868905996629: 504 Varianten (Trikot XS–XXL × Hose XS–3XL), 299,90.
+- Texte inkl. Pflegehinweise in allen Sprachen: theme-apparel/texts/*.json und build_care_no3xl.py.
+
+## OFFEN: Velluto Thermo Socken (Entwurf)
+- Produkt gid://shopify/Product/11875776725333, Handle velluto-thermal-socks, Status DRAFT, Template apparel, Tags apparel/Bekleidung/winter.
+- EN-Titel „Velluto Thermal Socks“, DE-Titel soll „Velluto Thermo Socken“ sein.
+- Varianten: Black × M (EU 42–44), L (EU 44,5–46,5), je 24,90 € (Preisvorschlag, Freigabe Leopold ausstehend), CONTINUE, nicht lagergeführt.
+- Bild: Leopolds Foto (schwarz, graues Velluto-Logo hinten) hochgeladen.
+- Optionen Colour/Size/Black in 10 Sprachen übersetzt.
+- **To do:** title, body_html, meta_title, meta_description in 10 Sprachen registrieren (Digests vorher per translatableResource holen). EN-Body steht bereits im Produkt.
+- Fehlt von Leopold: Material in % (Pflicht vor Live-Gang), EK/Lieferant (Alibaba-Listing „Radsport-Leistungssocken“, Custom-Logo, Oeko-Tex 100 beim Lieferanten – nicht als eigenes Siegel bewerben), ob „Thermo“ belegt ist (Listing beschreibt Mesh/Kühlung!), Lieferzeit.
+- Vorbild Struktur: alpensattel.de/products/thermo-socken (Beschreibung, Produktdetails, Highlights) – nur eigene Worte, keine fremden Claims (deren Material Polyacryl/Wolle gilt nicht für uns).
+
+## Sonstiges offen
+- ora Front: Site velluto-brand.com (3213dafb-…), Mail an hello@ora.ai gesendet (Thread 1a249e9a47c95b5c) zur Shopify-Anbindung. Antwort abwarten, keine DNS-Änderung ohne OK.
+- Täglicher Instinct-Check: Sheet 1WZ0-xleXb8OmTd0VNhdrklC_5TJEbmYUh3nCGVIJl24, still bleiben wenn nichts Neues.
