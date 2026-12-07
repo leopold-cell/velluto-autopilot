@@ -27,7 +27,7 @@ Antworte Leopold IMMER auf Deutsch. Kurz, ohne Rückfragen, wo ein sinnvoller St
 - Kit gid://shopify/Product/11868905996629: 504 Varianten (Trikot XS–XXL × Hose XS–3XL), 299,90.
 - Texte inkl. Pflegehinweise in allen Sprachen: theme-apparel/texts/*.json und build_care_no3xl.py.
 
-## OFFEN: Velluto Thermo Socken (Entwurf)
+## Velluto Thermo Socken – LIVE seit 7.12. (ACTIVE, Online Store, automatisch in Kollektion velluto-cycling-apparel; v31 live)
 - Produkt gid://shopify/Product/11875776725333, Handle velluto-thermal-socks, Status DRAFT, Template apparel, Tags apparel/Bekleidung/winter.
 - EN-Titel „Velluto Thermal Socks“, DE-Titel soll „Velluto Thermo Socken“ sein.
 - Varianten: Black × M/L × Pack (1 Pair 24,90 € / 3 Pairs 49,90 €, von Leopold freigegeben), CONTINUE, nicht lagergeführt. Pack-Option in 10 Sprachen übersetzt.
