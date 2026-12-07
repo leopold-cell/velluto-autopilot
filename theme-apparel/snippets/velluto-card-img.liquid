@@ -1,0 +1,33 @@
+{%- comment -%}
+  Velluto (Dez 2026): Bild mit Sprachwahl fuer Bilder mit eingebranntem Text.
+  Deutsche Datei (…-de.jpg / …-de-v2.jpg) fuer locale de ODER Besucher aus DE/AT/CH, sonst die englische Datei
+  gleichen Namens (…-en.jpg / …-en-v2.jpg) aus Inhalte > Dateien. Gilt nur fuer velluto-socks-* und velluto-winter-*.
+  Aufruf: render 'velluto-card-img', media: m, sizes: '…', class: '…', loading: 'lazy', widths: '…'
+{%- endcomment -%}
+{%- liquid
+  assign vl = 'en'
+  if request.locale.iso_code == 'de'
+    assign vl = 'de'
+  else
+    assign vcc = localization.country.iso_code
+    if vcc == 'DE' or vcc == 'AT' or vcc == 'CH'
+      assign vl = 'de'
+    endif
+  endif
+  assign vfn = media.preview_image.src | split: '/' | last | split: '?' | first
+  assign ven = ''
+  if vl == 'en'
+    if vfn contains 'velluto-socks-' or vfn contains 'velluto-winter-'
+      if vfn contains '-de.' or vfn contains '-de-v2.'
+        assign ven = vfn | replace: '-de.', '-en.' | replace: '-de-v2.', '-en-v2.'
+      endif
+    endif
+  endif
+  assign vwidths = widths | default: '200,300,400,500,600,700,800,900,1000,1200,1400,1600,1800'
+-%}
+{%- if ven != blank -%}
+  {%- assign vu = ven | file_url -%}
+  <img src="{{ vu }}&width=800" srcset="{{ vu }}&width=400 400w, {{ vu }}&width=600 600w, {{ vu }}&width=800 800w, {{ vu }}&width=1200 1200w, {{ vu }}&width=1600 1600w" sizes="{{ sizes | default: '100vw' }}" class="{{ class }}" alt="{{ media.alt | escape }}" width="{{ media.width }}" height="{{ media.height }}"{% if loading %} loading="{{ loading }}"{% endif %}{% if fetchpriority %} fetchpriority="{{ fetchpriority }}"{% endif %}{% if draggable %} draggable="{{ draggable }}"{% endif %}>
+{%- else -%}
+  {{- media | image_url: width: media.width | image_tag: loading: loading, fetchpriority: fetchpriority, sizes: sizes, widths: vwidths, class: class, draggable: draggable -}}
+{%- endif -%}

@@ -1,6 +1,6 @@
 {%- comment -%}
   Velluto Bekleidung PDP (Dez 2026). Gliederung nach Alpensattel-Vorbild, Look der Night-Glow-Seite.
-  - Galerie: Produktmedien; Bilder mit deutschem Text werden ausserhalb von /de durch die englische Datei ersetzt (Einstellung en_map).
+  - Galerie: Produktmedien; Bilder mit deutschem Text erscheinen auf /de und fuer Besucher aus DE/AT/CH, sonst die englische Datei (Einstellung en_map).
   - Kaufbox-Haken und Akkordeons kommen aus der (uebersetzten) Produktbeschreibung, getrennt an den <h3>-Ueberschriften.
   - Farbfelder: Einstellung colour_map (Optionswert-ID:Hex).
   - Kit: Optionswert "XS + M" wird als zwei Groessenreihen (Trikot / Hose) angezeigt.
@@ -8,9 +8,18 @@
 {%- liquid
   assign cur = product.selected_or_first_available_variant
   assign va_map = ''
-  if request.locale.iso_code != 'de'
-    assign va_map = section.settings.en_map | strip_newlines | split: '|'
+  assign va_de = false
+  if request.locale.iso_code == 'de'
+    assign va_de = true
+  else
+    assign va_cc = localization.country.iso_code
+    if va_cc == 'DE' or va_cc == 'AT' or va_cc == 'CH'
+      assign va_de = true
+    endif
   endif
+  unless va_de
+    assign va_map = section.settings.en_map | strip_newlines | split: '|'
+  endunless
   assign cmap = section.settings.colour_map | strip_newlines | split: '|'
   assign parts = product.description | split: '<h3>'
   assign intro = parts.first
@@ -376,7 +385,7 @@
         {%- if p.id != product.id -%}
           {%- assign shown = shown | plus: 1 -%}
           <a class="va-card" href="{{ p.url }}">
-            <span class="va-card-img">{%- if p.featured_media -%}{{ p.featured_media | image_url: width: 700 | image_tag: loading: 'lazy', widths: '350, 500, 700', sizes: '(max-width: 990px) 50vw, 360px', alt: p.title }}{%- endif -%}</span>
+            <span class="va-card-img">{%- if p.featured_media -%}{%- render 'velluto-card-img', media: p.featured_media, loading: 'lazy', widths: '350,500,700', sizes: '(max-width: 990px) 50vw, 360px' -%}{%- endif -%}</span>
             <span class="va-card-t">{{ p.title }}</span>
             <span class="va-card-p">{{ p.price | money }}</span>
           </a>
