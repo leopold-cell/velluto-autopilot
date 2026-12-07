@@ -8,7 +8,7 @@ import os, sys, math, subprocess
 from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageFilter, ImageEnhance
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SRC, OUT = sys.argv[1], sys.argv[2]
+SRC, OUT = (sys.argv[1], sys.argv[2]) if __name__ == '__main__' else (os.environ.get('REEL_SRC', '.'), os.environ.get('REEL_OUT', '.'))
 os.makedirs(OUT, exist_ok=True)
 W, H, FPS = 1080, 1920, 30
 F = '/usr/share/fonts/opentype/inter/'
@@ -157,5 +157,6 @@ B = [
     numscene('sock.jpg', 1.9, '05', 'Mit Wollanteil', '76 % Polyacryl · 12 % Wolle'),
     endcard('g0.png', 3.0, dark_mode=False),
 ]
-render('velluto-thermo-socken-reel-A-kalte-fuesse.mp4', A)
-render('velluto-thermo-socken-reel-B-5-details.mp4', B)
+if __name__ == '__main__':
+    render('velluto-thermo-socken-reel-A-kalte-fuesse.mp4', A)
+    render('velluto-thermo-socken-reel-B-5-details.mp4', B)
