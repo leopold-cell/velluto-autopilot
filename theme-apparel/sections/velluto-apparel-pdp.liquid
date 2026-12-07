@@ -99,9 +99,11 @@
           assign p2 = section.settings.part_b
           assign showsave = false
           assign is_kit = false
-          if product.options_with_values.first.values.first.name contains ' + '
-            assign is_kit = true
-          endif
+          for o in product.options_with_values
+            if o.values.first.name contains ' + '
+              assign is_kit = true
+            endif
+          endfor
           if is_kit and p1 and p2 and product.id != p1.id and product.id != p2.id
             assign sum = p1.price_min | plus: p2.price_min
             assign save = sum | minus: cur.price
