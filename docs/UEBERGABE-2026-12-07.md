@@ -9,7 +9,7 @@ Antworte Leopold IMMER auf Deutsch. Kurz, ohne Rückfragen, wo ein sinnvoller St
 - Preise/Zahlarten nicht ohne Freigabe ändern. EK-Preise nur intern.
 - Nie „Herstellerangabe“/„laut Hersteller“ schreiben (Velluto ist der Hersteller).
 - Keine unbelegten Claims (wasserdicht, Aero/Pro, „italienisches Design“ bei Bekleidung, Prüfsiegel, Fake-Bewertungen, Herkunftsversprechen, Fake-Dringlichkeit).
-- Alpensattel nicht wörtlich kopieren (Struktur als Vorbild ok, Text eigen, nur belegte Fakten).
+- Alpensattel: Aufbau, Gliederung und Bildtyp 1:1 übernehmen (wie bei Trikot/Hose/Kit), Texte in eigenen Worten mit nur belegten Fakten (keine fremden Texte/Bilder wörtlich, urheberrechtlich).
 - Instinct-Mails nur im Thread 1a226863af9ea9a3 an 4b5051@mail.instinct.com, nie neuer Thread.
 - Higgsfield-Credits sparen.
 
@@ -37,3 +37,11 @@ Antworte Leopold IMMER auf Deutsch. Kurz, ohne Rückfragen, wo ein sinnvoller St
 ## Sonstiges offen
 - ora Front: Site velluto-brand.com (3213dafb-…), Mail an hello@ora.ai gesendet (Thread 1a249e9a47c95b5c) zur Shopify-Anbindung. Antwort abwarten, keine DNS-Änderung ohne OK.
 - Täglicher Instinct-Check: Sheet 1WZ0-xleXb8OmTd0VNhdrklC_5TJEbmYUh3nCGVIJl24, still bleiben wenn nichts Neues.
+
+## So wurde Bekleidung gebaut („wie zuvor“) – für die Socken genauso
+- Vorbild Aufbau: alpensattel.de/products/thermo-socken (und thermounterwaesche): Galerie → Titel/Preis → Varianten → Lieferhinweis → Beschreibung als Akkordeon (Beschreibung, Highlights, Produktdetails, Größentabelle & Pflege, Versand) → „Die Highlights“-Block → Vorteile „Auf einen Blick“.
+- Template: product.apparel (Section theme-apparel/sections/velluto-apparel-pdp.liquid), Look der Night-Glow-Seite. Socken bekommen templateSuffix apparel (schon gesetzt).
+- Produktbilder SELBST GENERIEREN mit Features & Benefits (Feature-Karten), Deutsch zuerst, Englisch für alle anderen Märkte. Skripte: theme-apparel/design/cards.py, cards_jf.py (Features), cards_jc.py (Farben); Beispiele theme-apparel/design/cards/*-de.jpg; Logo theme-apparel/design/logo_black.png. Fonts: Inter (/usr/share/fonts/opentype/inter/). Sprachabhängige Bilder werden pro Sprache über die Galerie-Zuordnung (va_map) ausgespielt – siehe Section.
+- Lifestyle-/Model-Bilder bei Bedarf mit Higgsfield (Credits sparen, erst Kosten schätzen).
+- Inventar: wie bei den anderen Bekleidungsprodukten.
+- Design-Skills: artifact-design / brand-voice / marketing-Skills sind im Account vorhanden (Skill-Tool).
