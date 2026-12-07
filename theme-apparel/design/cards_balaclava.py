@@ -196,17 +196,20 @@ for lang, t in T.items():
         m = Image.new('L', (tw, th), 0); ImageDraw.Draw(m).rounded_rectangle((0, 0, tw, th), 28, fill=255); img.paste(tl, (x, yy), m)
         w = d.textlength(lab, font=lf); d.text((x + (tw - w) / 2, yy + th + 28), lab, font=lf, fill=INK)
     save(img, f'balaclava-05-colours-{lang}')
-    # F Groesse
-    p0 = src('g0.png'); img = Image.new('RGB', (S, S), p0.getpixel((5, 5))); p = p0.resize((1300, 1300), Image.LANCZOS); img.paste(p, (0, S - 1300)); d = ImageDraw.Draw(img)
-    h, sub, boxes = t['f']; y = header(img, d, h, sub=sub, maxw=880); y += 120
-    bw, bh = 640, 240; hf = f('Inter-SemiBold', 34); vf = f('InterDisplay-Bold', 76)
-    bx = S - bw - 110
-    yb = 520
+    # F Groesse (grosse Schrift, mobil lesbar)
+    p0 = src('g0.png'); img = Image.new('RGB', (S, S), p0.getpixel((5, 5))); img.paste(p0.resize((1150, 1150), Image.LANCZOS), (-40, S - 1150)); d = ImageDraw.Draw(img)
+    h, sub, boxes = t['f']
+    d.text((X0, 110), h, font=f('InterDisplay-ExtraBold', 150), fill=INK)
+    d.text((X0, 290), sub, font=f('Inter-SemiBold', 64), fill=RED)
+    bw, bh = 860, 340; hf = f('Inter-Bold', 54); vf = f('InterDisplay-ExtraBold', 128)
+    bx = S - bw - 90; yb = 520
     for lab, val in boxes:
-        d.rounded_rectangle((bx, yb, bx + bw, yb + bh), 18, fill=WHITE, outline=(225, 220, 216), width=3)
-        d.rounded_rectangle((bx, yb, bx + bw, yb + 70), 18, fill=RED); d.rectangle((bx, yb + 40, bx + bw, yb + 70), fill=RED)
-        tw = d.textlength(lab, font=hf); d.text((bx + (bw - tw) / 2, yb + 16), lab, font=hf, fill=WHITE)
-        tw = d.textlength(val, font=vf); d.text((bx + (bw - tw) / 2, yb + 110), val, font=vf, fill=INK)
-        yb += bh + 50
+        d.rounded_rectangle((bx, yb, bx + bw, yb + bh), 24, fill=WHITE, outline=(225, 220, 216), width=3)
+        d.rounded_rectangle((bx, yb, bx + bw, yb + 100), 24, fill=RED); d.rectangle((bx, yb + 60, bx + bw, yb + 100), fill=RED)
+        tw = d.textlength(lab, font=hf); d.text((bx + (bw - tw) / 2, yb + 20), lab, font=hf, fill=WHITE)
+        vs = 128
+        while d.textlength(val, font=f('InterDisplay-ExtraBold', vs)) > bw - 110: vs -= 4
+        vf2 = f('InterDisplay-ExtraBold', vs); tw = d.textlength(val, font=vf2); d.text((bx + (bw - tw) / 2, yb + 152 + (128 - vs) * 0.6), val, font=vf2, fill=INK)
+        yb += bh + 60
     save(img, f'balaclava-06-size-{lang}')
 print('ok')
