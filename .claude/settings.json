@@ -3,7 +3,10 @@
     "allow": [
       "mcp__Shopify__graphql_query",
       "mcp__Shopify__graphql_mutation",
-      "mcp__Shopify__graphql_schema"
+      "mcp__Shopify__graphql_schema",
+      "mcp__d2a49ccf-63ca-460f-8d7c-93c0a51830b1__graphql_query",
+      "mcp__d2a49ccf-63ca-460f-8d7c-93c0a51830b1__graphql_mutation",
+      "mcp__d2a49ccf-63ca-460f-8d7c-93c0a51830b1__graphql_schema"
     ]
   }
 }
