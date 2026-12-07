@@ -90,14 +90,19 @@
           <span class="va-price" id="va-price">{{ cur.price | money }}</span>
           <s class="va-strike" id="va-strike"{% unless cur.compare_at_price > cur.price %} hidden{% endunless %}>{{ cur.compare_at_price | money }}</s>
           {%- assign cur_save = cur.compare_at_price | minus: cur.price -%}
-          <span class="va-savebadge" id="va-savebadge"{% unless cur_save > 0 %} hidden{% endunless %}>{%- if cur_save > 0 -%}{{ section.settings.pack_save | replace: '[save]', cur_save | money }}{%- endif -%}</span>
+          {%- assign cur_save_m = cur_save | money -%}
+          <span class="va-savebadge" id="va-savebadge"{% unless cur_save > 0 %} hidden{% endunless %}>{%- if cur_save > 0 -%}{{ section.settings.pack_save | replace: '[save]', cur_save_m }}{%- endif -%}</span>
         </div>
         {%- if section.settings.tax_note != blank -%}<p class="va-tax">{{ section.settings.tax_note }}</p>{%- endif -%}
         {%- liquid
           assign p1 = section.settings.part_a
           assign p2 = section.settings.part_b
           assign showsave = false
-          if p1 and p2 and product.id != p1.id and product.id != p2.id
+          assign is_kit = false
+          if product.options_with_values.first.values.first.name contains ' + '
+            assign is_kit = true
+          endif
+          if is_kit and p1 and p2 and product.id != p1.id and product.id != p2.id
             assign sum = p1.price_min | plus: p2.price_min
             assign save = sum | minus: cur.price
             if save > 0
@@ -188,11 +193,13 @@
                       endif
                       assign per = pv.price | divided_by: qty
                       assign psave = pv.compare_at_price | minus: pv.price
+                      assign psave_m = psave | money
+                      assign per_m = per | money
                     -%}
                     <button type="button" class="va-pill va-pack" data-v="{{ value.name | escape }}" aria-pressed="{% if value.selected %}true{% else %}false{% endif %}">
-                      <span class="va-pack-top"><span class="va-pack-n">{{ value.name }}</span>{%- if psave > 0 -%}<span class="va-pack-badge">{{ section.settings.pack_save | replace: '[save]', psave | money }}</span>{%- endif -%}</span>
+                      <span class="va-pack-top"><span class="va-pack-n">{{ value.name }}</span>{%- if psave > 0 -%}<span class="va-pack-badge">{{ section.settings.pack_save | replace: '[save]', psave_m }}</span>{%- endif -%}</span>
                       <span class="va-pack-pr"><strong>{{ pv.price | money }}</strong>{%- if psave > 0 -%} <s>{{ pv.compare_at_price | money }}</s>{%- endif -%}</span>
-                      {%- if qty > 1 and section.settings.pack_unit != blank -%}<span class="va-pack-u">{{ section.settings.pack_unit | replace: '[price]', per | money }}</span>{%- endif -%}
+                      {%- if qty > 1 and section.settings.pack_unit != blank -%}<span class="va-pack-u">{{ section.settings.pack_unit | replace: '[price]', per_m }}</span>{%- endif -%}
                     </button>
                   {%- endfor -%}
                 </div>
@@ -200,7 +207,7 @@
             {%- else -%}
               <fieldset class="va-opt" data-index="{{ forloop.index0 }}">
                 <legend class="va-lab">{{ option.name }}: <strong data-out>{{ option.selected_value }}</strong>
-                  {%- unless is_colour -%}{%- if section.settings.size_link_label != blank -%} <a class="va-sizelink" href="#va-acc-size">{{ section.settings.size_link_label }}</a>{%- endif -%}{%- endunless -%}
+                  {%- unless is_colour or option.values.size < 2 -%}{%- if section.settings.size_link_label != blank -%} <a class="va-sizelink" href="#va-acc-size">{{ section.settings.size_link_label }}</a>{%- endif -%}{%- endunless -%}
                 </legend>
                 <div class="{% if is_colour %}va-swatches{% else %}va-pills{% endif %}">
                   {%- for value in option.values -%}
