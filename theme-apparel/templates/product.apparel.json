@@ -1,0 +1,192 @@
+{
+  "sections": {
+    "main": {
+      "type": "velluto-apparel-pdp",
+      "blocks": {
+        "trust_ship": {
+          "type": "trust",
+          "settings": {
+            "icon": "truck",
+            "text": "Free shipping from €89 within the EU and Switzerland"
+          }
+        },
+        "trust_ret": {
+          "type": "trust",
+          "settings": {
+            "icon": "return",
+            "text": "30-day returns"
+          }
+        },
+        "hl_1": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/hf_20261204_090116_bd6f34f7-1734-4f8a-b76b-7266488c9158.png",
+            "title": "Thermal fleece, 240 g/m²",
+            "text": "<p>The thermal fleece keeps you warm on cold rides. With a fabric weight of 240 g/m², the jersey stays light.</p>",
+            "only_handle": "velluto-winter-thermal-jersey"
+          }
+        },
+        "hl_2": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/hf_20261204_090115_67662311-2b55-41cc-9829-8652a6b4345f.png",
+            "title": "Four-way stretch",
+            "text": "<p>The fabric stretches in every direction and moves with you on the bike.</p>",
+            "only_handle": "velluto-winter-thermal-jersey"
+          }
+        },
+        "hl_3": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/hf_20261204_090209_5482b30a-f7e5-4334-80a0-708e9b7dbc67.png",
+            "title": "Breathable and quick-drying",
+            "text": "<p>Moisture can escape and the fabric dries quickly.</p>",
+            "only_handle": "velluto-winter-thermal-jersey"
+          }
+        },
+        "hl_4": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/hf_20261204_090356_c52f55f2-e447-48de-9703-762722c55abe.png",
+            "title": "For around 8 to 18 °C",
+            "text": "<p>On colder days, add a base layer underneath.</p>",
+            "only_handle": "velluto-winter-thermal-jersey"
+          }
+        },
+        "hl_5": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/hf_20261204_090116_51813eb0-5f43-44a5-846a-daef6ddbc1e4.png",
+            "title": "Full-length legs",
+            "text": "<p>The bib tights reach down to the ankles and keep your legs covered on cold rides.</p>",
+            "only_handle": "velluto-winter-thermal-bib-tights"
+          }
+        },
+        "hl_6": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/hf_20261204_090257_d3c87bb6-2e39-40be-bdb9-f7faff6c9bbb.png",
+            "title": "With seat pad",
+            "text": "<p>A seat pad is built in for longer rides.</p>",
+            "only_handle": "velluto-winter-thermal-bib-tights"
+          }
+        },
+        "hl_7": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/hf_20261204_085938_6b959103-74e8-4332-88bd-665fe7a541d7.png",
+            "title": "Thermal fleece",
+            "text": "<p>Thermal fleece for cold days, made of nylon and elastane.</p>",
+            "only_handle": "velluto-winter-thermal-bib-tights"
+          }
+        },
+        "hl_8": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/hf_20261204_090257_c0ea5b34-7800-4225-8feb-3892dea5f252.png",
+            "title": "Breathable and quick-drying",
+            "text": "<p>Moisture can escape and the fabric dries quickly.</p>",
+            "only_handle": "velluto-winter-thermal-bib-tights"
+          }
+        },
+        "hl_9": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/hf_20261204_090356_c52f55f2-e447-48de-9703-762722c55abe.png",
+            "title": "Two pieces, one price",
+            "text": "<p>The long-sleeve thermal jersey and the long thermal bib tights together, for less than buying them separately.</p>",
+            "only_handle": "velluto-winter-kit-jersey-bib-tights"
+          }
+        },
+        "hl_10": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/hf_20261204_090209_aa8eb5f8-7f0b-4a3e-a26c-1d540e740125.png",
+            "title": "Combine colours freely",
+            "text": "<p>Choose the jersey in yellow, purple, grey or brown and the bib tights in black, grey or brown.</p>",
+            "only_handle": "velluto-winter-kit-jersey-bib-tights"
+          }
+        },
+        "hl_11": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/hf_20261204_085939_e8620213-2dd1-422c-8d37-e6a0a94d70b0.png",
+            "title": "Size per piece",
+            "text": "<p>Choose the jersey size and the bib tights size separately: XS to 3XL for the jersey, XS to XXL for the bib tights.</p>",
+            "only_handle": "velluto-winter-kit-jersey-bib-tights"
+          }
+        },
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "q": "When will my order arrive?",
+            "a": "<p>Your order arrives within 4 to 7 days.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "q": "Which size should I choose?",
+            "a": "<p>The size chart will follow shortly. Until then, write to us at <a href=\"mailto:support@velluto-shop.com\">support@velluto-shop.com</a> and we will help you choose.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "q": "Can I return the apparel?",
+            "a": "<p>Yes, within 30 days. All details are in our <a href=\"/policies/refund-policy\">refund policy</a>.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "q": "Where do you deliver?",
+            "a": "<p>We deliver to all EU countries and Switzerland. Shipping is free from €89. For Switzerland, import duties may apply.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "trust_ship",
+        "trust_ret",
+        "hl_1",
+        "hl_2",
+        "hl_3",
+        "hl_4",
+        "hl_5",
+        "hl_6",
+        "hl_7",
+        "hl_8",
+        "hl_9",
+        "hl_10",
+        "hl_11",
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4"
+      ],
+      "settings": {
+        "tax_note": "Incl. VAT, plus shipping",
+        "atc_label": "Add to cart",
+        "soldout_label": "Unavailable",
+        "size_link_label": "Size chart",
+        "combo_left_label": "Jersey size",
+        "combo_right_label": "Bib tights size",
+        "delivery_note": "<p><strong>Delivery within 4 to 7 days.</strong></p>",
+        "desc_label": "Description",
+        "highlights_heading": "The highlights",
+        "crosssell_heading": "Goes well with",
+        "faq_heading": "Frequently asked questions",
+        "faq_sub": "<p>Your question is not listed? Write to us at <a href=\"mailto:support@velluto-shop.com\">support@velluto-shop.com</a>.</p>",
+        "part_a": "velluto-winter-thermal-jersey",
+        "part_b": "velluto-winter-thermal-bib-tights",
+        "savings_text": "Separately [sum], you save [save]",
+        "collection": "velluto-cycling-apparel",
+        "colour_map": "10322420760917:#c9a015|10322420793685:#b9b0d6|10322420826453:#4a4c52|10322420859221:#5e4b3c|10322422530389:#1e1e1e|10322422563157:#3e434b|10322422595925:#6e5b49|10322451759445:#c9a015|10322451792213:#b9b0d6|10322451824981:#4a4c52|10322451857749:#5e4b3c|10322451890517:#1e1e1e|10322451923285:#3e434b|10322451956053:#6e5b49",
+        "en_map": "m61608313651541=velluto-winter-jersey-features-en.jpg|m61608313684309=velluto-winter-jersey-colours-en.jpg|m61608313717077=velluto-winter-bib-features-en.jpg|m61608313749845=velluto-winter-bib-colours-en.jpg|m61608313782613=velluto-winter-kit-en.jpg|m61674950164821=velluto-balaclava-01-hero-en.jpg|m61674950230357=velluto-balaclava-02-material-en.jpg|m61674950263125=velluto-balaclava-03-ways-en.jpg|m61674950295893=velluto-balaclava-04-neck-en.jpg|m61674950328661=velluto-balaclava-05-colours-en.jpg|m61674950361429=velluto-balaclava-06-size-en.jpg"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
