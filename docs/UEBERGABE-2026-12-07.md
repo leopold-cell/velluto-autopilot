@@ -32,7 +32,7 @@ Antworte Leopold IMMER auf Deutsch. Kurz, ohne Rückfragen, wo ein sinnvoller St
 - Bild: Leopolds Foto (schwarz, graues Velluto-Logo hinten) hochgeladen.
 - Optionen Colour/Size/Black in 10 Sprachen übersetzt.
 - Erledigt (7.12.): title, body_html, meta_title, meta_description in allen 10 Sprachen per translationsRegister registriert (DE-Titel „Velluto Thermo Socken“), ohne Wärme-/Material-Claims; Material-Zeile lautet „Angaben folgen“. Bei neuem EN-Body (z. B. Material) müssen die Übersetzungen neu registriert werden (Digest ändert sich).
-- Fehlt von Leopold: EK/Lieferant (Alibaba-Listing „Radsport-Leistungssocken“, Custom-Logo, Oeko-Tex 100 beim Lieferanten – nicht als eigenes Siegel bewerben), ob „Thermo“ belegt ist (Listing beschreibt Mesh/Kühlung!), Freigabe Live-Gang.
+- Fehlt von Leopold: EK/Lieferant (Alibaba-Listing „Radsport-Leistungssocken“, Custom-Logo, Oeko-Tex 100 beim Lieferanten – nicht als eigenes Siegel bewerben). „Thermo“ (Winter-Qualität) und Material laut Lieferant/Etikett von Leopold bestätigt (7.12.). Offen nur: Live-Gang-OK; dann Status ACTIVE + Online Store veröffentlichen (Produkt ist aktuell in keinem Verkaufskanal).
 - Vorbild Struktur: alpensattel.de/products/thermo-socken (Beschreibung, Produktdetails, Highlights) – nur eigene Worte, keine fremden Claims (deren Material Polyacryl/Wolle gilt nicht für uns).
 
 ## Sonstiges offen
