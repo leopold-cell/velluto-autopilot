@@ -14,6 +14,7 @@ Antworte Leopold IMMER auf Deutsch. Kurz, ohne Rückfragen, wo ein sinnvoller St
 - Higgsfield-Credits sparen.
 
 ## Theme
+- STAND 7.12.: V29 (209830510933) ist jetzt LIVE (MAIN, per API nicht beschreibbar). Neuer Entwurf: **v30 „Velluto v30 Thermo Socken (Entwurf)“ (209892606293)** = Kopie von V29 + Socken-Highlights (hl_s1–hl_s3) und en_map für Socken-Karten in templates/product.apparel.json (Repo: theme-apparel/templates/product.apparel.json). Übersetzungen der Highlights registriert (texts/socks_highlights_tr.json). Wartet auf Veröffentlichung durch Leopold.
 - Live: v28 (209707368789). Fertig und getestet: **V29 „Velluto v29 Bekleidung-Feinschliff (Entwurf)“ (209830510933)**, wartet auf Veröffentlichung durch Leopold im Admin.
 - V29 enthält: Trust-Bar aus auf Kollektion velluto-cycling-apparel, Alt-Text-Fallback Galerie, Chromo-Tabelle ohne Querscrollen (mobil), Nachladen von Varianten >250 über ?option_values=…&section_id=… (Kit hat 504 Varianten; in v28 sind Kits mit Trikot Braun/Gelb nicht bestellbar!).
 - Quelldateien: theme-apparel/sections/velluto-apparel-pdp.liquid, theme-apparel/sections/velluto-trust-bar.liquid, theme-chromo/v2/velluto-chromo.css. Upload: stagedUploadsCreate → curl PUT → themeFilesUpsert (nur unveröffentlichte Themes).
@@ -29,7 +30,7 @@ Antworte Leopold IMMER auf Deutsch. Kurz, ohne Rückfragen, wo ein sinnvoller St
 - EN-Titel „Velluto Thermal Socks“, DE-Titel soll „Velluto Thermo Socken“ sein.
 - Varianten: Black × M/L × Pack (1 Pair 24,90 € / 3 Pairs 49,90 €, von Leopold freigegeben), CONTINUE, nicht lagergeführt. Pack-Option in 10 Sprachen übersetzt.
 - Material (Leopold): 76 % Polyacryl, 12 % Wolle, 11 % Polyamid, 1 % Elasthan. Lieferzeit 4–7 Tage bestätigt. Body in 10 Sprachen aktualisiert.
-- Bild: Leopolds Foto (schwarz, graues Velluto-Logo hinten) hochgeladen.
+- Bilder: Leopolds Foto + Feature-Karte und Größen-/Pack-Karte (DE als Produktmedien 61669799166293/61669799199061, EN als Dateien velluto-socks-features-en.jpg / velluto-socks-sizes-en.jpg via en_map in v30). Skript: theme-apparel/design/cards_socks.py. Highlight-Bilder: velluto-socks-heel/cuff/logo.jpg (Dateien).
 - Optionen Colour/Size/Black in 10 Sprachen übersetzt.
 - Erledigt (7.12.): title, body_html, meta_title, meta_description in allen 10 Sprachen per translationsRegister registriert (DE-Titel „Velluto Thermo Socken“), ohne Wärme-/Material-Claims; Material-Zeile lautet „Angaben folgen“. Bei neuem EN-Body (z. B. Material) müssen die Übersetzungen neu registriert werden (Digest ändert sich).
 - Fehlt von Leopold: EK/Lieferant (Alibaba-Listing „Radsport-Leistungssocken“, Custom-Logo, Oeko-Tex 100 beim Lieferanten – nicht als eigenes Siegel bewerben). „Thermo“ (Winter-Qualität) und Material laut Lieferant/Etikett von Leopold bestätigt (7.12.). Offen nur: Live-Gang-OK; dann Status ACTIVE + Online Store veröffentlichen (Produkt ist aktuell in keinem Verkaufskanal).
