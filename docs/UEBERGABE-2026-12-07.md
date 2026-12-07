@@ -30,7 +30,7 @@ Antworte Leopold IMMER auf Deutsch. Kurz, ohne Rückfragen, wo ein sinnvoller St
 - Varianten: Black × M (EU 42–44), L (EU 44,5–46,5), je 24,90 € (Preisvorschlag, Freigabe Leopold ausstehend), CONTINUE, nicht lagergeführt.
 - Bild: Leopolds Foto (schwarz, graues Velluto-Logo hinten) hochgeladen.
 - Optionen Colour/Size/Black in 10 Sprachen übersetzt.
-- **To do:** title, body_html, meta_title, meta_description in 10 Sprachen registrieren (Digests vorher per translatableResource holen). EN-Body steht bereits im Produkt.
+- Erledigt (7.12.): title, body_html, meta_title, meta_description in allen 10 Sprachen per translationsRegister registriert (DE-Titel „Velluto Thermo Socken“), ohne Wärme-/Material-Claims; Material-Zeile lautet „Angaben folgen“. Bei neuem EN-Body (z. B. Material) müssen die Übersetzungen neu registriert werden (Digest ändert sich).
 - Fehlt von Leopold: Material in % (Pflicht vor Live-Gang), EK/Lieferant (Alibaba-Listing „Radsport-Leistungssocken“, Custom-Logo, Oeko-Tex 100 beim Lieferanten – nicht als eigenes Siegel bewerben), ob „Thermo“ belegt ist (Listing beschreibt Mesh/Kühlung!), Lieferzeit.
 - Vorbild Struktur: alpensattel.de/products/thermo-socken (Beschreibung, Produktdetails, Highlights) – nur eigene Worte, keine fremden Claims (deren Material Polyacryl/Wolle gilt nicht für uns).
 
