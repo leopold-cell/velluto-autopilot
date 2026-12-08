@@ -51,9 +51,10 @@ Antworte Leopold IMMER auf Deutsch. Kurz, ohne Rückfragen, wo ein sinnvoller St
 - Inventar: wie bei den anderen Bekleidungsprodukten.
 - Design-Skills: artifact-design / brand-voice / marketing-Skills sind im Account vorhanden (Skill-Tool).
 
-## Velluto Fleece-Sturmhaube (P013) – ENTWURF seit 7.12.
+## Velluto Fleece-Sturmhaube (P013) – LIVE seit 8.12. (ACTIVE, Online Store, manuell in Kollektion velluto-cycling-apparel; Sheet P013 = angelegt; SEO-Bot informiert)
 - Auftrag Leopold direkt (Link P013, Shanghai Xianzhou, „ohne Velluto Logo“). Achtung: Instinct hatte P013 um 09:33 als abgelehnt (zugunsten P012) gemeldet, Leopold hat danach den P013-Link geschickt.
 - Produkt gid://shopify/Product/11876343513429, Handle velluto-fleece-balaclava, DRAFT, Template apparel, Tags apparel/Bekleidung/winter, 1 Stück 19,90 € / 2 Stück 34,90 € (Streichpreis 39,80; Option Pack, übersetzt; freigegeben Leopold 7.12.), 5 Farben × One Size, CONTINUE, nicht lagergeführt.
 - Bilder: logofrei per Higgsfield (gpt_image_2_6, Referenz Lieferantenbild 14, 10 × 0,75 Credits), keine Lieferantenfotos. Karten DE als Produktmedien, EN in Dateien; Skript theme-apparel/design/cards_balaclava.py.
 - en_map-Einträge für EN-Karten stehen in theme-apparel/templates/product.apparel.json; im LIVE-Theme v32 (MAIN, API-gesperrt) noch NICHT eingetragen -> im Theme-Editor (Produktseite apparel, „Englische Bilder“) anhängen oder in nächster Theme-Kopie.
 - Texte EN + 10 Sprachen registriert (Titel DE „Velluto Fleece-Sturmhaube“), Optionen übersetzt. Lieferzeit 4–7 Tage (Leopold 7.12.), Inhalt-Zeile ergänzt, Body in 10 Sprachen neu registriert. Material 90 % Polyester, 10 % Elasthan (Leopold 7.12.), in 10 Sprachen. Offen: nur „geh live“ -> Status ACTIVE + Online Store (+ ggf. Märkte/Kataloge prüfen).
+- Farben erscheinen als Text-Buttons, weil die Option-Value-IDs nicht in colour_map des Live-Themes stehen (Theme-Editor oder nächste Theme-Kopie).
