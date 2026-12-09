@@ -1,0 +1,56 @@
+{%- comment -%}
+  Velluto: schlichte Presse-/Testbericht-Erwähnung (Logo, Zitat, Quelle, Link).
+{%- endcomment -%}
+<style>
+  #shopify-section-{{ section.id }} .vpq{background:{{ section.settings.bg }};color:{{ section.settings.fg }};padding:{{ section.settings.pad_mobile }}px 16px}
+  #shopify-section-{{ section.id }} .vpq__in{max-width:760px;margin:0 auto;text-align:center;border-top:1px solid {{ section.settings.line }};border-bottom:1px solid {{ section.settings.line }};padding:36px 0}
+  #shopify-section-{{ section.id }} .vpq__label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:{{ section.settings.muted }};margin:0 0 16px}
+  #shopify-section-{{ section.id }} .vpq__logo{display:block;margin:0 auto 22px;width:{{ section.settings.logo_width }}px;max-width:60%;height:auto}
+  #shopify-section-{{ section.id }} .vpq__quote{margin:0;font-size:clamp(22px,3.2vw,32px);line-height:1.25;font-weight:600;letter-spacing:-.01em}
+  #shopify-section-{{ section.id }} .vpq__src{margin:14px 0 0;text-align:center;font-size:14px;color:{{ section.settings.muted }}}
+  #shopify-section-{{ section.id }} .vpq__link{display:inline-block;margin-top:18px;font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:4px}
+  #shopify-section-{{ section.id }} .vpq__link:hover{opacity:.7}
+  #shopify-section-{{ section.id }} .vpq__link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+  @media (min-width:750px){#shopify-section-{{ section.id }} .vpq{padding:{{ section.settings.pad_desktop }}px 24px}}
+</style>
+<div class="vpq">
+  <figure class="vpq__in">
+    {%- if section.settings.label != blank -%}<p class="vpq__label">{{ section.settings.label }}</p>{%- endif -%}
+    {%- if section.settings.logo != blank -%}
+      {%- assign logo_alt = section.settings.logo.alt | default: section.settings.source -%}
+      {%- if section.settings.link != blank -%}<a href="{{ section.settings.link }}" target="_blank" rel="noopener" aria-label="{{ logo_alt | escape }}">{%- endif -%}
+      {{- section.settings.logo | image_url: width: 480 | image_tag: class: 'vpq__logo', loading: 'lazy', alt: logo_alt, widths: '160,240,320,480', sizes: '160px' -}}
+      {%- if section.settings.link != blank -%}</a>{%- endif -%}
+    {%- endif -%}
+    {%- if section.settings.quote != blank -%}<blockquote class="vpq__quote">{{ section.settings.quote }}</blockquote>{%- endif -%}
+    {%- if section.settings.source != blank -%}<figcaption class="vpq__src">{{ section.settings.source }}</figcaption>{%- endif -%}
+    {%- if section.settings.link != blank and section.settings.link_label != blank -%}
+      <a class="vpq__link" href="{{ section.settings.link }}" target="_blank" rel="noopener">{{ section.settings.link_label }}</a>
+    {%- endif -%}
+  </figure>
+</div>
+
+{% schema %}
+{
+  "name": "Velluto Presse-Zitat",
+  "tag": "section",
+  "class": "section-velluto-press-quote",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Kleine Überschrift", "default": "Im Test" },
+    { "type": "image_picker", "id": "logo", "label": "Logo des Magazins" },
+    { "type": "range", "id": "logo_width", "label": "Logo-Breite", "min": 60, "max": 240, "step": 10, "unit": "px", "default": 130 },
+    { "type": "text", "id": "quote", "label": "Zitat (mit Anführungszeichen)", "default": "„Toller Kontrast und sitzt perfekt.“" },
+    { "type": "text", "id": "source", "label": "Quelle", "default": "bergauf.cc, Velluto Rennradbrille Test, April 2026" },
+    { "type": "url", "id": "link", "label": "Link zum Artikel" },
+    { "type": "text", "id": "link_label", "label": "Link-Text", "default": "Zum Testbericht" },
+    { "type": "header", "content": "Farben und Abstände" },
+    { "type": "color", "id": "bg", "label": "Hintergrund", "default": "#ffffff" },
+    { "type": "color", "id": "fg", "label": "Text", "default": "#111111" },
+    { "type": "color", "id": "muted", "label": "Text gedämpft", "default": "#6f6a64" },
+    { "type": "color", "id": "line", "label": "Trennlinien", "default": "#e6e1d9" },
+    { "type": "range", "id": "pad_mobile", "label": "Abstand oben/unten (Mobil)", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "pad_desktop", "label": "Abstand oben/unten (Desktop)", "min": 0, "max": 140, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "presets": [{ "name": "Velluto Presse-Zitat" }]
+}
+{% endschema %}
