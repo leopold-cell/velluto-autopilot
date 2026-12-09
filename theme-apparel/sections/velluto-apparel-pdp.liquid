@@ -210,7 +210,14 @@
                     <button type="button" class="va-pill va-pack" data-v="{{ value.name | escape }}" aria-pressed="{% if value.selected %}true{% else %}false{% endif %}">
                       <span class="va-pack-top"><span class="va-pack-n">{{ value.name }}</span>{%- if psave > 0 -%}<span class="va-pack-badge">{{ section.settings.pack_save | replace: '[save]', psave_m }}</span>{%- endif -%}</span>
                       <span class="va-pack-pr"><strong>{{ pv.price | money }}</strong>{%- if psave > 0 -%} <s>{{ pv.compare_at_price | money }}</s>{%- endif -%}</span>
-                      {%- if qty > 1 and section.settings.pack_unit != blank -%}<span class="va-pack-u">{{ section.settings.pack_unit | replace: '[price]', per_m }}</span>{%- endif -%}
+                      {%- liquid
+                        assign pu = section.settings.pack_unit
+                        unless product.type contains 'Sock'
+                          if section.settings.pack_unit_piece != blank
+                            assign pu = section.settings.pack_unit_piece
+                          endif
+                        endunless
+                      -%}{%- if qty > 1 and pu != blank -%}<span class="va-pack-u">{{ pu | replace: '[price]', per_m }}</span>{%- endif -%}
                     </button>
                   {%- endfor -%}
                 </div>
@@ -686,7 +693,8 @@
     { "type": "text", "id": "faq_heading", "label": "Überschrift FAQ", "default": "Häufige Fragen" },
     { "type": "richtext", "id": "faq_sub", "label": "Text unter der FAQ-Überschrift" },
     { "type": "text", "id": "pack_save", "label": "Pack: Ersparnis ([save])", "default": "Du sparst [save]" },
-    { "type": "text", "id": "pack_unit", "label": "Pack: Preis pro Stück ([price])", "default": "[price] pro Paar" },
+    { "type": "text", "id": "pack_unit", "label": "Pack: Preis pro Paar ([price], Socken)", "default": "[price] pro Paar" },
+    { "type": "text", "id": "pack_unit_piece", "label": "Pack: Preis pro Stück ([price], alle außer Socken)", "default": "[price] pro Stück" },
     { "type": "text", "id": "benefits_heading", "label": "Überschrift Vorteile", "default": "Vorteile, wenn du bei Velluto bestellst" },
     { "type": "text", "id": "promise_heading", "label": "Überschrift Verlassen", "default": "Darauf kannst du dich verlassen" },
     { "type": "header", "content": "Marke" },

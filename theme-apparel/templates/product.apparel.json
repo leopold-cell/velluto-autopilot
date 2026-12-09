@@ -116,6 +116,33 @@
             "only_handle": "velluto-winter-kit-jersey-bib-tights"
           }
         },
+        "hl_s1": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/velluto-socks-hl-heel-v2.jpg",
+            "title": "Reinforced heel and toe",
+            "text": "<p>Heel and toe have a reinforced knit.</p>",
+            "only_handle": "velluto-thermal-socks"
+          }
+        },
+        "hl_s2": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/velluto-socks-hl-cuff.jpg",
+            "title": "Crew length with ribbed cuff",
+            "text": "<p>The socks reach above the ankle. The elastic ribbed cuff sits around the lower leg, under long bib tights or with shorts.</p>",
+            "only_handle": "velluto-thermal-socks"
+          }
+        },
+        "hl_s3": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/velluto-socks-hl-heat-v2.jpg",
+            "title": "Wool blend for autumn and winter",
+            "text": "<p>76% acrylic, 12% wool, 11% polyamide and 1% elastane. In black with a grey Velluto logo on the back.</p>",
+            "only_handle": "velluto-thermal-socks"
+          }
+        },
         "faq_1": {
           "type": "faq",
           "settings": {
@@ -143,6 +170,71 @@
             "q": "Where do you deliver?",
             "a": "<p>We deliver to all EU countries and Switzerland. Shipping is free from €89. For Switzerland, import duties may apply.</p>"
           }
+        },
+        "hl_s4": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/velluto-socks-hl-cold.jpg",
+            "title": "Made for cold days",
+            "text": "<p>Thermal socks for autumn and winter rides, under long bib tights.</p>",
+            "only_handle": "velluto-thermal-socks"
+          }
+        },
+        "ben_1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "truck",
+            "title": "Delivery in 4 to 7 days",
+            "text": "Shipped to all EU countries and Switzerland."
+          }
+        },
+        "ben_2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "return",
+            "title": "30-day returns",
+            "text": "Not right? Send it back within 30 days."
+          }
+        },
+        "ben_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "box",
+            "title": "Free shipping from €89",
+            "text": "Within the EU and to Switzerland."
+          }
+        },
+        "pro_1": {
+          "type": "promise",
+          "settings": {
+            "icon": "return",
+            "title": "Clear return rules",
+            "text": "<p>All details are in our <a href=\"/policies/refund-policy\">refund policy</a>.</p>"
+          }
+        },
+        "pro_2": {
+          "type": "promise",
+          "settings": {
+            "icon": "mail",
+            "title": "Personal support",
+            "text": "<p>Write to us at <a href=\"mailto:support@velluto-shop.com\">support@velluto-shop.com</a>.</p>"
+          }
+        },
+        "pro_3": {
+          "type": "promise",
+          "settings": {
+            "icon": "lock",
+            "title": "Secure checkout",
+            "text": "<p>Your payment runs through the Shopify checkout.</p>"
+          }
+        },
+        "pro_4": {
+          "type": "promise",
+          "settings": {
+            "icon": "ruler",
+            "title": "Help with sizing",
+            "text": "<p>Size chart in the description. Unsure? We will help you choose.</p>"
+          }
         }
       },
       "block_order": [
@@ -159,6 +251,17 @@
         "hl_9",
         "hl_10",
         "hl_11",
+        "hl_s3",
+        "hl_s4",
+        "hl_s1",
+        "hl_s2",
+        "ben_1",
+        "ben_2",
+        "ben_3",
+        "pro_1",
+        "pro_2",
+        "pro_3",
+        "pro_4",
         "faq_1",
         "faq_2",
         "faq_3",
@@ -181,8 +284,19 @@
         "part_b": "velluto-winter-thermal-bib-tights",
         "savings_text": "Separately [sum], you save [save]",
         "collection": "velluto-cycling-apparel",
-        "colour_map": "10322420760917:#c9a015|10322420793685:#b9b0d6|10322420826453:#4a4c52|10322420859221:#5e4b3c|10322422530389:#1e1e1e|10322422563157:#3e434b|10322422595925:#6e5b49|10322451759445:#c9a015|10322451792213:#b9b0d6|10322451824981:#4a4c52|10322451857749:#5e4b3c|10322451890517:#1e1e1e|10322451923285:#3e434b|10322451956053:#6e5b49",
-        "en_map": "m61608313651541=velluto-winter-jersey-features-en.jpg|m61608313684309=velluto-winter-jersey-colours-en.jpg|m61608313717077=velluto-winter-bib-features-en.jpg|m61608313749845=velluto-winter-bib-colours-en.jpg|m61608313782613=velluto-winter-kit-en.jpg|m61674950164821=velluto-balaclava-01-hero-en.jpg|m61674950230357=velluto-balaclava-02-material-en.jpg|m61674950263125=velluto-balaclava-03-ways-en.jpg|m61674950295893=velluto-balaclava-04-neck-en.jpg|m61674950328661=velluto-balaclava-05-colours-en.jpg|m61674950361429=velluto-balaclava-06-size-en.jpg"
+        "colour_map": "10322420760917:#c9a015|10322420793685:#b9b0d6|10322420826453:#4a4c52|10322420859221:#5e4b3c|10322422530389:#1e1e1e|10322422563157:#3e434b|10322422595925:#6e5b49|10322451759445:#c9a015|10322451792213:#b9b0d6|10322451824981:#4a4c52|10322451857749:#5e4b3c|10322451890517:#1e1e1e|10322451923285:#3e434b|10322451956053:#6e5b49|10360045961557:#1e1e1e|10360045994325:#1f2a44|10360046027093:#d29aa3|10360046059861:#bfbfc1|10360046092629:#4b4b4f",
+        "en_map": "m61608313651541=velluto-winter-jersey-features-en.jpg|m61608313684309=velluto-winter-jersey-colours-en.jpg|m61608313717077=velluto-winter-bib-features-en.jpg|m61608313749845=velluto-winter-bib-colours-en.jpg|m61608313782613=velluto-winter-kit-en.jpg|m61669900714325=velluto-socks-01-thermo-en.jpg|m61669988106581=velluto-socks-02-features-en-v2.jpg|m61669900779861=velluto-socks-03-fit-en.jpg|m61669988139349=velluto-socks-04-ride-en-v2.jpg|m61669900845397=velluto-socks-05-material-en.jpg|m61669900878165=velluto-socks-06-sizes-en.jpg|m61674950164821=velluto-balaclava-01-hero-en.jpg|m61674950230357=velluto-balaclava-02-material-en.jpg|m61674950263125=velluto-balaclava-03-ways-en.jpg|m61674950295893=velluto-balaclava-04-neck-en.jpg|m61674950328661=velluto-balaclava-05-colours-en.jpg|m61674950361429=velluto-balaclava-06-size-en.jpg",
+        "pack_save": "You save [save]",
+        "pack_unit": "[price] per pair",
+        "pack_unit_piece": "[price] each",
+        "benefits_heading": "Your benefits when you order from Velluto",
+        "promise_heading": "You can rely on this",
+        "story_image": "shopify://shop_images/velluto-socks-worn.jpg",
+        "story_kicker": "Velluto",
+        "story_title": "Made for the road",
+        "story_text": "<p>Velluto makes cycling eyewear and apparel for road cyclists who want performance and enjoy every ride.</p>",
+        "story_link_label": "Discover all products",
+        "story_link": "/collections/all"
       }
     }
   },
