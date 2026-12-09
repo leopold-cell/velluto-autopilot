@@ -281,6 +281,115 @@
             "text": "<p>Soft fleece lining inside, smooth stretch velvet outside. 90% polyester, 10% elastane.</p>",
             "only_handle": "velluto-fleece-balaclava"
           }
+        },
+        "ft_g1": {
+          "type": "feature",
+          "settings": {
+            "only_handle": "velluto-thermal-cycling-gloves",
+            "icon": "fleece",
+            "title": "Fleece lining",
+            "text": "Soft fleece inside"
+          }
+        },
+        "ft_g2": {
+          "type": "feature",
+          "settings": {
+            "only_handle": "velluto-thermal-cycling-gloves",
+            "icon": "touch",
+            "title": "Touchscreen",
+            "text": "Use your phone with the gloves on"
+          }
+        },
+        "ft_g3": {
+          "type": "feature",
+          "settings": {
+            "only_handle": "velluto-thermal-cycling-gloves",
+            "icon": "grip",
+            "title": "Silicone grip",
+            "text": "Non-slip pattern on palm and fingers"
+          }
+        },
+        "ft_g4": {
+          "type": "feature",
+          "settings": {
+            "only_handle": "velluto-thermal-cycling-gloves",
+            "icon": "cuff",
+            "title": "Elastic cuff",
+            "text": "Sits snugly at the wrist"
+          }
+        },
+        "ft_g5": {
+          "type": "feature",
+          "settings": {
+            "only_handle": "velluto-thermal-cycling-gloves",
+            "icon": "size",
+            "title": "Sizes XS to XL",
+            "text": "Pick the size that fits your hand"
+          }
+        },
+        "ft_g6": {
+          "type": "feature",
+          "settings": {
+            "only_handle": "velluto-thermal-cycling-gloves",
+            "icon": "return",
+            "title": "30-day returns",
+            "text": "Doesn't fit? Send it back."
+          }
+        },
+        "hl_g1": {
+          "type": "highlight",
+          "settings": {
+            "only_handle": "velluto-thermal-cycling-gloves",
+            "image": "shopify://shop_images/velluto-gloves-hl-ride.jpg",
+            "title": "Made for cold rides",
+            "text": "<p>Full-finger gloves with a fleece lining for autumn and winter rides, on the road bike, on gravel or on the way to work.</p>"
+          }
+        },
+        "hl_g2": {
+          "type": "highlight",
+          "settings": {
+            "only_handle": "velluto-thermal-cycling-gloves",
+            "image": "shopify://shop_images/velluto-gloves-hl-grip.jpg",
+            "title": "A firm grip on the bars",
+            "text": "<p>A silicone pattern on the palm and fingers gives you grip on the bar tape and the brake levers.</p>"
+          }
+        },
+        "hl_g3": {
+          "type": "highlight",
+          "settings": {
+            "only_handle": "velluto-thermal-cycling-gloves",
+            "image": "shopify://shop_images/velluto-gloves-hl-touch.jpg",
+            "title": "Touchscreen, gloves on",
+            "text": "<p>Touchscreen fingertips on thumb and index finger let you use your phone or GPS without taking the gloves off.</p>"
+          }
+        },
+        "hl_g4": {
+          "type": "highlight",
+          "settings": {
+            "only_handle": "velluto-thermal-cycling-gloves",
+            "image": "shopify://shop_images/velluto-gloves-hl-fleece.jpg",
+            "title": "Soft fleece inside",
+            "text": "<p>Fleece lining inside, a smooth stretch outer and an elastic cuff at the wrist.</p>"
+          }
+        },
+        "pair_g": {
+          "type": "pairing",
+          "settings": {
+            "only_handle": "velluto-thermal-cycling-gloves",
+            "products": [
+              "velluto-stradapro-cycling-glasses-nero",
+              "velluto-stradapro-cycling-glasses-viola",
+              "velluto-stradapro-cycling-glasses-arancia",
+              "velluto-stradapro-cycling-glasses-espresso"
+            ],
+            "image": "shopify://shop_images/velluto-gloves-06-winter-set.jpg",
+            "kicker": "Perfect match",
+            "title": "StradaPro + gloves",
+            "text": "<p>Complete your winter set with the Velluto StradaPro. Choose your StradaPro colour and add both to your cart in one click.</p>",
+            "btn": "Add both to cart",
+            "note": "Gloves in your selected size + StradaPro Starter Vision Kit",
+            "link_label": "More about the StradaPro"
+          }
         }
       },
       "block_order": [
@@ -302,6 +411,17 @@
         "hl_s1",
         "hl_s2",
         "pair_b",
+        "pair_g",
+        "ft_g1",
+        "ft_g2",
+        "ft_g3",
+        "ft_g4",
+        "ft_g5",
+        "ft_g6",
+        "hl_g1",
+        "hl_g2",
+        "hl_g3",
+        "hl_g4",
         "hl_b1",
         "hl_b2",
         "hl_b3",
@@ -349,7 +469,8 @@
         "story_link": "/collections/all",
         "pack_mix": true,
         "pack_mix_label": "2nd colour",
-        "pack_mix_note": "Same colour or two different ones. The pack price is deducted automatically in the cart."
+        "pack_mix_note": "Same colour or two different ones. The pack price is deducted automatically in the cart.",
+        "features_heading": "Features"
       }
     }
   },

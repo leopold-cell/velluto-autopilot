@@ -379,6 +379,49 @@
   {%- endfor -%}
   <script>document.querySelectorAll('[data-pair]').forEach(function(f){f.addEventListener('submit',function(){var v=document.getElementById('va-vid'),m=f.querySelector('[data-pair-main]');if(v&&m)m.value=v.value;});});</script>
 
+  {%- comment -%} Ausstattung (Icon-Kacheln) {%- endcomment -%}
+  {%- liquid
+    assign ft_count = 0
+    for block in section.blocks
+      if block.type == 'feature'
+        if block.settings.only_handle == blank or block.settings.only_handle == product.handle
+          assign ft_count = ft_count | plus: 1
+        endif
+      endif
+    endfor
+  -%}
+  {%- if ft_count > 0 -%}
+    <section class="va-sec va-ft" aria-labelledby="va-ft-h">
+      <div class="va-wrap">
+        <h2 class="va-h2" id="va-ft-h">{{ section.settings.features_heading }}</h2>
+        <div class="va-ft-grid">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'feature' -%}
+              {%- if block.settings.only_handle == blank or block.settings.only_handle == product.handle -%}
+                <div class="va-ft-card" {{ block.shopify_attributes }}>
+                  <span class="va-ft-ic" aria-hidden="true">
+                    {%- case block.settings.icon -%}
+                      {%- when 'fleece' -%}<svg viewBox="0 0 24 24"><path d="M3 8c2-2 4 2 6 0s4 2 6 0 4 2 6 0M3 13c2-2 4 2 6 0s4 2 6 0 4 2 6 0M3 18c2-2 4 2 6 0s4 2 6 0 4 2 6 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                      {%- when 'touch' -%}<svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M8.8 9a4.5 4.5 0 0 1 6.4 0" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                      {%- when 'grip' -%}<svg viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 9l2-2M10 9l2-2M15 9l2-2M7.5 14l2-2M12.5 14l2-2M17.5 14l2-2M5 19l2-2M10 19l2-2M15 19l2-2"/></g></svg>
+                      {%- when 'cuff' -%}<svg viewBox="0 0 24 24"><path d="M6 4v10M10 4v10M14 4v10M18 4v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="4" y="14" width="16" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+                      {%- when 'size' -%}<svg viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 8v3M10.5 8v4M14.5 8v3M18.5 8v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                      {%- when 'return' -%}<svg viewBox="0 0 24 24"><path d="M9 7H5V3M5.5 7.5A8 8 0 1 1 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                      {%- when 'bike' -%}<svg viewBox="0 0 24 24"><circle cx="6" cy="16" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="18" cy="16" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 16l4-7h5l3 7M10 9l2 7h-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                      {%- else -%}<svg viewBox="0 0 24 24"><path d="M5 12l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    {%- endcase -%}
+                  </span>
+                  <h3>{{ block.settings.title }}</h3>
+                  {%- if block.settings.text != blank -%}<p>{{ block.settings.text }}</p>{%- endif -%}
+                </div>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+
   {%- comment -%} Highlights {%- endcomment -%}
   {%- if hl_count > 0 -%}
     <section class="va-sec va-hl" aria-labelledby="va-hl-h">
@@ -615,7 +658,14 @@
 .va-acc-body li{margin:3px 0}
 .va-sec{padding:72px 0}
 .va-h2{font-size:clamp(28px,3.4vw,44px);line-height:1.08;font-weight:800;margin-bottom:44px!important}
-.va-pair{background:#fff}.va-pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.va-pair-img{overflow:hidden;aspect-ratio:1/1;background:#111}.va-pair-img img{width:100%;height:100%;object-fit:cover;display:block}.va-pair-k{color:var(--red);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;margin:0 0 8px}.va-pair-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 16px}.va-pair-opt{position:relative;border:1px solid var(--line);padding:8px;display:grid;gap:4px;cursor:pointer;text-align:center;font-size:13px;background:#fff}.va-pair-opt input{position:absolute;opacity:0;pointer-events:none}.va-pair-opt:has(input:checked){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}.va-pair-opt:has(input:disabled){opacity:.45;cursor:not-allowed}.va-pair-thumb img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block}.va-pair-name{font-weight:600}.va-pair-price{color:var(--mut)}.va-pair-note{font-size:13px;color:var(--mut);margin:10px 0 0}.va-pair-link{display:inline-block;margin-top:14px;color:var(--ink);text-decoration:underline;font-size:15px}@media (max-width:990px){.va-pair-grid{grid-template-columns:1fr;gap:24px}}.va-hl{background:var(--cream)}
+.va-pair{background:#fff}.va-pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.va-pair-img{overflow:hidden;aspect-ratio:1/1;background:#111}.va-pair-img img{width:100%;height:100%;object-fit:cover;display:block}.va-pair-k{color:var(--red);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;margin:0 0 8px}.va-pair-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 16px}.va-pair-opt{position:relative;border:1px solid var(--line);padding:8px;display:grid;gap:4px;cursor:pointer;text-align:center;font-size:13px;background:#fff}.va-pair-opt input{position:absolute;opacity:0;pointer-events:none}.va-pair-opt:has(input:checked){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}.va-pair-opt:has(input:disabled){opacity:.45;cursor:not-allowed}.va-pair-thumb img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block}.va-pair-name{font-weight:600}.va-pair-price{color:var(--mut)}.va-pair-note{font-size:13px;color:var(--mut);margin:10px 0 0}.va-pair-link{display:inline-block;margin-top:14px;color:var(--ink);text-decoration:underline;font-size:15px}@media (max-width:990px){.va-pair-grid{grid-template-columns:1fr;gap:24px}}.va-ft-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:990px){.va-ft-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+.va-ft-card{background:#fff;border:1px solid var(--line);padding:18px 16px}
+.va-ft-ic{display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;background:var(--cream);color:var(--red);margin-bottom:10px}
+.va-ft-ic svg{width:24px;height:24px}
+.va-ft-card h3{font-size:16px;font-weight:700;margin:0 0 4px;line-height:1.25}
+.va-ft-card p{font-size:14px;line-height:1.45;color:var(--mut);margin:0}
+.va-hl{background:var(--cream)}
 .va-hl-row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .va-hl-row+.va-hl-row{margin-top:48px}
 .va-hl-row.rev .va-hl-img{order:2}
@@ -792,6 +842,7 @@
     { "type": "text", "id": "combo_right_label", "label": "Kit: Beschriftung Größe Hose", "default": "Größe Hose" },
     { "type": "richtext", "id": "delivery_note", "label": "Lieferhinweis in der Kaufbox" },
     { "type": "text", "id": "desc_label", "label": "Akkordeon: Beschreibung", "default": "Beschreibung" },
+    { "type": "text", "id": "features_heading", "label": "Überschrift Ausstattung", "default": "Ausstattung" },
     { "type": "text", "id": "highlights_heading", "label": "Überschrift Highlights", "default": "Die Highlights" },
     { "type": "text", "id": "crosssell_heading", "label": "Überschrift Passt dazu", "default": "Passt dazu" },
     { "type": "text", "id": "faq_heading", "label": "Überschrift FAQ", "default": "Häufige Fragen" },
@@ -828,6 +879,7 @@
         { "type": "text", "id": "text", "label": "Text" }
       ]
     },
+    {"type": "feature", "name": "Ausstattung (Kachel)", "settings": [{"type": "text", "id": "only_handle", "label": "Nur für Produkt-Handle (leer = alle)"}, {"type": "select", "id": "icon", "label": "Icon", "options": [{"value": "fleece", "label": "Fleece"}, {"value": "touch", "label": "Touchscreen"}, {"value": "grip", "label": "Grip"}, {"value": "cuff", "label": "Bund"}, {"value": "size", "label": "Größe"}, {"value": "return", "label": "Rückgabe"}, {"value": "bike", "label": "Fahrrad"}, {"value": "check", "label": "Haken"}], "default": "check"}, {"type": "text", "id": "title", "label": "Titel"}, {"type": "text", "id": "text", "label": "Text"}]},
     {
       "type": "highlight", "name": "Highlight",
       "settings": [
