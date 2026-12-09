@@ -1,0 +1,1564 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "slideshow_rwmxqG": {
+      "type": "slideshow",
+      "blocks": {
+        "slideshow-controls": {
+          "type": "_slideshow-controls",
+          "static": true,
+          "settings": {
+            "controls_style": "line",
+            "controls_color": "#ffffff"
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "allow_transparent_header": true,
+        "image_size": "auto",
+        "transition_type": "curtain",
+        "autoplay": true,
+        "pause_auto_rotate_on_hover": false,
+        "cycle_speed": 20,
+        "background": "#000000"
+      }
+    },
+    "image_with_text_overlay_tfYFXQ": {
+      "type": "image-with-text-overlay",
+      "blocks": {
+        "heading_JqppG8": {
+          "type": "heading",
+          "settings": {
+            "text": "Ride Fast. Live Slow.",
+            "heading_size": "display-l",
+            "html_tag": "h1",
+            "indent": "none",
+            "highlight_effect": "default",
+            "highlight_accent_color": "",
+            "highlight_text_color": ""
+          },
+          "blocks": {}
+        },
+        "rich_text_zzTEwd": {
+          "type": "rich-text",
+          "settings": {
+            "text": "<p>Where performance meets la dolce vita.</p>",
+            "content_width": "sm"
+          },
+          "blocks": {}
+        },
+        "button_rX7XhB": {
+          "type": "button",
+          "settings": {
+            "text": "Besser sehen",
+            "url": "shopify://collections/velluto-stradapro-cycling-glasses",
+            "open_in_new_tab": false,
+            "style": "outline",
+            "background": "",
+            "text_color": ""
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "heading_JqppG8",
+        "rich_text_zzTEwd",
+        "button_rX7XhB"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "allow_transparent_header": true,
+        "image_size": "fill",
+        "image": "shopify://shop_images/Hero_Image.jpg",
+        "mobile_image": "shopify://shop_images/Hero_Mobile.jpg",
+        "overlay_color": "#1e1e1e",
+        "overlay_opacity": 30,
+        "enable_sticky_content": false,
+        "content_width": "sm",
+        "desktop_text_position": "sm:place-self-end-start",
+        "mobile_text_position": "place-self-end-start"
+      }
+    },
+    "dynamic_grid_RTpw6t": {
+      "type": "dynamic-grid",
+      "blocks": {
+        "dynamic_grid_item_8VQki6": {
+          "type": "_dynamic-grid-item",
+          "settings": {
+            "visibility": "both",
+            "text_alignment": "left",
+            "desktop_row_start": 3,
+            "desktop_column_start": 1,
+            "desktop_column_end": 7,
+            "desktop_horizontal_adjustment": 0,
+            "desktop_vertical_adjustment": 0,
+            "mobile_row_start": 1,
+            "mobile_column_start": 1,
+            "mobile_column_end": 8,
+            "mobile_horizontal_adjustment": 0,
+            "mobile_vertical_adjustment": 0,
+            "parallax_speed": 0,
+            "parallax_direction": "vertical"
+          },
+          "blocks": {
+            "dynamic_grid_heading_e6VycT": {
+              "type": "_dynamic-grid-heading",
+              "settings": {
+                "text": "Warm through <em>the winter.</em>",
+                "show_text_vertically": false,
+                "font_size_desktop": 3,
+                "font_size_mobile": 10,
+                "font_size_line_height": 1,
+                "html_tag": "h1",
+                "indent": "none",
+                "highlight_effect": "default",
+                "highlight_accent_color": "",
+                "highlight_text_color": ""
+              },
+              "blocks": {}
+            },
+            "rich_text_yqcJmw": {
+              "type": "rich-text",
+              "settings": {
+                "text": "<p>✓ Fleece balaclava, fits under the helmet<br/>✓ Works with cycling glasses, e.g. the StradaPro<br/>✓ Delivery in 4–7 days</p>",
+                "content_width": "sm"
+              },
+              "blocks": {}
+            },
+            "button_group_mwCcdp": {
+              "type": "button-group",
+              "name": "t:blocks.button_group.name",
+              "settings": {},
+              "blocks": {
+                "button_pDW7E6": {
+                  "type": "button",
+                  "settings": {
+                    "text": "Discover the winter collection",
+                    "url": "shopify://collections/velluto-cycling-apparel",
+                    "open_in_new_tab": false,
+                    "style": "solid",
+                    "background": "#f01818",
+                    "text_color": "#ffffff"
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "button_pDW7E6"
+              ]
+            },
+            "rich_text_tag": {
+              "type": "rich-text",
+              "settings": {
+                "text": "<p><strong>NEW · WINTER COLLECTION 2026</strong></p>",
+                "content_width": "xs"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "rich_text_tag",
+            "dynamic_grid_heading_e6VycT",
+            "rich_text_yqcJmw",
+            "button_group_mwCcdp"
+          ]
+        }
+      },
+      "block_order": [
+        "dynamic_grid_item_8VQki6"
+      ],
+      "custom_css": [
+        "em {font-style: normal; display: block;}",
+        "strong {display: inline-block; background: #ffffff; color: #141414; border-radius: 999px; padding: 6px 14px; font-size: 12px; letter-spacing: 0.06em; font-weight: 700;}",
+        ".button {border-radius: 999px;}",
+        "h1, .h1 {font-weight: 700;}"
+      ],
+      "settings": {
+        "color_scheme": "scheme-6",
+        "allow_transparent_header": true,
+        "background_image": "shopify://shop_images/velluto-winter-hero-desktop-v2.jpg",
+        "mobile_background_image": "shopify://shop_images/velluto-winter-hero-mobile-v2.jpg",
+        "show_background_image_parallax": false,
+        "add_vertical_spacing": true,
+        "add_horizontal_spacing": true,
+        "gap": 14,
+        "mobile_gap": 10,
+        "overlay_color": "#1e1e1e",
+        "overlay_opacity": 0
+      }
+    },
+    "rich_text_BbERUH": {
+      "type": "rich-text",
+      "blocks": {
+        "button_winter": {
+          "type": "button",
+          "settings": {
+            "text": "Discover the winter collection",
+            "url": "shopify://collections/velluto-cycling-apparel",
+            "open_in_new_tab": false,
+            "style": "solid",
+            "background": "#f01818",
+            "text_color": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "button_winter"
+      ],
+      "name": "t:sections.rich_text.name",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "content_width": "md",
+        "text_alignment": "center"
+      },
+      "custom_css": [
+        ".button {border-radius: 999px;}"
+      ]
+    },
+    "featured_collections_JndxbC": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_RAe74M": {
+          "type": "collection",
+          "settings": {
+            "collection": "velluto-cycling-apparel",
+            "products_count": 5,
+            "title": "The winter collection",
+            "content": "<p>Balaclava, thermal jersey, bib tights and thermal socks for cold rides.</p>",
+            "link": "{{ block.settings.collection.url }}"
+          }
+        }
+      },
+      "block_order": [
+        "collection_RAe74M"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "stack_products_mobile": false,
+        "stack_products_desktop": false,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "tabs_alignment": "start",
+        "tabs_icon": "none",
+        "show_view_all_button": false,
+        "show_scrolling_bar": true
+      }
+    },
+    "blocks_eCC8YV": {
+      "type": "_blocks",
+      "blocks": {
+        "ai_gen_block_7c4d720_BnLFXk": {
+          "type": "ai_gen_block_7c4d720",
+          "settings": {
+            "heading": "HOW TO STYLE THEM",
+            "subheading": "",
+            "video_1": "shopify://files/videos/Social Wall.mp4",
+            "author_1": "",
+            "caption_1": "",
+            "video_2": "shopify://files/videos/Social Wall (2).mp4",
+            "author_2": "",
+            "caption_2": "",
+            "video_3": "shopify://files/videos/Social Wall (7).mp4",
+            "author_3": "",
+            "caption_3": "",
+            "video_4": "shopify://files/videos/Social Wall (5).mp4",
+            "author_4": "",
+            "caption_4": "",
+            "video_5": "shopify://files/videos/Social Wall (8).mp4",
+            "author_5": "",
+            "caption_5": "",
+            "video_6": "shopify://files/videos/Social Wall (4).mp4",
+            "author_6": "",
+            "caption_6": "",
+            "slide_width_mobile": 85,
+            "slides_per_view_desktop": 3,
+            "gap_mobile": 16,
+            "gap_desktop": 24,
+            "border_radius": 8,
+            "desktop_width_percent": 100,
+            "autoplay": true,
+            "autoplay_speed": 3000,
+            "show_controls": true,
+            "heading_size_mobile": 24,
+            "heading_size_desktop": 32,
+            "padding_mobile": 40,
+            "padding_desktop": 64,
+            "background_color": "#ffffff",
+            "text_color": "#1e1e1e",
+            "button_color": "#1e1e1e",
+            "button_text_color": "#ffffff"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "ai_gen_block_7c4d720_BnLFXk"
+      ],
+      "settings": {}
+    },
+    "rich_text_GaiFWP": {
+      "type": "rich-text",
+      "blocks": {
+        "subheading_cwDNyW": {
+          "type": "subheading",
+          "settings": {
+            "text": ""
+          }
+        },
+        "heading_yKGBN9": {
+          "type": "heading",
+          "settings": {
+            "text": "",
+            "heading_tag": "h2",
+            "indent": "none",
+            "highlight_effect": "default",
+            "highlight_accent_color": "",
+            "highlight_text_color": ""
+          }
+        },
+        "richtext_EQEyet": {
+          "type": "richtext",
+          "settings": {
+            "text": "<h2>Velluto cycling glasses</h2><p>Velluto makes road cycling glasses with Italian design for road and gravel riders. The <a href=\"/collections/velluto-stradapro-cycling-glasses\">StradaPro</a> comes with interchangeable lenses: the clear VellutoPuro for low light and the high-contrast VellutoVisione for bright days, swapped in seconds without tools. Its frame is made from bio-based TR-90 derived from castor oil and has an adjustable nose clip. The <a href=\"/pages/chromo\">Velluto Chromo</a> has photochromic lenses that tint automatically with the light, so one pair covers every ride. Every model has UV400 protection.</p><p>We deliver to every EU country and to Switzerland, shipping is free from €89, and you can test the StradaPro for 30 days with your own helmet. All current prices are on our <a href=\"/pages/pricing\">pricing page</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "subheading_cwDNyW",
+        "heading_yKGBN9",
+        "richtext_EQEyet"
+      ],
+      "name": "t:sections.rich_text.name",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "content_width": "md",
+        "text_alignment": "center"
+      }
+    },
+    "testimonials_dhtGWp": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial_xjxnrK": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/Testimonial001_51d82324-06ef-47a5-bf17-f8687df2100d.webp",
+            "mobile_image": "shopify://shop_images/t001mobile.webp",
+            "show_rating": true,
+            "rating": 4,
+            "author": "Kenzo Droux",
+            "title": "Exactly what I was looking for. Lightweight, good fit, and they stay in place without needing adjustment. Reliable on every ride so far.",
+            "heading_tag": "h5",
+            "product": "velluto-stradapro-cycling-glasses-viola",
+            "position": "place-self-end-start"
+          }
+        },
+        "testimonial_j9LpxY": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/testimonial5.webp",
+            "mobile_image": "shopify://shop_images/testimonialmob5_f384dc70-4998-4101-a646-e369b9e61c25.webp",
+            "show_rating": true,
+            "rating": 4,
+            "author": "Rick Keijzer",
+            "title": "Not gonna lie, I mostly bought them for the look, but they actually perform.",
+            "heading_tag": "h5",
+            "product": "velluto-stradapro-cycling-glasses-espresso",
+            "position": "place-self-end-start"
+          }
+        },
+        "testimonial_yzjMiL": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/TestimonialsFemaleVera.webp",
+            "mobile_image": "shopify://shop_images/t003mobile.webp",
+            "show_rating": true,
+            "rating": 5,
+            "author": "Vera",
+            "title": "The fit is perfect, the design looks incredibly sleek, and the quality feels premium. The case is a true highlight, elegant, durable, and built to last. A truly well-rounded package!",
+            "heading_tag": "h5",
+            "product": "vellutopuro-interchangeable-lenses",
+            "position": "place-self-end-start"
+          }
+        },
+        "testimonial_brQ8Pm": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/Testimonials002.webp",
+            "mobile_image": "shopify://shop_images/t002mobile.webp",
+            "show_rating": true,
+            "rating": 5,
+            "author": "Luigi Arciero",
+            "title": "Whether it’s sun, splashes, or rain, the StradaPro stays perfectly clear at all times. UV protection is excellent, nothing fogs up, nothing gets in the way. A 30-day trial is a no-brainer!",
+            "heading_tag": "h5",
+            "product": "velluto-stradapro-cycling-glasses-arancia",
+            "position": "place-self-end-start"
+          }
+        },
+        "testimonial_GNdDVr": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/testimonial6.webp",
+            "mobile_image": "shopify://shop_images/testimonialmob6.webp",
+            "show_rating": true,
+            "rating": 5,
+            "author": "Nora Stegmann",
+            "title": "Usually glasses start to fog a bit when I’m climbing slowly, especially if there’s no wind. With these I didn’t have that issue at all.",
+            "heading_tag": "h5",
+            "product": "velluto-stradapro-cycling-glasses-espresso",
+            "position": "place-self-end-start"
+          }
+        },
+        "testimonial_J64Bwd": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/testimonial004.webp",
+            "mobile_image": "shopify://shop_images/t004mobile.webp",
+            "show_rating": true,
+            "rating": 5,
+            "author": "Joni",
+            "title": "I barely notice them when I ride, which is exactly what I want. No slipping, no fogging, just clear vision the whole time. Simple, clean, and reliable, exactly how cycling glasses should be.",
+            "heading_tag": "h5",
+            "product": "velluto-visione-interchangeable-lenses",
+            "position": "place-self-end-start"
+          }
+        },
+        "testimonial_RHNLKc": {
+          "type": "testimonial",
+          "settings": {
+            "image": "shopify://shop_images/testimonial7.webp",
+            "mobile_image": "shopify://shop_images/testimonialmob7.webp",
+            "show_rating": true,
+            "rating": 5,
+            "author": "Giovanni Esposito",
+            "title": "Top quality and top performance.",
+            "heading_tag": "h5",
+            "product": "velluto-stradapro-cycling-glasses-viola",
+            "position": "place-self-end-start"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial_xjxnrK",
+        "testimonial_j9LpxY",
+        "testimonial_yzjMiL",
+        "testimonial_brQ8Pm",
+        "testimonial_GNdDVr",
+        "testimonial_J64Bwd",
+        "testimonial_RHNLKc"
+      ],
+      "name": "t:sections.testimonials.name",
+      "settings": {
+        "color_scheme": "scheme-6",
+        "text_alignment": "left",
+        "image_position": "end",
+        "autoplay": true,
+        "cycle_speed": 8
+      }
+    },
+    "featured_links_MxBF9U": {
+      "type": "featured-links",
+      "blocks": {
+        "link_jdYQL6": {
+          "type": "link",
+          "settings": {
+            "image": "shopify://shop_images/CategoriesPNGBlack.png",
+            "title": "Cycling Glasses",
+            "content": "",
+            "url": "shopify://collections/velluto-stradapro-cycling-glasses",
+            "heading_tag": "h4",
+            "background_hover": "",
+            "text_color_hover": ""
+          }
+        },
+        "link_pxeRhp": {
+          "type": "link",
+          "settings": {
+            "image": "shopify://shop_images/CategoriesPNGLenses_de097cc4-0b31-4c42-bb9f-ead6933431e6.png",
+            "title": "Interchangeable Lenses",
+            "content": "",
+            "url": "shopify://collections/velluto-interchangeable-lenses",
+            "heading_tag": "h4",
+            "background_hover": "",
+            "text_color_hover": ""
+          }
+        },
+        "link_QDUNPU": {
+          "type": "link",
+          "settings": {
+            "image": "shopify://shop_images/CategoriesPNGMicrofiber.png",
+            "title": "Accessories",
+            "content": "",
+            "url": "shopify://collections/velluto-cycling-accessories",
+            "heading_tag": "h4",
+            "background_hover": "",
+            "text_color_hover": ""
+          }
+        }
+      },
+      "block_order": [
+        "link_jdYQL6",
+        "link_pxeRhp",
+        "link_QDUNPU"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "title": "Products",
+        "layout": "list",
+        "show_dividers": true,
+        "change_colors_on_hover": false
+      }
+    },
+    "rich_text_tGepCR": {
+      "type": "rich-text",
+      "blocks": {
+        "subheading_rDFNAH": {
+          "type": "subheading",
+          "settings": {
+            "text": ""
+          }
+        },
+        "heading_BQF3FX": {
+          "type": "heading",
+          "settings": {
+            "text": "",
+            "heading_tag": "h1",
+            "indent": "none",
+            "highlight_effect": "default",
+            "highlight_accent_color": "",
+            "highlight_text_color": ""
+          }
+        },
+        "richtext_8XtCqD": {
+          "type": "richtext",
+          "settings": {
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "subheading_rDFNAH",
+        "heading_BQF3FX",
+        "richtext_8XtCqD"
+      ],
+      "name": "t:sections.rich_text.name",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "content_width": "md",
+        "text_alignment": "center"
+      }
+    },
+    "hot_spots_ERrmq7": {
+      "type": "hot-spots",
+      "blocks": {
+        "placeable_content_JCjDBB": {
+          "type": "_placeable-content",
+          "settings": {
+            "position": "start",
+            "max_width": "sm"
+          },
+          "blocks": {
+            "subheading_DrYXLD": {
+              "type": "subheading",
+              "settings": {
+                "text": "VELLUTO STRADAPRO"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "subheading_DrYXLD"
+          ]
+        },
+        "hot_spot_content_item_Bd8KPU": {
+          "type": "_hot-spot-content-item",
+          "settings": {
+            "text_alignment": "center",
+            "desktop_horizontal_position": 38,
+            "desktop_vertical_position": 64,
+            "mobile_horizontal_position": 41,
+            "mobile_vertical_position": 50,
+            "round_image": false,
+            "title": "OLEOPHOBIC COATING",
+            "content": "<p>Repels water. Prevents fingerprints and grease residue.</p>"
+          },
+          "blocks": {}
+        },
+        "hot_spot_content_item_QCPYf9": {
+          "type": "_hot-spot-content-item",
+          "settings": {
+            "text_alignment": "center",
+            "desktop_horizontal_position": 21,
+            "desktop_vertical_position": 30,
+            "mobile_horizontal_position": 15,
+            "mobile_vertical_position": 50,
+            "round_image": false,
+            "title": "CASTOR OIL FRAME",
+            "content": "<p>Frame material made from bio-based TR-90 polymer derived from castor oil.</p>"
+          },
+          "blocks": {}
+        },
+        "hot_spot_content_item_Rbm9RN": {
+          "type": "_hot-spot-content-item",
+          "name": "t:sections.hot_spots.blocks.content.name",
+          "settings": {
+            "text_alignment": "center",
+            "desktop_horizontal_position": 65,
+            "desktop_vertical_position": 42,
+            "mobile_horizontal_position": 61,
+            "mobile_vertical_position": 41,
+            "round_image": false,
+            "title": "ADJUSTABLE NOSE CLIP",
+            "content": "<p>Fits comfortably without pressure. The individually adjustable nose clip ensures a perfect hold without pressure points.</p>"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "placeable_content_JCjDBB",
+        "hot_spot_content_item_Bd8KPU",
+        "hot_spot_content_item_QCPYf9",
+        "hot_spot_content_item_Rbm9RN"
+      ],
+      "settings": {
+        "color_scheme": "scheme-7",
+        "image": "shopify://shop_images/Velluto_BuilttoPerformeditv2.webp",
+        "mobile_image": "shopify://shop_images/BuildtoPerformEditedv2Mobile.webp",
+        "hot_spot_background": "#ffffff",
+        "hot_spot_color": "#f01818",
+        "background_text": "",
+        "background_text_size": "display-l",
+        "lower_scrolling_text_layer": false,
+        "show_scrolling_title": false
+      }
+    },
+    "rich_text_kBLhzh": {
+      "type": "rich-text",
+      "blocks": {
+        "richtext_PkW9cQ": {
+          "type": "richtext",
+          "settings": {
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "richtext_PkW9cQ"
+      ],
+      "name": "t:sections.rich_text.name",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "content_width": "md",
+        "text_alignment": "center"
+      },
+      "disabled": true
+    },
+    "media_blocks_v2_hKftCd": {
+      "type": "media-blocks-v2",
+      "blocks": {
+        "image_with_text_pxRJmr": {
+          "type": "image_with_text",
+          "settings": {
+            "change_color_scheme_on_hover": false,
+            "color_scheme": "scheme-2",
+            "color_scheme_hover": "",
+            "mobile_color_scheme": "scheme-4",
+            "image": "shopify://shop_images/VellutoVisione_Wechselglas_Desktop.webp",
+            "mobile_image": "shopify://shop_images/VellutoVisione_Wechselglas_Mobile.webp",
+            "icon": "picto-ai-spark",
+            "icon_width": 32,
+            "mobile_icon_width": 24,
+            "icon_position": "top_left",
+            "subheading": "",
+            "subheading_position": "bottom_left",
+            "title": "Perfekter Kontrast bei jedem Licht",
+            "heading_tag": "h4",
+            "heading_position": "top_left",
+            "scrolling_title": false,
+            "scrolling_title_separator": "none",
+            "show_text_vertically": false,
+            "text": "<p><strong>Erkenne jedes Detail auf der Straße. Reagiere schneller. 12% Mehr Kontrast.</strong><br/>Die VellutoVisione™ Glastechnologie verstärkt Kontraste, damit du jede Kurve, jeden Riss und jeden Schatten erkennst – selbst bei hoher Geschwindigkeit. UV-400 Schutz.</p>",
+            "text_position": "bottom_left",
+            "button_style": "solid",
+            "link_url": "shopify://products/velluto-visione-interchangeable-lenses",
+            "link_text": "JETZT KAUFEN - €39,90",
+            "link_position": "bottom_left"
+          }
+        },
+        "image_with_text_LrTEyH": {
+          "type": "image_with_text",
+          "settings": {
+            "change_color_scheme_on_hover": false,
+            "color_scheme": "scheme-2",
+            "color_scheme_hover": "",
+            "mobile_color_scheme": "scheme-4",
+            "image": "shopify://shop_images/VellutoPuro_Wechselglas_Desktop_fc9b7e9b-10ed-41f6-8cc9-1f31da6bba49.webp",
+            "icon": "picto-checked",
+            "icon_width": 32,
+            "mobile_icon_width": 24,
+            "icon_position": "top_left",
+            "subheading": "",
+            "subheading_position": "bottom_left",
+            "title": "Perfekter Schutz Deiner Augen",
+            "heading_tag": "h4",
+            "heading_position": "top_left",
+            "scrolling_title": false,
+            "scrolling_title_separator": "none",
+            "show_text_vertically": false,
+            "text": "<p><strong>Kein Beschlagen. Keine Kratzer. Voller UV400-Schutz.</strong><br/>Dank Anti-Fog-Design, Anti-Kratz- und oleophober Beschichtung bleiben deine Gläser klar, sie lassen Schweiß und Regen einfach abperlen. UV-400 schützt Deine Augen vor gefährlicher UV-Strahlung.</p>",
+            "text_position": "bottom_left",
+            "button_style": "solid",
+            "link_url": "shopify://products/vellutopuro-interchangeable-lenses",
+            "link_text": "JETZT KAUFEN - €19,90",
+            "link_position": "bottom_left"
+          }
+        }
+      },
+      "block_order": [
+        "image_with_text_pxRJmr",
+        "image_with_text_LrTEyH"
+      ],
+      "disabled": true,
+      "name": "Media Blocks V2",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "allow_transparent_header": true,
+        "subheading": "",
+        "title": "",
+        "content": "<p><strong>Velluto Wechselgläser.</strong><br/>Eine Brille. Viele Möglichkeiten. Mit nur einem Klick.</p>",
+        "heading_tag": "h4",
+        "text_alignment": "left",
+        "scrolling_title": false,
+        "scrolling_title_separator": "circle",
+        "stack_on_mobile": false,
+        "add_horizontal_spacing": true,
+        "add_border": false,
+        "column_spacing": "md",
+        "items_per_row": 2,
+        "block_size": "auto"
+      }
+    },
+    "reading_text_ynXLgC": {
+      "type": "reading-text",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-3",
+        "image": "shopify://shop_images/Home_Velluto_9b7d7948-81f0-4139-b96c-60ba757550a6.webp",
+        "mobile_image": "shopify://shop_images/Home_Velluto_Mobile_02af1175-5640-4c83-b180-2f739c6339c0.webp",
+        "subheading": "velluto",
+        "content": "WHERE PERFORMANCE MEETS LA DOLCE VITA.",
+        "button_text": "Brillen entdecken",
+        "button_link": "shopify://collections",
+        "heading_tag": "h3",
+        "mobile_text_position": "place-self-center",
+        "desktop_text_position": "sm:place-self-center",
+        "content_width": "md",
+        "reading_speed": "1.5",
+        "separate_button": false,
+        "text_opacity": 20,
+        "overlay_color": "#1e1e1e",
+        "overlay_opacity": 10
+      }
+    },
+    "products_with_image_3taaaL": {
+      "type": "products-with-image",
+      "blocks": {
+        "heading_nYbRig": {
+          "type": "heading",
+          "settings": {
+            "text": "STYLE + COMFORT",
+            "heading_tag": "h3",
+            "position": "bottom_left",
+            "highlight_effect": "none",
+            "highlight_accent_color": "#ffffff",
+            "highlight_text_color": "#ffffff"
+          }
+        },
+        "richtext_YjbJKD": {
+          "type": "richtext",
+          "settings": {
+            "text": "<p>Feel safe. Enjoy every detail of your ride. The StradaPro sits light, stays in place and keeps your view clear – from the first climb to the last espresso.</p>",
+            "position": "bottom_left"
+          }
+        },
+        "subheading_DPfnWU": {
+          "type": "subheading",
+          "settings": {
+            "text": "100% SAFETY, UV-400 PROTECTION, CLEAR VISION",
+            "position": "top_left"
+          }
+        }
+      },
+      "block_order": [
+        "heading_nYbRig",
+        "richtext_YjbJKD",
+        "subheading_DPfnWU"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "products": [
+          "velluto-stradapro-cycling-glasses-arancia"
+        ],
+        "image": "shopify://shop_images/LifestyleSection_Orange.webp",
+        "mobile_image": "shopify://shop_images/Lifestyle_mobile.webp",
+        "overlay_color": "#1e1e1e",
+        "overlay_opacity": 5,
+        "desktop_product_layout": "carousel",
+        "mobile_product_layout": "grid",
+        "mobile_products_per_row": "2"
+      }
+    },
+    "scrolling_content_GXJFxp": {
+      "type": "scrolling-content",
+      "blocks": {
+        "text_RdEHja": {
+          "type": "text",
+          "settings": {
+            "text": "30-Day Money-Back Guarantee",
+            "icon_position": "before_text",
+            "highlight_effect": "default",
+            "highlight_accent_color": "",
+            "highlight_text_color": ""
+          }
+        },
+        "text_Y86A4R": {
+          "type": "text",
+          "settings": {
+            "text": "Lens Change in Seconds",
+            "icon_position": "before_text",
+            "highlight_effect": "default",
+            "highlight_accent_color": "",
+            "highlight_text_color": ""
+          }
+        },
+        "text_KjUBh6": {
+          "type": "text",
+          "settings": {
+            "text": "UV 400 Protection",
+            "icon_position": "before_text",
+            "highlight_effect": "default",
+            "highlight_accent_color": "",
+            "highlight_text_color": ""
+          }
+        },
+        "text_KLQ7K3": {
+          "type": "text",
+          "settings": {
+            "text": "Adjustable Nose Clip",
+            "icon_position": "before_text",
+            "highlight_effect": "default",
+            "highlight_accent_color": "",
+            "highlight_text_color": ""
+          }
+        },
+        "text_keg33A": {
+          "type": "text",
+          "settings": {
+            "text": "Sustainably Made Frame",
+            "icon_position": "before_text",
+            "highlight_effect": "default",
+            "highlight_accent_color": "",
+            "highlight_text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_RdEHja",
+        "text_Y86A4R",
+        "text_KjUBh6",
+        "text_KLQ7K3",
+        "text_keg33A"
+      ],
+      "disabled": true,
+      "name": "t:sections.scrolling_content.name",
+      "settings": {
+        "color_scheme": "scheme-6",
+        "scrolling_speed": 0.3,
+        "scroll_direction": "start-to-end",
+        "section_rotation": 0,
+        "pause_on_hover": true,
+        "text_font": "heading",
+        "text_font_size_mobile": 4,
+        "text_font_size_desktop": 1,
+        "section_vertical_spacing_mobile": 16,
+        "section_vertical_spacing_desktop": 16,
+        "item_horizontal_spacing_mobile": 40,
+        "item_horizontal_spacing_desktop": 80
+      }
+    },
+    "scrolling_content_DaiyzC": {
+      "type": "scrolling-content",
+      "blocks": {
+        "text_QNwE6H": {
+          "type": "text",
+          "settings": {
+            "text": "VellutoVisione™",
+            "icon_position": "before_text",
+            "highlight_effect": "none",
+            "highlight_accent_color": "rgba(0,0,0,0)",
+            "highlight_text_color": "rgba(0,0,0,0)"
+          }
+        },
+        "text_U7kAXq": {
+          "type": "text",
+          "settings": {
+            "text": "Interchangeable Lenses",
+            "icon_position": "before_text",
+            "highlight_effect": "default",
+            "highlight_accent_color": "",
+            "highlight_text_color": ""
+          }
+        },
+        "text_XLXaKp": {
+          "type": "text",
+          "settings": {
+            "text": "VellutoVisione™",
+            "icon_position": "before_text",
+            "highlight_effect": "default",
+            "highlight_accent_color": "",
+            "highlight_text_color": ""
+          }
+        },
+        "text_CKRbHQ": {
+          "type": "text",
+          "settings": {
+            "text": "High Contrast Glass Technology",
+            "icon_position": "before_text",
+            "highlight_effect": "default",
+            "highlight_accent_color": "",
+            "highlight_text_color": ""
+          }
+        },
+        "text_4nexRn": {
+          "type": "text",
+          "settings": {
+            "text": "VellutoVisione™",
+            "icon_position": "before_text",
+            "highlight_effect": "default",
+            "highlight_accent_color": "",
+            "highlight_text_color": ""
+          }
+        },
+        "text_LEfFDC": {
+          "type": "text",
+          "settings": {
+            "text": "12% More Contrast",
+            "icon_position": "before_text",
+            "highlight_effect": "default",
+            "highlight_accent_color": "",
+            "highlight_text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "text_QNwE6H",
+        "text_U7kAXq",
+        "text_XLXaKp",
+        "text_CKRbHQ",
+        "text_4nexRn",
+        "text_LEfFDC"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "scrolling_speed": 0.3,
+        "scroll_direction": "start-to-end",
+        "section_rotation": 0,
+        "pause_on_hover": false,
+        "text_font": "heading",
+        "text_font_size_mobile": 5.5,
+        "text_font_size_desktop": 2,
+        "section_vertical_spacing_mobile": 24,
+        "section_vertical_spacing_desktop": 44,
+        "item_horizontal_spacing_mobile": 40,
+        "item_horizontal_spacing_desktop": 80
+      }
+    },
+    "products_with_image_PBrteF": {
+      "type": "products-with-image",
+      "blocks": {
+        "heading_RtdxpH": {
+          "type": "heading",
+          "settings": {
+            "text": "Interchangeable Lenses",
+            "heading_tag": "h2",
+            "position": "bottom_left",
+            "highlight_effect": "default",
+            "highlight_accent_color": "",
+            "highlight_text_color": ""
+          }
+        },
+        "richtext_9A9LtE": {
+          "type": "richtext",
+          "settings": {
+            "text": "<p>For the StradaPro: swap in the clear VellutoPuro lens for overcast rides, shaded roads<br/>and early or late hours.</p>",
+            "position": "bottom_left"
+          }
+        },
+        "button_VNHckF": {
+          "type": "button",
+          "settings": {
+            "text": "SHOP",
+            "url": "shopify://collections/velluto-interchangeable-lenses",
+            "style": "solid",
+            "position": "bottom_left",
+            "background": "",
+            "text_color": ""
+          }
+        }
+      },
+      "block_order": [
+        "heading_RtdxpH",
+        "richtext_9A9LtE",
+        "button_VNHckF"
+      ],
+      "name": "t:sections.products_with_image.name",
+      "settings": {
+        "color_scheme": "scheme-7",
+        "products": [
+          "velluto-visione-interchangeable-lenses",
+          "vellutopuro-interchangeable-lenses"
+        ],
+        "image": "shopify://shop_images/LifestyleSection_Female.webp",
+        "mobile_image": "shopify://shop_images/Lifestyle_mobile_Female.webp",
+        "overlay_color": "#000000",
+        "overlay_opacity": 10,
+        "desktop_product_layout": "grid",
+        "mobile_product_layout": "grid",
+        "mobile_products_per_row": "2"
+      }
+    },
+    "collection_list_MBNCdV": {
+      "type": "collection-list",
+      "blocks": {
+        "section-header": {
+          "type": "_section-header",
+          "static": true,
+          "settings": {
+            "subheading": "",
+            "title": "Our collections",
+            "content": "<p>Use this text to highlight some collections and make it easier for your customers to discover your products.</p>",
+            "button_text": "",
+            "button_link": "",
+            "button_style": "outline",
+            "text_alignment": "left",
+            "heading_size": "h3",
+            "title_icon": "none",
+            "show_scrolling_title": false
+          },
+          "blocks": {}
+        }
+      },
+      "name": "t:sections.collection_list.name",
+      "settings": {
+        "color_scheme": "",
+        "items_per_row": 3,
+        "stack_on_mobile": true,
+        "add_horizontal_spacing": true,
+        "content_position": "inside",
+        "column_spacing": "md",
+        "image_size": "auto"
+      }
+    },
+    "dynamic_grid_YzBngF": {
+      "type": "dynamic-grid",
+      "blocks": {
+        "dynamic_grid_item_RWjQRm": {
+          "type": "_dynamic-grid-item",
+          "settings": {
+            "visibility": "both",
+            "text_alignment": "left",
+            "desktop_row_start": 5,
+            "desktop_column_start": 10,
+            "desktop_column_end": 16,
+            "desktop_horizontal_adjustment": 0,
+            "desktop_vertical_adjustment": -5,
+            "mobile_row_start": 4,
+            "mobile_column_start": 3,
+            "mobile_column_end": 7,
+            "mobile_horizontal_adjustment": 0,
+            "mobile_vertical_adjustment": 0,
+            "parallax_speed": 10,
+            "parallax_direction": "horizontal"
+          },
+          "blocks": {
+            "dynamic_grid_heading_x4cqQW": {
+              "type": "_dynamic-grid-heading",
+              "settings": {
+                "text": "LIVE SLOW.",
+                "show_text_vertically": false,
+                "font_size_desktop": 5.5,
+                "font_size_mobile": 10,
+                "font_size_line_height": 1,
+                "html_tag": "p",
+                "indent": "none",
+                "highlight_effect": "default",
+                "highlight_accent_color": "",
+                "highlight_text_color": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "dynamic_grid_heading_x4cqQW"
+          ]
+        },
+        "dynamic_grid_item_jgCXwY": {
+          "type": "_dynamic-grid-item",
+          "settings": {
+            "visibility": "both",
+            "text_alignment": "right",
+            "desktop_row_start": 5,
+            "desktop_column_start": 1,
+            "desktop_column_end": 5,
+            "desktop_horizontal_adjustment": -4.5,
+            "desktop_vertical_adjustment": -5,
+            "mobile_row_start": 3,
+            "mobile_column_start": 2,
+            "mobile_column_end": 6,
+            "mobile_horizontal_adjustment": 3,
+            "mobile_vertical_adjustment": 0,
+            "parallax_speed": 10,
+            "parallax_direction": "horizontal"
+          },
+          "blocks": {
+            "dynamic_grid_heading_drfENf": {
+              "type": "_dynamic-grid-heading",
+              "settings": {
+                "text": "RIDE FAST.",
+                "show_text_vertically": false,
+                "font_size_desktop": 5.5,
+                "font_size_mobile": 10,
+                "font_size_line_height": 1,
+                "html_tag": "p",
+                "indent": "none",
+                "highlight_effect": "default",
+                "highlight_accent_color": "",
+                "highlight_text_color": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "dynamic_grid_heading_drfENf"
+          ]
+        },
+        "dynamic_grid_item_EA6aPQ": {
+          "type": "_dynamic-grid-item",
+          "settings": {
+            "visibility": "both",
+            "text_alignment": "center",
+            "desktop_row_start": 7,
+            "desktop_column_start": 1,
+            "desktop_column_end": 16,
+            "desktop_horizontal_adjustment": 0,
+            "desktop_vertical_adjustment": 0,
+            "mobile_row_start": 6,
+            "mobile_column_start": 3,
+            "mobile_column_end": 6,
+            "mobile_horizontal_adjustment": 0,
+            "mobile_vertical_adjustment": -5,
+            "parallax_speed": 0,
+            "parallax_direction": "vertical"
+          },
+          "blocks": {
+            "rich_text_dddpdc": {
+              "type": "rich-text",
+              "disabled": true,
+              "settings": {
+                "text": "<p>Where performance meets la dolce vita.</p>",
+                "content_width": "md"
+              },
+              "blocks": {}
+            },
+            "button_X8mBpy": {
+              "type": "button",
+              "name": "t:blocks.button.name",
+              "disabled": true,
+              "settings": {
+                "text": "ABOUT US",
+                "url": "shopify://pages/about-us",
+                "open_in_new_tab": false,
+                "style": "outline",
+                "background": "",
+                "text_color": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "rich_text_dddpdc",
+            "button_X8mBpy"
+          ]
+        },
+        "dynamic_grid_item_VeDJ87": {
+          "type": "_dynamic-grid-item",
+          "settings": {
+            "visibility": "desktop_only",
+            "text_alignment": "left",
+            "desktop_row_start": 1,
+            "desktop_column_start": 1,
+            "desktop_column_end": 16,
+            "desktop_horizontal_adjustment": 0,
+            "desktop_vertical_adjustment": 0,
+            "mobile_row_start": 1,
+            "mobile_column_start": 1,
+            "mobile_column_end": 8,
+            "mobile_horizontal_adjustment": 0,
+            "mobile_vertical_adjustment": 0,
+            "parallax_speed": 0,
+            "parallax_direction": "vertical"
+          },
+          "blocks": {
+            "video_with_caption_8mnLGL": {
+              "type": "video-with-caption",
+              "settings": {
+                "autoplay": true,
+                "mobile_video": "shopify://files/videos/Hero_Video_Mobile.mp4",
+                "caption": ""
+              },
+              "blocks": {}
+            },
+            "rich_text_8ijqA7": {
+              "type": "rich-text",
+              "name": "t:blocks.rich_text.name",
+              "disabled": true,
+              "settings": {
+                "text": "<p>Write some text about your products or your brand.</p>",
+                "content_width": "sm"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "video_with_caption_8mnLGL",
+            "rich_text_8ijqA7"
+          ]
+        }
+      },
+      "block_order": [
+        "dynamic_grid_item_RWjQRm",
+        "dynamic_grid_item_jgCXwY",
+        "dynamic_grid_item_EA6aPQ",
+        "dynamic_grid_item_VeDJ87"
+      ],
+      "settings": {
+        "color_scheme": "scheme-7",
+        "allow_transparent_header": true,
+        "show_background_image_parallax": false,
+        "background_video": "shopify://files/videos/HERO v2 b&w2 comp1.mp4",
+        "mobile_background_video": "shopify://files/videos/HERO v2 b&w2 comp1.mp4",
+        "add_vertical_spacing": false,
+        "add_horizontal_spacing": false,
+        "gap": 48,
+        "mobile_gap": 10,
+        "overlay_color": "#1e1e1e",
+        "overlay_opacity": 20
+      }
+    },
+    "velluto_coming_soon": {
+      "type": "velluto-coming-soon",
+      "settings": {}
+    },
+    "faq_RNPGzq": {
+      "type": "faq",
+      "blocks": {
+        "category_qNN3mV": {
+          "type": "category",
+          "settings": {
+            "title": "",
+            "icon": "none",
+            "icon_width": 24,
+            "mobile_icon_width": 20
+          }
+        },
+        "question_nTh3ai": {
+          "type": "question",
+          "settings": {
+            "question": "What makes the StradaPro so special?",
+            "answer": "<p>Biological frame made from castor oil. Anti-fog design, anti-scratch and oleophobic coating – for perfect vision and durability. Perfect fit of the nose clip for every face shape. No slipping, no pressure.</p>",
+            "icon": "none",
+            "icon_width": 24,
+            "mobile_icon_width": 20
+          }
+        },
+        "question_PPHmx6": {
+          "type": "question",
+          "settings": {
+            "question": "Which interchangeable lenses fit the StradaPro?",
+            "answer": "<p><a href=\"/collections/velluto-wechselglas\" target=\"_blank\" title=\"Velluto interchangeable lens\"><strong>Every Velluto lens</strong></a><strong> clicks into the StradaPro frame in seconds, without tools.</strong> VellutoPuro is the clear lens for low light, forest and dawn. VellutoVisione is the high-contrast lens for bright conditions, with 12% more contrast. Both carry certified UV400 protection and block 100% of UVA and UVB.</p>",
+            "icon": "none",
+            "icon_width": 24,
+            "mobile_icon_width": 20
+          }
+        },
+        "question_mJjBxG": {
+          "type": "question",
+          "settings": {
+            "question": "How do I change the glasses?",
+            "answer": "<p>Remove the nose clip, take out the old lenses, insert the new one and snap the nose clip back into place.</p>",
+            "icon": "none",
+            "icon_width": 24,
+            "mobile_icon_width": 20
+          }
+        },
+        "question_4Ga8Gb": {
+          "type": "question",
+          "settings": {
+            "question": "What is the 30-day test ride guarantee?",
+            "answer": "<p>The StradaPro has been tested with a wide variety of helmets. Nevertheless, you can try it risk-free with your own helmet for 30 days. If it doesn't fit perfectly, you can return it.</p>",
+            "icon": "none",
+            "icon_width": 24,
+            "mobile_icon_width": 20
+          }
+        },
+        "question_3xErPb": {
+          "type": "question",
+          "settings": {
+            "question": "Are the StradaPro also suitable for riding in the rain?",
+            "answer": "<p>Absolutely. Water beads off, preventing fogging. The transparent lens is ideal for autumn tours.</p>",
+            "icon": "none",
+            "icon_width": 24,
+            "mobile_icon_width": 20
+          }
+        },
+        "question_kC8YmT": {
+          "type": "question",
+          "settings": {
+            "question": "Are there any accessories?",
+            "answer": "<p>Replacement lenses and accessories can be found directly in our shop. The StradaPro comes in a high-quality pouch and a stylish box.</p>",
+            "icon": "none",
+            "icon_width": 24,
+            "mobile_icon_width": 20
+          }
+        },
+        "question_L3KAih": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return the glasses?",
+            "answer": "<p><strong>Try Velluto StradaPro for 30 days, on the road, with your helmet, in real conditions.</strong> If the fit isn’t right or they don’t work with your setup, return them risk-free.</p>",
+            "icon": "none",
+            "icon_width": 24,
+            "mobile_icon_width": 20
+          }
+        },
+        "question_chromo_diff": {
+          "type": "question",
+          "settings": {
+            "question": "What is the difference between the StradaPro and the Chromo?",
+            "answer": "<p><strong>StradaPro:</strong> one frame with interchangeable lenses – you pick the right lens for the light. <strong>Chromo:</strong> photochromic lenses that tint automatically with the UV light, so there is no lens to change. Both have UV400 protection and are made for road and gravel. The Velluto interchangeable lenses fit the StradaPro only.</p>",
+            "icon": "none",
+            "icon_width": 24,
+            "mobile_icon_width": 20
+          }
+        },
+        "question_chromo_photo": {
+          "type": "question",
+          "settings": {
+            "question": "How does the photochromic lens of the Chromo work?",
+            "answer": "<p>The lens reacts to UV light. In a tunnel or on cloudy days it stays almost clear, in strong sun it tints up to category 3 (Bianco Lago: up to category 2). When the light drops, it lightens again by itself.</p>",
+            "icon": "none",
+            "icon_width": 24,
+            "mobile_icon_width": 20
+          }
+        }
+      },
+      "block_order": [
+        "category_qNN3mV",
+        "question_nTh3ai",
+        "question_chromo_diff",
+        "question_chromo_photo",
+        "question_PPHmx6",
+        "question_mJjBxG",
+        "question_4Ga8Gb",
+        "question_3xErPb",
+        "question_kC8YmT",
+        "question_L3KAih"
+      ],
+      "settings": {
+        "color_scheme": "scheme-4",
+        "layout": "split",
+        "accordion_style": "border",
+        "question_style": "subheading",
+        "subheading": "Frequently Asked Questions",
+        "title": "",
+        "title_tag": "h6",
+        "content": "<p>Looking for a quick answer?<br/><br/>Our FAQs are regularly updated and answer the most frequently asked questions from our customers.</p>",
+        "button_text": "",
+        "button_url": "",
+        "button_style": "outline"
+      }
+    },
+    "rich_text_PbbFQR": {
+      "type": "rich-text",
+      "blocks": {
+        "subheading_gak97M": {
+          "type": "subheading",
+          "settings": {
+            "text": ""
+          }
+        },
+        "heading_QEP3PY": {
+          "type": "heading",
+          "settings": {
+            "text": "",
+            "heading_tag": "h5",
+            "indent": "none",
+            "highlight_effect": "default",
+            "highlight_accent_color": "",
+            "highlight_text_color": ""
+          }
+        },
+        "richtext_Ygw8VH": {
+          "type": "richtext",
+          "settings": {
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "subheading_gak97M",
+        "heading_QEP3PY",
+        "richtext_Ygw8VH"
+      ],
+      "name": "t:sections.rich_text.name",
+      "settings": {
+        "color_scheme": "scheme-4",
+        "content_width": "sm",
+        "text_alignment": "center"
+      }
+    },
+    "timeline_3rDpbf": {
+      "type": "timeline",
+      "blocks": {
+        "item_YDh6Bt": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/road-with-pines-at-rocca-imperiale-marina-calabri-2025-01-07-04-41-40-utc.jpg",
+            "mobile_image": "shopify://shop_images/road-with-pines-at-rocca-imperiale-marina-calabri-2025-01-07-04-41-40-utc.jpg",
+            "label": "KLARHEIT & KONTRAST",
+            "subheading": "",
+            "icon": "none",
+            "icon_width": 32,
+            "mobile_icon_width": 24,
+            "title": "Klarheit & Kontrast",
+            "heading_tag": "h3",
+            "highlight_effect": "default",
+            "content": "<p><strong>Mehr sehen. Schneller reagieren.</strong><br/>Die VellutoVisione™ Glastechnologie verstärkt Kontraste, damit du jede Kurve, jeden Riss und jeden Schatten erkennst – selbst bei hoher Geschwindigkeit.</p>"
+          }
+        },
+        "item_WxTPQC": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/443ABADF-60C3-4651-9FE0-8DD84924AEC6-29401-000013323A2E4A88.jpg",
+            "mobile_image": "shopify://shop_images/443ABADF-60C3-4651-9FE0-8DD84924AEC6-29401-000013323A2E4A88.jpg",
+            "label": "Schutz deiner Augen",
+            "subheading": "",
+            "icon": "none",
+            "icon_width": 32,
+            "mobile_icon_width": 24,
+            "title": "Sicherheit für Deine Augen",
+            "heading_tag": "h3",
+            "highlight_effect": "default",
+            "content": "<p><strong>Kein Beschlagen. Keine Kratzer. Voller UV400-Schutz.</strong><br/>Dank Anti-Fog-Design, Anti-Kratz- und oleophober Beschichtung bleiben deine Gläser klar, sie lassen Schweiß und Regen einfach abperlen. UV-400 schützt Deine Augen vor gefährlicher UV-Strahlung.</p>"
+          }
+        },
+        "item_zmRFLD": {
+          "type": "item",
+          "disabled": true,
+          "settings": {
+            "label": "Nachhaltigkeit",
+            "subheading": "",
+            "icon": "none",
+            "icon_width": 32,
+            "mobile_icon_width": 24,
+            "title": "Biologischer Rahmen",
+            "heading_tag": "h3",
+            "highlight_effect": "default",
+            "content": "<p><strong>Federleicht. Für den ganzen Tag.</strong><br/>Das nachhaltige Bio-TR90-Material aus Rizinusöl sitzt so leicht, dass du es kaum spürst – ergonomisch, robust und gemacht, um sich mit dir zu bewegen.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_YDh6Bt",
+        "item_WxTPQC",
+        "item_zmRFLD"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-4",
+        "timeline_position": "top",
+        "image_position": "right",
+        "text_alignment": "left",
+        "add_image_spacing": false
+      }
+    },
+    "featured_collections_chromo": {
+      "type": "featured-collections",
+      "blocks": {
+        "collection_chromo": {
+          "type": "collection",
+          "settings": {
+            "collection": "velluto-chromo",
+            "products_count": 4,
+            "title": "New: Velluto Chromo",
+            "content": "<p>Photochromic lenses that tint automatically with the light – one pair for every light, in four colours.</p>",
+            "link": "{{ block.settings.collection.url }}"
+          }
+        }
+      },
+      "block_order": [
+        "collection_chromo"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2",
+        "stack_products_mobile": false,
+        "stack_products_desktop": true,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "tabs_alignment": "start",
+        "tabs_icon": "none",
+        "show_view_all_button": false,
+        "show_scrolling_bar": true
+      },
+      "custom_css": [
+        ".rating-badge {display: none;}"
+      ]
+    }
+  },
+  "order": [
+    "slideshow_rwmxqG",
+    "image_with_text_overlay_tfYFXQ",
+    "dynamic_grid_RTpw6t",
+    "featured_collections_JndxbC",
+    "rich_text_BbERUH",
+    "featured_collections_chromo",
+    "blocks_eCC8YV",
+    "rich_text_GaiFWP",
+    "testimonials_dhtGWp",
+    "featured_links_MxBF9U",
+    "rich_text_tGepCR",
+    "hot_spots_ERrmq7",
+    "rich_text_kBLhzh",
+    "media_blocks_v2_hKftCd",
+    "reading_text_ynXLgC",
+    "products_with_image_3taaaL",
+    "scrolling_content_GXJFxp",
+    "scrolling_content_DaiyzC",
+    "products_with_image_PBrteF",
+    "collection_list_MBNCdV",
+    "dynamic_grid_YzBngF",
+    "velluto_coming_soon",
+    "faq_RNPGzq",
+    "rich_text_PbbFQR",
+    "timeline_3rDpbf"
+  ]
+}
