@@ -235,6 +235,52 @@
             "title": "Help with sizing",
             "text": "<p>Size chart in the description. Unsure? We will help you choose.</p>"
           }
+        },
+        "pair_b": {
+          "type": "pairing",
+          "settings": {
+            "only_handle": "velluto-fleece-balaclava",
+            "products": [
+              "velluto-stradapro-cycling-glasses-nero",
+              "velluto-stradapro-cycling-glasses-viola",
+              "velluto-stradapro-cycling-glasses-arancia",
+              "velluto-stradapro-cycling-glasses-espresso"
+            ],
+            "image": "shopify://shop_images/velluto-balaclava-stradapro-pair.jpg",
+            "kicker": "Perfect match",
+            "title": "StradaPro + balaclava",
+            "text": "<p>The eye opening of the balaclava leaves room for cycling glasses, such as the Velluto StradaPro. Choose your StradaPro colour and add both to your cart in one click.</p>",
+            "btn": "Add both to cart",
+            "note": "Balaclava in your selected colour + StradaPro Starter Vision Kit",
+            "link_label": "More about the StradaPro"
+          }
+        },
+        "hl_b1": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/velluto-balaclava-hl-glasses.jpg",
+            "title": "Room for your cycling glasses",
+            "text": "<p>The eye opening leaves room for cycling glasses, for example the Velluto StradaPro.</p>",
+            "only_handle": "velluto-fleece-balaclava"
+          }
+        },
+        "hl_b2": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/velluto-balaclava-hl-helmet.jpg",
+            "title": "Fits under the helmet",
+            "text": "<p>Thin enough to wear under a cycling helmet, with a long neck guard that tucks into the collar.</p>",
+            "only_handle": "velluto-fleece-balaclava"
+          }
+        },
+        "hl_b3": {
+          "type": "highlight",
+          "settings": {
+            "image": "shopify://shop_images/velluto-balaclava-hl-fleece.jpg",
+            "title": "Fleece inside",
+            "text": "<p>Soft fleece lining inside, smooth stretch velvet outside. 90% polyester, 10% elastane.</p>",
+            "only_handle": "velluto-fleece-balaclava"
+          }
         }
       },
       "block_order": [
@@ -255,6 +301,10 @@
         "hl_s4",
         "hl_s1",
         "hl_s2",
+        "pair_b",
+        "hl_b1",
+        "hl_b2",
+        "hl_b3",
         "ben_1",
         "ben_2",
         "ben_3",

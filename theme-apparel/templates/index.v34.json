@@ -180,7 +180,6 @@
       "custom_css": [
         "em {font-style: normal; display: block;}",
         "strong {display: inline-block; background: #ffffff; color: #141414; border-radius: 999px; padding: 6px 14px; font-size: 12px; letter-spacing: 0.06em; font-weight: 700;}",
-        ".button {border-radius: 999px;}",
         "h1, .h1 {font-weight: 700;}"
       ],
       "settings": {
@@ -220,10 +219,7 @@
         "color_scheme": "scheme-2",
         "content_width": "md",
         "text_alignment": "center"
-      },
-      "custom_css": [
-        ".button {border-radius: 999px;}"
-      ]
+      }
     },
     "featured_collections_JndxbC": {
       "type": "featured-collections",

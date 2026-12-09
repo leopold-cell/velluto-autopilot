@@ -299,6 +299,47 @@
     </div>
   </div>
 
+  {%- comment -%} Passt perfekt dazu (Bundle, Dez 2026): Sturmhaube + StradaPro zusammen in den Warenkorb {%- endcomment -%}
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'pairing' and block.settings.products != blank -%}
+      {%- if block.settings.only_handle == blank or block.settings.only_handle == product.handle -%}
+        <section class="va-sec va-pair" aria-labelledby="va-pair-h-{{ block.id }}" {{ block.shopify_attributes }}>
+          <div class="va-wrap va-pair-grid">
+            <div class="va-pair-img">
+              {%- if block.settings.image -%}{{ block.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '600, 900, 1200', sizes: '(max-width: 990px) 100vw, 560px', alt: block.settings.title }}{%- endif -%}
+            </div>
+            <div class="va-pair-txt">
+              {%- if block.settings.kicker != blank -%}<p class="va-pair-k">{{ block.settings.kicker }}</p>{%- endif -%}
+              <h2 class="va-h2" id="va-pair-h-{{ block.id }}">{{ block.settings.title }}</h2>
+              <div class="va-rte">{{ block.settings.text }}</div>
+              <form method="post" action="{{ routes.cart_add_url }}" class="va-pair-form" data-pair>
+                <input type="hidden" name="items[0][id]" value="{{ cur.id }}" data-pair-main>
+                <input type="hidden" name="items[0][quantity]" value="1">
+                <input type="hidden" name="items[1][quantity]" value="1">
+                <div class="va-pair-opts">
+                  {%- assign first_ok = false -%}
+                  {%- for p in block.settings.products -%}
+                    {%- assign pv = p.selected_or_first_available_variant -%}
+                    <label class="va-pair-opt">
+                      <input type="radio" name="items[1][id]" value="{{ pv.id }}" {% if pv.available and first_ok == false %}checked{% assign first_ok = true %}{% endif %} {% unless pv.available %}disabled{% endunless %}>
+                      <span class="va-pair-thumb">{%- if p.featured_media -%}{{ p.featured_media | image_url: width: 300 | image_tag: loading: 'lazy', alt: p.title }}{%- endif -%}</span>
+                      <span class="va-pair-name">{{ p.title | split: '|' | last | strip }}</span>
+                      <span class="va-pair-price">{{ pv.price | money }}</span>
+                    </label>
+                  {%- endfor -%}
+                </div>
+                <button type="submit" class="va-atc">{{ block.settings.btn }}</button>
+                {%- if block.settings.note != blank -%}<p class="va-pair-note">{{ block.settings.note }}</p>{%- endif -%}
+              </form>
+              {%- if block.settings.link_label != blank -%}<a class="va-pair-link" href="{{ block.settings.products.first.url }}">{{ block.settings.link_label }}</a>{%- endif -%}
+            </div>
+          </div>
+        </section>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  <script>document.querySelectorAll('[data-pair]').forEach(function(f){f.addEventListener('submit',function(){var v=document.getElementById('va-vid'),m=f.querySelector('[data-pair-main]');if(v&&m)m.value=v.value;});});</script>
+
   {%- comment -%} Highlights {%- endcomment -%}
   {%- if hl_count > 0 -%}
     <section class="va-sec va-hl" aria-labelledby="va-hl-h">
@@ -493,12 +534,12 @@
 .va-sw span{display:block;width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
 .va-sw[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .va-pills{display:flex;flex-wrap:wrap;gap:8px}
-.va-pill{min-width:54px;height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:border-color 160ms var(--ease),background-color 160ms var(--ease)}
+.va-pill{min-width:54px;height:44px;padding:0 14px;border-radius:0;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:15px;font-weight:500;cursor:pointer;transition:border-color 160ms var(--ease),background-color 160ms var(--ease)}
 .va-pill:hover{border-color:#bdb6b3}
 .va-pill[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
 .va-pill[data-na=true]{color:#a29b98;text-decoration:line-through}
 .va-sw:focus-visible,.va-pill:focus-visible,.va-thumb:focus-visible,.va-atc:focus-visible,.va-acc summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.va-atc{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;border:0;border-radius:12px;background:var(--red);color:#fff;font-size:17px;font-weight:700;cursor:pointer;margin-top:6px;transition:background-color 160ms var(--ease),transform 160ms var(--ease)}
+.va-atc{width:100%;display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;border:0;border-radius:0;background:var(--red);color:#fff;font-size:17px;font-weight:700;cursor:pointer;margin-top:6px;transition:background-color 160ms var(--ease),transform 160ms var(--ease)}
 .va-atc:hover{background:var(--red2)}
 .va-atc:active{transform:scale(.99)}
 .va-atc[disabled]{background:#bdb6b3;cursor:not-allowed}
@@ -535,7 +576,7 @@
 .va-acc-body li{margin:3px 0}
 .va-sec{padding:72px 0}
 .va-h2{font-size:clamp(28px,3.4vw,44px);line-height:1.08;font-weight:800;margin-bottom:44px!important}
-.va-hl{background:var(--cream)}
+.va-pair{background:#fff}.va-pair-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}.va-pair-img{overflow:hidden;aspect-ratio:1/1;background:#111}.va-pair-img img{width:100%;height:100%;object-fit:cover;display:block}.va-pair-k{color:var(--red);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;margin:0 0 8px}.va-pair-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 16px}.va-pair-opt{position:relative;border:1px solid var(--line);padding:8px;display:grid;gap:4px;cursor:pointer;text-align:center;font-size:13px;background:#fff}.va-pair-opt input{position:absolute;opacity:0;pointer-events:none}.va-pair-opt:has(input:checked){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}.va-pair-opt:has(input:disabled){opacity:.45;cursor:not-allowed}.va-pair-thumb img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block}.va-pair-name{font-weight:600}.va-pair-price{color:var(--mut)}.va-pair-note{font-size:13px;color:var(--mut);margin:10px 0 0}.va-pair-link{display:inline-block;margin-top:14px;color:var(--ink);text-decoration:underline;font-size:15px}@media (max-width:990px){.va-pair-grid{grid-template-columns:1fr;gap:24px}}.va-hl{background:var(--cream)}
 .va-hl-row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .va-hl-row+.va-hl-row{margin-top:48px}
 .va-hl-row.rev .va-hl-img{order:2}
@@ -559,7 +600,7 @@
 .va-savebadge{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;align-self:center}
 .va-savebadge[hidden],.va-strike[hidden]{display:none}
 .va-packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.va-pill.va-pack{height:auto;min-height:88px;padding:12px 14px;display:grid;gap:4px;text-align:left;align-content:start;border-radius:12px;position:relative}
+.va-pill.va-pack{height:auto;min-height:88px;padding:12px 14px;display:grid;gap:4px;text-align:left;align-content:start;border-radius:0;position:relative}
 .va-pack-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .va-pack-n{font-weight:700;font-size:16px}
 .va-pack-badge{background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;white-space:nowrap}
@@ -588,7 +629,7 @@
 .va-story h2{color:#fff;margin-bottom:18px!important}
 .va-story .va-rte{color:#d9d4d2;font-size:17px}
 .va-kicker{text-transform:uppercase;letter-spacing:.12em;font-size:13px;font-weight:700;color:var(--red);margin-bottom:12px!important}
-.va-btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;margin-top:24px;border-radius:12px;background:var(--red);color:#fff!important;font-weight:700;text-decoration:none}
+.va-btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;margin-top:24px;border-radius:0;background:var(--red);color:#fff!important;font-weight:700;text-decoration:none}
 .va-btn:hover{background:var(--red2)}
 @media (max-width:990px){.va-ben-grid{grid-template-columns:1fr;gap:28px}.va-pro-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.va-pro-card{padding:18px}.va-story{padding:52px 0}.va-story-grid{grid-template-columns:1fr;gap:24px}}
 .va-sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(30,30,30,.08)}
@@ -728,6 +769,20 @@
         { "type": "text", "id": "title", "label": "Überschrift" },
         { "type": "richtext", "id": "text", "label": "Text" },
         { "type": "text", "id": "only_handle", "label": "Nur bei Produkt (Handle)", "info": "Leer = bei allen Produkten mit dieser Vorlage" }
+      ]
+    },
+    {
+      "type": "pairing", "name": "Passt perfekt dazu (Bundle)",
+      "settings": [
+        { "type": "text", "id": "only_handle", "label": "Nur bei Produkt (Handle)", "info": "Leer = bei allen Produkten mit dieser Vorlage" },
+        { "type": "product_list", "id": "products", "label": "Produkte zur Auswahl", "limit": 4 },
+        { "type": "image_picker", "id": "image", "label": "Bild" },
+        { "type": "text", "id": "kicker", "label": "Dachzeile" },
+        { "type": "text", "id": "title", "label": "Überschrift" },
+        { "type": "richtext", "id": "text", "label": "Text" },
+        { "type": "text", "id": "btn", "label": "Button", "default": "Beides in den Warenkorb" },
+        { "type": "text", "id": "note", "label": "Hinweis unter dem Button" },
+        { "type": "text", "id": "link_label", "label": "Link-Text zur Brille" }
       ]
     },
     {
