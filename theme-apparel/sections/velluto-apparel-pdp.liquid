@@ -756,17 +756,17 @@
     function mixSync(){ mix.hidden = packQty()<2; var b=mix.querySelector('[aria-pressed=true]'); if(mout&&b) mout.textContent=b.dataset.v; }
     root.querySelectorAll('.va-pill,.va-sw').forEach(function(b){ b.addEventListener('click',function(){ setTimeout(mixSync,0); }); });
     function singleId(colour){ var s=selected(); s[mpi]=single; s[mci]=colour; var v=find(s); return v?v.id:null; }
-    document.addEventListener('submit',function(e){
-      if(!e.target || e.target.id!=='va-form' || packQty()<2) return;
+    atc.addEventListener('click',function(e){
+      if(packQty()<2) return;
       var s=selected(), b=mix.querySelector('[aria-pressed=true]');
       var a=singleId(s[mci]), c=singleId(b?b.dataset.v:s[mci]);
       if(!a||!c) return;
-      e.preventDefault(); e.stopImmediatePropagation(); atc.disabled=true;
+      e.preventDefault(); e.stopPropagation(); atc.disabled=true; var frm=atc.form;
       var items=a===c?[{id:a,quantity:2}]:[{id:a,quantity:1},{id:c,quantity:1}];
       fetch({{ routes.cart_add_url | append: '.js' | json }},{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({items:items})})
         .then(function(r){ if(!r.ok) throw r; window.location.href={{ routes.cart_url | json }}; })
-        .catch(function(){ atc.disabled=false; e.target.submit(); });
-    },true);
+        .catch(function(){ atc.disabled=false; if(frm) frm.submit(); });
+    });
     mixSync();
   }
   root.querySelectorAll('.va-sizelink').forEach(function(a){ a.addEventListener('click',function(e){ var d=document.getElementById('va-acc-size'); if(d){ e.preventDefault(); d.open=true; d.scrollIntoView({behavior:'smooth',block:'start'}); } }); });
