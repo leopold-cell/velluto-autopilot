@@ -346,7 +346,10 @@
         "story_title": "Made for the road",
         "story_text": "<p>Velluto makes cycling eyewear and apparel for road cyclists who want performance and enjoy every ride.</p>",
         "story_link_label": "Discover all products",
-        "story_link": "/collections/all"
+        "story_link": "/collections/all",
+        "pack_mix": true,
+        "pack_mix_label": "2nd colour",
+        "pack_mix_note": "Same colour or two different ones. The pack price is deducted automatically in the cart."
       }
     }
   },

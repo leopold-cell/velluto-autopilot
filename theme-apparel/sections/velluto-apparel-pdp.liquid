@@ -222,6 +222,45 @@
                   {%- endfor -%}
                 </div>
               </fieldset>
+              {%- if section.settings.pack_mix -%}
+                {%- liquid
+                  assign sel_qty = option.selected_value | split: ' ' | first | plus: 0
+                -%}
+                {%- for o2 in product.options_with_values -%}
+                  {%- liquid
+                    assign o2_colour = false
+                    for value in o2.values
+                      assign ck = value.id | append: ':'
+                      for c in cmap
+                        if c contains ck
+                          assign o2_colour = true
+                        endif
+                      endfor
+                    endfor
+                  -%}
+                  {%- if o2_colour and o2.values.size > 1 -%}
+                    <div class="va-mix" data-mix data-ci="{{ forloop.index0 }}" data-pi="{{ oi }}" data-single="{{ option.values.first.name | escape }}"{% if sel_qty < 2 %} hidden{% endif %}>
+                      <p class="va-lab">{{ section.settings.pack_mix_label }}: <strong data-mix-out>{{ o2.selected_value }}</strong></p>
+                      <div class="va-swatches">
+                        {%- for value in o2.values -%}
+                          {%- liquid
+                            assign hex = ''
+                            assign ck = value.id | append: ':'
+                            for c in cmap
+                              if c contains ck
+                                assign hex = c | remove_first: ck | strip
+                              endif
+                            endfor
+                          -%}
+                          <button type="button" class="va-sw va-sw2" data-v="{{ value.name | escape }}" aria-pressed="{% if value.selected %}true{% else %}false{% endif %}" aria-label="{{ value.name | escape }}" title="{{ value.name | escape }}"><span style="background:{{ hex | default: '#ccc' }}"></span></button>
+                        {%- endfor -%}
+                      </div>
+                      {%- if section.settings.pack_mix_note != blank -%}<p class="va-mix-note">{{ section.settings.pack_mix_note }}</p>{%- endif -%}
+                    </div>
+                    {%- break -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}
             {%- else -%}
               <fieldset class="va-opt" data-index="{{ forloop.index0 }}">
                 <legend class="va-lab">{{ option.name }}: <strong data-out>{{ option.selected_value }}</strong>
@@ -609,6 +648,9 @@
 .va-pack-u{font-size:13px;color:var(--mut)}
 .va-pill.va-pack[aria-pressed=true]{background:#fff;color:var(--ink);border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .va-pill.va-pack[aria-pressed=true] .va-pack-u{color:var(--mut)}
+.va-mix{margin-top:-4px}
+.va-mix .va-lab{margin-bottom:10px}
+.va-mix-note{font-size:13px;color:var(--mut);margin:10px 0 0}
 .va-center{text-align:center}
 .va-ico{display:inline-flex;width:56px;height:56px;border-radius:50%;align-items:center;justify-content:center;background:#fde8e8;color:var(--red)}
 .va-ico svg{width:28px;height:28px}
@@ -706,6 +748,27 @@
     try{ var u=new URL(location.href); u.searchParams.set('variant',v.id); history.replaceState(null,'',u.toString()); }catch(e){}
   }
   root.querySelectorAll('.va-sw,.va-pill').forEach(function(b){ b.addEventListener('click',function(){ var g=b.parentElement; g.querySelectorAll('[aria-pressed]').forEach(function(x){x.setAttribute('aria-pressed','false')}); b.setAttribute('aria-pressed','true'); update(); }); });
+  var mix=root.querySelector('[data-mix]');
+  if(mix){
+    var mci=+mix.dataset.ci, mpi=+mix.dataset.pi, single=mix.dataset.single;
+    var mout=mix.querySelector('[data-mix-out]');
+    function packQty(){ var s=selected(); return parseInt(String(s[mpi]||'1'),10)||1; }
+    function mixSync(){ mix.hidden = packQty()<2; var b=mix.querySelector('[aria-pressed=true]'); if(mout&&b) mout.textContent=b.dataset.v; }
+    root.querySelectorAll('.va-pill,.va-sw').forEach(function(b){ b.addEventListener('click',function(){ setTimeout(mixSync,0); }); });
+    function singleId(colour){ var s=selected(); s[mpi]=single; s[mci]=colour; var v=find(s); return v?v.id:null; }
+    document.addEventListener('submit',function(e){
+      if(!e.target || e.target.id!=='va-form' || packQty()<2) return;
+      var s=selected(), b=mix.querySelector('[aria-pressed=true]');
+      var a=singleId(s[mci]), c=singleId(b?b.dataset.v:s[mci]);
+      if(!a||!c) return;
+      e.preventDefault(); e.stopImmediatePropagation(); atc.disabled=true;
+      var items=a===c?[{id:a,quantity:2}]:[{id:a,quantity:1},{id:c,quantity:1}];
+      fetch({{ routes.cart_add_url | append: '.js' | json }},{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({items:items})})
+        .then(function(r){ if(!r.ok) throw r; window.location.href={{ routes.cart_url | json }}; })
+        .catch(function(){ atc.disabled=false; e.target.submit(); });
+    },true);
+    mixSync();
+  }
   root.querySelectorAll('.va-sizelink').forEach(function(a){ a.addEventListener('click',function(e){ var d=document.getElementById('va-acc-size'); if(d){ e.preventDefault(); d.open=true; d.scrollIntoView({behavior:'smooth',block:'start'}); } }); });
 
   var sticky=document.getElementById('va-sticky'), sbtn=document.getElementById('va-sticky-btn');
@@ -736,6 +799,9 @@
     { "type": "text", "id": "pack_save", "label": "Pack: Ersparnis ([save])", "default": "Du sparst [save]" },
     { "type": "text", "id": "pack_unit", "label": "Pack: Preis pro Paar ([price], Socken)", "default": "[price] pro Paar" },
     { "type": "text", "id": "pack_unit_piece", "label": "Pack: Preis pro Stück ([price], alle außer Socken)", "default": "[price] pro Stück" },
+    { "type": "checkbox", "id": "pack_mix", "label": "Pack: zweite Farbe wählbar (Produkte mit Farbe)", "default": true },
+    { "type": "text", "id": "pack_mix_label", "label": "Pack: Beschriftung zweite Farbe", "default": "2. Farbe" },
+    { "type": "text", "id": "pack_mix_note", "label": "Pack: Hinweis unter der zweiten Farbe", "default": "Gleiche oder zwei verschiedene Farben. Der Pack-Preis wird im Warenkorb automatisch abgezogen." },
     { "type": "text", "id": "benefits_heading", "label": "Überschrift Vorteile", "default": "Vorteile, wenn du bei Velluto bestellst" },
     { "type": "text", "id": "promise_heading", "label": "Überschrift Verlassen", "default": "Darauf kannst du dich verlassen" },
     { "type": "header", "content": "Marke" },
