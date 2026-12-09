@@ -212,7 +212,7 @@
                       <span class="va-pack-pr"><strong>{{ pv.price | money }}</strong>{%- if psave > 0 -%} <s>{{ pv.compare_at_price | money }}</s>{%- endif -%}</span>
                       {%- liquid
                         assign pu = section.settings.pack_unit
-                        unless product.type contains 'Sock'
+                        unless product.type contains 'Sock' or product.type contains 'Glove'
                           if section.settings.pack_unit_piece != blank
                             assign pu = section.settings.pack_unit_piece
                           endif
