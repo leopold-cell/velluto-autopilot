@@ -66,3 +66,9 @@ Antworte Leopold IMMER auf Deutsch. Kurz, ohne Rückfragen, wo ein sinnvoller St
 - v34 ist LIVE (von Leopold im Admin veröffentlicht). v35 (210069225813) = v34 + Sturmhaube „2. Farbe“ beim 2er-Pack (fügt zwei Einzelvarianten hinzu) + bergauf.cc-Testbericht direkt unter dem Hero (Section velluto-press-quote) + Handschuh-Vorlage (en_map, „pro Paar“). Wartet auf Veröffentlichung.
 - Automatischer Rabatt „Sturmhaube 2er-Pack (Farben frei kombinierbar)“ (DiscountAutomaticNode/1860078928213): 12,32 % auf die 1-Stück-Varianten ab 2 Stück = 34,90 € für 2, kombinierbar. Live.
 - P014 Thermo-Radhandschuhe (Product/11885024248149) als ENTWURF: 8 Bilder (Packshot, 🤌-Geste Comer See, 4 Karten DE + EN-Karten als Dateien, Fahrer + Winter-Set mit StradaPro). Preis-Vorschlag 29,90 / 2 Paar 49,90 (59,80) – Freigabe offen. Lieferant (ohne SPORT, Velluto-Druck grau, Größentabelle) NICHT angefragt. Übersetzungen folgen nach Freigabe.
+
+## Stand 10.12. früh
+- Handschuhe P014 (velluto-thermal-cycling-gloves) ACTIVE, im Onlineshop veröffentlicht, Winter-Kollektion Platz 2.
+- v35: Vergleichstabelle (Block „Vergleich Zeile“) + Material Kälte/Wärme (Block „material“) auf der Handschuh-PDP, 10 Sprachen übersetzt. Template product.apparel hat 49/50 Blöcke.
+- v35 ist weiterhin NICHT veröffentlicht. Leopold muss im Admin veröffentlichen (Onlineshop → Themes → v35).
+- Meta Static Ads Handschuhe: ads-winter/ (6 Motive, 4:5 + 9:16, DE + EN, Texte in ANZEIGENTEXTE.md). Keine Higgsfield-Credits verbraucht.
