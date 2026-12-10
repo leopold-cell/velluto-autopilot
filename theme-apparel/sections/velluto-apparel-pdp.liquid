@@ -422,6 +422,71 @@
     </section>
   {%- endif -%}
 
+  {%- comment -%} Material: Kaelte aussen -> Fleece innen (Illustration, keine Messwerte) {%- endcomment -%}
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'material' -%}
+      {%- if block.settings.only_handle == blank or block.settings.only_handle == product.handle -%}
+        <section class="va-sec va-mat" aria-labelledby="va-mat-h-{{ block.id }}" {{ block.shopify_attributes }}>
+          <div class="va-wrap va-mat-grid">
+            <div class="va-mat-img">
+              {%- if block.settings.image -%}{{ block.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '600, 900, 1200', sizes: '(max-width: 990px) 100vw, 560px', alt: block.settings.title }}{%- endif -%}
+              <span class="va-mat-tag va-mat-tag--cold">{{ block.settings.cold_label }}</span>
+              <span class="va-mat-tag va-mat-tag--warm">{{ block.settings.warm_label }}</span>
+            </div>
+            <div>
+              <h2 class="va-h2" id="va-mat-h-{{ block.id }}">{{ block.settings.title }}</h2>
+              {%- if block.settings.text != blank -%}<div class="va-rte">{{ block.settings.text }}</div>{%- endif -%}
+              <div class="va-mat-bar" aria-hidden="true"><span>{{ block.settings.cold_label }}</span><span>{{ block.settings.warm_label }}</span></div>
+              <ol class="va-mat-layers">
+                {%- if block.settings.l1 != blank -%}<li class="l1"><strong>{{ block.settings.l1 }}</strong>{%- if block.settings.l1_text != blank -%}<span>{{ block.settings.l1_text }}</span>{%- endif -%}</li>{%- endif -%}
+                {%- if block.settings.l2 != blank -%}<li class="l2"><strong>{{ block.settings.l2 }}</strong>{%- if block.settings.l2_text != blank -%}<span>{{ block.settings.l2_text }}</span>{%- endif -%}</li>{%- endif -%}
+                {%- if block.settings.l3 != blank -%}<li class="l3"><strong>{{ block.settings.l3 }}</strong>{%- if block.settings.l3_text != blank -%}<span>{{ block.settings.l3_text }}</span>{%- endif -%}</li>{%- endif -%}
+              </ol>
+            </div>
+          </div>
+        </section>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+
+  {%- comment -%} Vergleichstabelle {%- endcomment -%}
+  {%- liquid
+    assign cmp_count = 0
+    for block in section.blocks
+      if block.type == 'compare'
+        if block.settings.only_handle == blank or block.settings.only_handle == product.handle
+          assign cmp_count = cmp_count | plus: 1
+        endif
+      endif
+    endfor
+  -%}
+  {%- if cmp_count > 0 -%}
+    <section class="va-sec va-cmp" aria-labelledby="va-cmp-h">
+      <div class="va-wrap">
+        <h2 class="va-h2 va-center" id="va-cmp-h">{{ section.settings.compare_heading }}</h2>
+        <div class="va-cmp-wrap">
+          <table class="va-cmp-t">
+            <thead><tr><th scope="col"><span class="sr-only">{{ section.settings.compare_feature_label }}</span></th><th scope="col" class="us">{{ section.settings.compare_us }}</th><th scope="col">{{ section.settings.compare_them }}</th></tr></thead>
+            <tbody>
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'compare' -%}
+                  {%- if block.settings.only_handle == blank or block.settings.only_handle == product.handle -%}
+                    <tr {{ block.shopify_attributes }}>
+                      <th scope="row">{{ block.settings.label }}</th>
+                      <td class="us">{%- if block.settings.us -%}<span class="va-yes" aria-label="{{ section.settings.compare_yes | escape }}">✓</span>{%- else -%}<span class="va-no" aria-label="{{ section.settings.compare_no | escape }}">–</span>{%- endif -%}</td>
+                      <td>{%- if block.settings.them -%}<span class="va-yes" aria-label="{{ section.settings.compare_yes | escape }}">✓</span>{%- else -%}<span class="va-no" aria-label="{{ section.settings.compare_no | escape }}">–</span>{%- endif -%}</td>
+                    </tr>
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </tbody>
+          </table>
+        </div>
+        {%- if section.settings.compare_note != blank -%}<p class="va-cmp-note">{{ section.settings.compare_note }}</p>{%- endif -%}
+      </div>
+    </section>
+  {%- endif -%}
+
   {%- comment -%} Highlights {%- endcomment -%}
   {%- if hl_count > 0 -%}
     <section class="va-sec va-hl" aria-labelledby="va-hl-h">
@@ -665,6 +730,28 @@
 .va-ft-ic svg{width:24px;height:24px}
 .va-ft-card h3{font-size:16px;font-weight:700;margin:0 0 4px;line-height:1.25}
 .va-ft-card p{font-size:14px;line-height:1.45;color:var(--mut);margin:0}
+.va-mat-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.va-mat-img{position:relative;overflow:hidden;aspect-ratio:1/1;background:#111}
+.va-mat-img img{width:100%;height:100%;object-fit:cover;display:block}
+.va-mat-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(64,140,230,.38),rgba(64,140,230,0) 45%,rgba(240,120,40,0) 55%,rgba(240,120,40,.38));pointer-events:none}
+.va-mat-tag{position:absolute;bottom:16px;z-index:1;background:#fff;color:var(--ink);font-size:13px;font-weight:700;padding:6px 12px;letter-spacing:.04em;text-transform:uppercase}
+.va-mat-tag--cold{left:16px;border-left:4px solid #3d8ae6}.va-mat-tag--warm{right:16px;border-right:4px solid #f07828}
+.va-mat-bar{display:flex;justify-content:space-between;margin:22px 0 14px;padding:10px 14px;color:#fff;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:linear-gradient(90deg,#3d8ae6,#8a6fc0 50%,#f07828)}
+.va-mat-layers{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.va-mat-layers li{background:#fff;border:1px solid var(--line);border-left-width:6px;padding:12px 14px;display:grid;gap:2px}
+.va-mat-layers li strong{font-size:15px}.va-mat-layers li span{font-size:14px;color:var(--mut)}
+.va-mat-layers .l1{border-left-color:#3d8ae6}.va-mat-layers .l2{border-left-color:#8a6fc0}.va-mat-layers .l3{border-left-color:#f07828}
+@media (max-width:990px){.va-mat-grid{grid-template-columns:1fr;gap:24px}}
+.va-cmp-wrap{max-width:760px;margin:0 auto;overflow-x:auto}
+.va-cmp-t{width:100%;border-collapse:collapse;background:#fff;font-size:15px}
+.va-cmp-t th,.va-cmp-t td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:center}
+.va-cmp-t tbody th{text-align:left;font-weight:500}
+.va-cmp-t thead th{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.va-cmp-t thead th.us{color:#fff;background:var(--ink)}
+.va-cmp-t td.us{background:rgba(0,0,0,.03)}
+.va-yes{color:var(--red);font-weight:800;font-size:20px}.va-no{color:#b9b3ad;font-weight:700;font-size:20px}
+.va-cmp p.va-cmp-note{max-width:760px;margin:12px auto 0;font-size:13px;color:var(--mut);text-align:center}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .va-hl{background:var(--cream)}
 .va-hl-row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .va-hl-row+.va-hl-row{margin-top:48px}
@@ -843,6 +930,13 @@
     { "type": "richtext", "id": "delivery_note", "label": "Lieferhinweis in der Kaufbox" },
     { "type": "text", "id": "desc_label", "label": "Akkordeon: Beschreibung", "default": "Beschreibung" },
     { "type": "text", "id": "features_heading", "label": "Überschrift Ausstattung", "default": "Ausstattung" },
+    { "type": "text", "id": "compare_heading", "label": "Vergleich: Überschrift", "default": "Was die Velluto Handschuhe anders machen" },
+    { "type": "text", "id": "compare_us", "label": "Vergleich: Spalte Velluto", "default": "Velluto" },
+    { "type": "text", "id": "compare_them", "label": "Vergleich: Spalte andere", "default": "Einfache Strickhandschuhe" },
+    { "type": "text", "id": "compare_feature_label", "label": "Vergleich: Spalte Merkmal (Screenreader)", "default": "Merkmal" },
+    { "type": "text", "id": "compare_yes", "label": "Vergleich: ja (Screenreader)", "default": "ja" },
+    { "type": "text", "id": "compare_no", "label": "Vergleich: nein (Screenreader)", "default": "nein" },
+    { "type": "text", "id": "compare_note", "label": "Vergleich: Hinweis unter der Tabelle" },
     { "type": "text", "id": "highlights_heading", "label": "Überschrift Highlights", "default": "Die Highlights" },
     { "type": "text", "id": "crosssell_heading", "label": "Überschrift Passt dazu", "default": "Passt dazu" },
     { "type": "text", "id": "faq_heading", "label": "Überschrift FAQ", "default": "Häufige Fragen" },
@@ -880,6 +974,8 @@
       ]
     },
     {"type": "feature", "name": "Ausstattung (Kachel)", "settings": [{"type": "text", "id": "only_handle", "label": "Nur für Produkt-Handle (leer = alle)"}, {"type": "select", "id": "icon", "label": "Icon", "options": [{"value": "fleece", "label": "Fleece"}, {"value": "touch", "label": "Touchscreen"}, {"value": "grip", "label": "Grip"}, {"value": "cuff", "label": "Bund"}, {"value": "size", "label": "Größe"}, {"value": "return", "label": "Rückgabe"}, {"value": "bike", "label": "Fahrrad"}, {"value": "check", "label": "Haken"}], "default": "check"}, {"type": "text", "id": "title", "label": "Titel"}, {"type": "text", "id": "text", "label": "Text"}]},
+    {"type": "material", "name": "Material (Kälte/Wärme)", "settings": [{"type": "text", "id": "only_handle", "label": "Nur für Produkt-Handle (leer = alle)"}, {"type": "image_picker", "id": "image", "label": "Bild"}, {"type": "text", "id": "title", "label": "Überschrift"}, {"type": "richtext", "id": "text", "label": "Text"}, {"type": "text", "id": "cold_label", "label": "Label außen (kalt)"}, {"type": "text", "id": "warm_label", "label": "Label innen (warm)"}, {"type": "text", "id": "l1", "label": "Lage 1 (außen)"}, {"type": "text", "id": "l1_text", "label": "Lage 1 Text"}, {"type": "text", "id": "l2", "label": "Lage 2 (Mitte)"}, {"type": "text", "id": "l2_text", "label": "Lage 2 Text"}, {"type": "text", "id": "l3", "label": "Lage 3 (innen)"}, {"type": "text", "id": "l3_text", "label": "Lage 3 Text"}]},
+    {"type": "compare", "name": "Vergleich (Zeile)", "settings": [{"type": "text", "id": "only_handle", "label": "Nur für Produkt-Handle (leer = alle)"}, {"type": "text", "id": "label", "label": "Merkmal"}, {"type": "checkbox", "id": "us", "label": "Velluto hat es", "default": true}, {"type": "checkbox", "id": "them", "label": "Andere haben es", "default": false}]},
     {
       "type": "highlight", "name": "Highlight",
       "settings": [

@@ -390,6 +390,68 @@
             "note": "Gloves in your selected size + StradaPro Starter Vision Kit",
             "link_label": "More about the StradaPro"
           }
+        },
+        "mat_g": {
+          "type": "material",
+          "settings": {
+            "only_handle": "velluto-thermal-cycling-gloves",
+            "image": "shopify://shop_images/velluto-gloves-hl-fleece.jpg",
+            "title": "Three layers. Fleece inside.",
+            "text": "<p>The gloves are made of a three-layer fabric: a smooth stretch outer, a middle layer and a soft fleece lining against your hand.</p>",
+            "cold_label": "Cold outside",
+            "warm_label": "Fleece inside",
+            "l1": "Outer layer",
+            "l1_text": "Smooth stretch fabric",
+            "l2": "Middle layer",
+            "l2_text": "Part of the three-layer fabric",
+            "l3": "Inner layer",
+            "l3_text": "Soft fleece against your hand"
+          }
+        },
+        "cmp_g1": {
+          "type": "compare",
+          "settings": {
+            "only_handle": "velluto-thermal-cycling-gloves",
+            "label": "Soft fleece lining",
+            "us": true,
+            "them": false
+          }
+        },
+        "cmp_g2": {
+          "type": "compare",
+          "settings": {
+            "only_handle": "velluto-thermal-cycling-gloves",
+            "label": "Touchscreen on thumb and index finger",
+            "us": true,
+            "them": false
+          }
+        },
+        "cmp_g3": {
+          "type": "compare",
+          "settings": {
+            "only_handle": "velluto-thermal-cycling-gloves",
+            "label": "Silicone grip on palm and fingers",
+            "us": true,
+            "them": false
+          }
+        },
+        "cmp_g4": {
+          "type": "compare",
+          "settings": {
+            "only_handle": "velluto-thermal-cycling-gloves",
+            "label": "Smooth outer fabric",
+            "us": true,
+            "them": false
+          }
+        },
+        "cmp_g5": {
+          "type": "compare",
+          "settings": {
+            "only_handle": "velluto-thermal-cycling-gloves",
+            "label": "Elastic cuff",
+            "us": true,
+            "them": true
+          }
         }
       },
       "block_order": [
@@ -418,6 +480,12 @@
         "ft_g4",
         "ft_g5",
         "ft_g6",
+        "mat_g",
+        "cmp_g1",
+        "cmp_g2",
+        "cmp_g3",
+        "cmp_g4",
+        "cmp_g5",
         "hl_g1",
         "hl_g2",
         "hl_g3",
@@ -470,7 +538,14 @@
         "pack_mix": true,
         "pack_mix_label": "2nd colour",
         "pack_mix_note": "Same colour or two different ones. The pack price is deducted automatically in the cart.",
-        "features_heading": "Features"
+        "features_heading": "Features",
+        "compare_heading": "What makes the Velluto gloves different",
+        "compare_us": "Velluto",
+        "compare_them": "Basic knit gloves",
+        "compare_feature_label": "Feature",
+        "compare_yes": "yes",
+        "compare_no": "no",
+        "compare_note": "Compared with typical basic knit gloves without a fleece lining."
       }
     }
   },
