@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "main": {
+      "type": "velluto-press-page",
+      "settings": {
+        "eyebrow": "Velluto",
+        "bergauf_logo": "shopify://shop_images/bergauf-logo-dark.png",
+        "bergauf_quote": "„Toller Kontrast und sitzt perfekt.“",
+        "bergauf_url": "https://bergauf.cc/velluto-rennradbrille-test-qualitaet-erfahrung/",
+        "video_id": "0wrvstB3ruE",
+        "video_thumb": "shopify://shop_images/velluto-youtube-cycleyourway.jpg",
+        "video_title": "CYCLE YOUR WAY: Velluto StradaPro review",
+        "play_label": "Play the video (loads from YouTube)",
+        "video_note": "The video only loads from YouTube after you click.",
+        "event_1_image": "shopify://shop_images/mvc_velluto_gardasee.jpg",
+        "event_1_alt": "Velluto at the MVC One Night Lago 2026, Munich to Lake Garda",
+        "event_2_image": "shopify://shop_images/sporting_women_gravel_camp_ro_haupten.jpg",
+        "event_2_alt": "Velluto stand at the Women's Cycling Camp 2026 by sportingWOMEN, Roßhaupten",
+        "team_logo": "shopify://shop_images/vollharding_cycling_team_velluto.png",
+        "contact_label": "Contact us",
+        "contact_url": "/pages/contact"
+      }
+    }
+  },
+  "order": ["main"]
+}

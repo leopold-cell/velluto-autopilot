@@ -1,0 +1,203 @@
+{%- comment -%}
+  Velluto: Presse- & Partner-Seite (Template page.press).
+  Der Text kommt aus dem Seiteninhalt (EN/DE/NL via Translate & Adapt). Die Sektion
+  zerlegt page.content an den <h2>-Überschriften und legt die Optik drumherum:
+  Hero, Test-Karten (bergauf + YouTube-Embed erst nach Klick), Event-Kacheln,
+  Teampartner, Händler, Presseanfragen-Button.
+  Erwartete Reihenfolge im Seiteninhalt: Intro, Tests, Events, Teampartner, Händler, Presse.
+  Weicht die Struktur ab, wird der Seiteninhalt einfach komplett angezeigt.
+{%- endcomment -%}
+{%- assign parts = page.content | split: '<h2>' -%}
+<style>
+  #shopify-section-{{ section.id }} .vpp{background:#fff;color:#111;padding:40px 16px 64px}
+  #shopify-section-{{ section.id }} .vpp__w{max-width:1080px;margin:0 auto}
+  #shopify-section-{{ section.id }} .vpp__hero{max-width:760px;margin:0 auto;text-align:center;padding:8px 0 36px}
+  #shopify-section-{{ section.id }} .vpp__eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6b6b6b;margin:0 0 14px}
+  #shopify-section-{{ section.id }} .vpp__h1{margin:0;font-size:clamp(32px,5vw,52px);line-height:1.08;font-weight:600;letter-spacing:-.02em}
+  #shopify-section-{{ section.id }} .vpp__intro{margin:18px auto 0;font-size:17px;line-height:1.6;max-width:640px}
+  #shopify-section-{{ section.id }} .vpp__intro p{margin:0}
+  #shopify-section-{{ section.id }} .vpp__blk{border-top:1px solid #e4e4dc;padding:40px 0}
+  #shopify-section-{{ section.id }} .vpp__h2{margin:0 0 28px;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:#6b6b6b}
+  #shopify-section-{{ section.id }} .vpp__txt{font-size:16px;line-height:1.6}
+  #shopify-section-{{ section.id }} .vpp__txt a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+  #shopify-section-{{ section.id }} .vpp__txt a:hover{opacity:.7}
+  #shopify-section-{{ section.id }} .vpp__txt ul{list-style:none;margin:0;padding:0}
+  #shopify-section-{{ section.id }} .vpp__txt li+li{margin-top:10px}
+  #shopify-section-{{ section.id }} .vpp__txt p{margin:0}
+  #shopify-section-{{ section.id }} .vpp__grid{display:grid;gap:40px}
+  #shopify-section-{{ section.id }} .vpp__card{text-align:center}
+  #shopify-section-{{ section.id }} .vpp__card+.vpp__card{border-top:1px solid #e4e4dc;padding-top:40px}
+  #shopify-section-{{ section.id }} .vpp__logo{display:block;margin:0 auto 22px;width:160px;max-width:60%;height:auto}
+  #shopify-section-{{ section.id }} .vpp__quote{margin:0 0 18px;font-size:clamp(22px,3vw,30px);line-height:1.25;font-weight:600;letter-spacing:-.01em}
+  #shopify-section-{{ section.id }} .vpp__ratio{position:relative;aspect-ratio:16/9;margin:0 0 10px;background:#111;overflow:hidden}
+  #shopify-section-{{ section.id }} .vpp__ratio iframe,#shopify-section-{{ section.id }} .vpp__vid{position:absolute;inset:0;width:100%;height:100%;border:0}
+  #shopify-section-{{ section.id }} .vpp__vid{padding:0;margin:0;background:none;cursor:pointer;display:block}
+  #shopify-section-{{ section.id }} .vpp__vid img{width:100%;height:100%;object-fit:cover;display:block}
+  #shopify-section-{{ section.id }} .vpp__play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(17,17,17,.85);display:grid;place-items:center}
+  #shopify-section-{{ section.id }} .vpp__play svg{width:22px;height:22px;margin-left:4px;fill:#fff}
+  #shopify-section-{{ section.id }} .vpp__vid:hover .vpp__play{background:#111}
+  #shopify-section-{{ section.id }} .vpp__vid:focus-visible{outline:2px solid #111;outline-offset:3px}
+  #shopify-section-{{ section.id }} .vpp__note{margin:0 0 18px;font-size:13px;color:#6b6b6b}
+  #shopify-section-{{ section.id }} .vpp__disc{margin:36px auto 0;max-width:760px;text-align:center;font-size:16px;line-height:1.6;color:#111}
+  #shopify-section-{{ section.id }} .vpp__disc em{font-style:normal}
+  #shopify-section-{{ section.id }} .vpp__tiles{display:grid;gap:32px;max-width:760px;margin:0 auto}
+  #shopify-section-{{ section.id }} .vpp__tile img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;margin:0 0 14px}
+  #shopify-section-{{ section.id }} .vpp__center{max-width:640px;margin:0 auto;text-align:center}
+  #shopify-section-{{ section.id }} .vpp__team{display:block;width:96px;height:auto;margin:0 auto 16px}
+  #shopify-section-{{ section.id }} .vpp__btn{display:inline-block;margin-top:22px;padding:14px 28px;background:#111;color:#fff;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
+  #shopify-section-{{ section.id }} .vpp__btn:hover{opacity:.85}
+  #shopify-section-{{ section.id }} .vpp__btn:focus-visible{outline:2px solid #111;outline-offset:3px}
+  @media (min-width:750px){
+    #shopify-section-{{ section.id }} .vpp{padding:64px 24px 96px}
+    #shopify-section-{{ section.id }} .vpp__grid{grid-template-columns:1fr 1fr;align-items:start}
+    #shopify-section-{{ section.id }} .vpp__card+.vpp__card{border-top:0;padding-top:0;border-left:1px solid #e4e4dc;padding-left:40px}
+    #shopify-section-{{ section.id }} .vpp__tiles{grid-template-columns:1fr 1fr}
+  }
+</style>
+<div class="vpp">
+  <div class="vpp__w">
+    {%- if parts.size == 6 -%}
+      {%- liquid
+        assign p_rev = parts[1] | split: '</h2>'
+        assign rev_body = p_rev | last
+        assign rev_items = rev_body | split: '<li>'
+        assign rev_1 = rev_items[1] | split: '</li>' | first
+        assign rev_2 = rev_items[2] | split: '</li>' | first
+        assign rev_disc = rev_body | split: '</ul>' | last
+        assign p_evt = parts[2] | split: '</h2>'
+        assign evt_items = p_evt[1] | split: '<li>'
+        assign evt_1 = evt_items[1] | split: '</li>' | first
+        assign evt_2 = evt_items[2] | split: '</li>' | first
+        assign p_team = parts[3] | split: '</h2>'
+        assign team_items = p_team[1] | split: '<li>'
+        assign team_1 = team_items[1] | split: '</li>' | first
+        assign p_buy = parts[4] | split: '</h2>'
+        assign p_press = parts[5] | split: '</h2>'
+      -%}
+      <header class="vpp__hero">
+        {%- if section.settings.eyebrow != blank -%}<p class="vpp__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        <h1 class="vpp__h1">{{ page.title }}</h1>
+        <div class="vpp__intro">{{ parts[0] }}</div>
+      </header>
+
+      <section class="vpp__blk" aria-labelledby="vpp-rev">
+        <h2 class="vpp__h2" id="vpp-rev">{{ p_rev | first }}</h2>
+        <div class="vpp__grid">
+          <article class="vpp__card">
+            {%- if section.settings.bergauf_logo != blank -%}
+              {%- if section.settings.bergauf_url != blank -%}<a href="{{ section.settings.bergauf_url }}" target="_blank" rel="noopener" aria-label="bergauf.cc">{%- endif -%}
+              {{- section.settings.bergauf_logo | image_url: width: 480 | image_tag: class: 'vpp__logo', loading: 'lazy', alt: 'bergauf.cc', widths: '160,320,480', sizes: '160px' -}}
+              {%- if section.settings.bergauf_url != blank -%}</a>{%- endif -%}
+            {%- endif -%}
+            {%- if section.settings.bergauf_quote != blank -%}<blockquote class="vpp__quote" lang="de">{{ section.settings.bergauf_quote }}</blockquote>{%- endif -%}
+            <div class="vpp__txt">{{ rev_1 }}</div>
+          </article>
+          <article class="vpp__card">
+            {%- if section.settings.video_id != blank -%}
+              <div class="vpp__ratio">
+                <button type="button" class="vpp__vid" data-vid="{{ section.settings.video_id | escape }}" data-title="{{ section.settings.video_title | escape }}" aria-label="{{ section.settings.play_label | escape }}">
+                  {%- if section.settings.video_thumb != blank -%}
+                    {{- section.settings.video_thumb | image_url: width: 1280 | image_tag: loading: 'lazy', alt: '', widths: '480,720,1080,1280', sizes: '(min-width: 750px) 520px, 100vw' -}}
+                  {%- endif -%}
+                  <span class="vpp__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
+                </button>
+              </div>
+              {%- if section.settings.video_note != blank -%}<p class="vpp__note">{{ section.settings.video_note }}</p>{%- endif -%}
+            {%- endif -%}
+            <div class="vpp__txt">{{ rev_2 }}</div>
+          </article>
+        </div>
+        <div class="vpp__disc">{{ rev_disc }}</div>
+      </section>
+
+      <section class="vpp__blk" aria-labelledby="vpp-evt">
+        <h2 class="vpp__h2" id="vpp-evt">{{ p_evt | first }}</h2>
+        <div class="vpp__tiles">
+          <article class="vpp__tile">
+            {%- if section.settings.event_1_image != blank -%}
+              {{- section.settings.event_1_image | image_url: width: 720 | image_tag: loading: 'lazy', alt: section.settings.event_1_alt, widths: '360,540,720', sizes: '(min-width: 750px) 364px, 100vw' -}}
+            {%- endif -%}
+            <div class="vpp__txt">{{ evt_1 }}</div>
+          </article>
+          <article class="vpp__tile">
+            {%- if section.settings.event_2_image != blank -%}
+              {{- section.settings.event_2_image | image_url: width: 720 | image_tag: loading: 'lazy', alt: section.settings.event_2_alt, widths: '360,540,720', sizes: '(min-width: 750px) 364px, 100vw' -}}
+            {%- endif -%}
+            <div class="vpp__txt">{{ evt_2 }}</div>
+          </article>
+        </div>
+      </section>
+
+      <section class="vpp__blk" aria-labelledby="vpp-team">
+        <h2 class="vpp__h2" id="vpp-team">{{ p_team | first }}</h2>
+        <div class="vpp__center">
+          {%- if section.settings.team_logo != blank -%}
+            {{- section.settings.team_logo | image_url: width: 288 | image_tag: class: 'vpp__team', loading: 'lazy', alt: 'Volharding Cycling Team', widths: '96,192,288', sizes: '96px' -}}
+          {%- endif -%}
+          <div class="vpp__txt">{{ team_1 }}</div>
+        </div>
+      </section>
+
+      <section class="vpp__blk" aria-labelledby="vpp-buy">
+        <h2 class="vpp__h2" id="vpp-buy">{{ p_buy | first }}</h2>
+        <div class="vpp__center vpp__txt">{{ p_buy | last }}</div>
+      </section>
+
+      <section class="vpp__blk" aria-labelledby="vpp-press">
+        <h2 class="vpp__h2" id="vpp-press">{{ p_press | first }}</h2>
+        <div class="vpp__center">
+          <div class="vpp__txt">{{ p_press | last }}</div>
+          {%- if section.settings.contact_label != blank -%}
+            <a class="vpp__btn" href="{{ section.settings.contact_url | default: '/pages/contact' }}">{{ section.settings.contact_label }}</a>
+          {%- endif -%}
+        </div>
+      </section>
+    {%- else -%}
+      <header class="vpp__hero"><h1 class="vpp__h1">{{ page.title }}</h1></header>
+      <div class="vpp__center vpp__txt">{{ page.content }}</div>
+    {%- endif -%}
+  </div>
+</div>
+<script>
+  document.querySelectorAll('#shopify-section-{{ section.id }} .vpp__vid').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(b.dataset.vid) + '?autoplay=1&rel=0';
+      f.title = b.dataset.title || 'YouTube';
+      f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      b.replaceWith(f);
+    });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Velluto Presse-Seite",
+  "class": "shopify-section--velluto-press-page",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Kleine Zeile über dem Titel", "default": "Velluto" },
+    { "type": "header", "content": "Test bergauf" },
+    { "type": "image_picker", "id": "bergauf_logo", "label": "Logo" },
+    { "type": "text", "id": "bergauf_quote", "label": "Zitat (Original)", "default": "„Toller Kontrast und sitzt perfekt.“" },
+    { "type": "url", "id": "bergauf_url", "label": "Link zum Test" },
+    { "type": "header", "content": "YouTube-Review" },
+    { "type": "text", "id": "video_id", "label": "YouTube-Video-ID", "default": "0wrvstB3ruE" },
+    { "type": "image_picker", "id": "video_thumb", "label": "Vorschaubild" },
+    { "type": "text", "id": "video_title", "label": "Titel (für Screenreader)", "default": "CYCLE YOUR WAY: Velluto StradaPro review" },
+    { "type": "text", "id": "play_label", "label": "Play-Button (Screenreader)", "default": "Play the video (loads from YouTube)" },
+    { "type": "text", "id": "video_note", "label": "Hinweis unter dem Video", "default": "The video only loads from YouTube after you click." },
+    { "type": "header", "content": "Events" },
+    { "type": "image_picker", "id": "event_1_image", "label": "Event 1: Bild" },
+    { "type": "text", "id": "event_1_alt", "label": "Event 1: Alt-Text" },
+    { "type": "image_picker", "id": "event_2_image", "label": "Event 2: Bild" },
+    { "type": "text", "id": "event_2_alt", "label": "Event 2: Alt-Text" },
+    { "type": "header", "content": "Teampartner" },
+    { "type": "image_picker", "id": "team_logo", "label": "Logo" },
+    { "type": "header", "content": "Presseanfragen" },
+    { "type": "text", "id": "contact_label", "label": "Button-Text", "default": "Contact us" },
+    { "type": "url", "id": "contact_url", "label": "Button-Link" }
+  ]
+}
+{% endschema %}
