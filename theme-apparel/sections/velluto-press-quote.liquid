@@ -18,6 +18,11 @@
   #shopify-section-{{ section.id }} .vpq__link{display:inline-block;margin-top:18px;font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:4px}
   #shopify-section-{{ section.id }} .vpq__link:hover{opacity:.7}
   #shopify-section-{{ section.id }} .vpq__link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+  #shopify-section-{{ section.id }} .vpq__wm{display:inline-flex;flex-direction:column;align-items:flex-end;margin:0 auto 22px;color:inherit;text-decoration:none;line-height:1}
+  #shopify-section-{{ section.id }} .vpq__wm1{font-size:30px;font-weight:800;letter-spacing:-.02em;text-transform:uppercase;line-height:.95}
+  #shopify-section-{{ section.id }} .vpq__wm2{font-size:12px;font-weight:700;font-style:italic;margin-top:3px}
+  #shopify-section-{{ section.id }} .vpq__wm:hover{opacity:.75}
+  #shopify-section-{{ section.id }} .vpq__wm:focus-visible{outline:2px solid currentColor;outline-offset:3px}
   #shopify-section-{{ section.id }} .vpq__thumbwrap{position:relative;display:block;width:{{ section.settings.thumb_width }}px;max-width:70%;margin:0 auto 22px;border-radius:6px;overflow:hidden;line-height:0}
   #shopify-section-{{ section.id }} .vpq__thumb{width:100%;height:auto;display:block}
   #shopify-section-{{ section.id }} .vpq__btn{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(17,17,17,.8);display:grid;place-items:center}
@@ -51,7 +56,12 @@
       {%- capture yt_url -%}https://www.youtube.com/watch?v={{ vid | url_encode }}{%- endcapture -%}
       <figure class="vpq__in">
         {%- if section.settings.video_label != blank -%}<p class="vpq__label">{{ section.settings.video_label }}</p>{%- endif -%}
-        {%- if section.settings.video_thumb != blank -%}
+        {%- if section.settings.video_wordmark != blank -%}
+          <a class="vpq__wm" href="{{ yt_url }}" target="_blank" rel="noopener" aria-label="{{ section.settings.video_wordmark | escape }}: {{ section.settings.video_link_label | escape }}">
+            <span class="vpq__wm1">{{ section.settings.video_wordmark }}</span>
+            {%- if section.settings.video_wordmark_sub != blank -%}<span class="vpq__wm2">{{ section.settings.video_wordmark_sub }}</span>{%- endif -%}
+          </a>
+        {%- elsif section.settings.video_thumb != blank -%}
           <a class="vpq__thumbwrap" href="{{ yt_url }}" target="_blank" rel="noopener" aria-label="{{ section.settings.video_title | escape }}: {{ section.settings.video_link_label | escape }}">
             {{- section.settings.video_thumb | image_url: width: 480 | image_tag: class: 'vpq__thumb', loading: 'lazy', alt: '', widths: '240,360,480', sizes: '200px' -}}
             <span class="vpq__btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></span>
@@ -82,7 +92,9 @@
     { "type": "text", "id": "link_label", "label": "Link-Text", "default": "Zum Testbericht" },
     { "type": "header", "content": "YouTube-Review (optional)" },
     { "type": "text", "id": "video_id", "label": "YouTube-Video-ID", "info": "Nur die ID, z. B. 0wrvstB3ruE. Leer lassen = kein Video." },
-    { "type": "image_picker", "id": "video_thumb", "label": "Vorschaubild", "info": "Klick öffnet das Video auf YouTube." },
+    { "type": "text", "id": "video_wordmark", "label": "Name als Schriftzug (statt Bild)", "info": "Z. B. CYCLE YOUR WAY. Hat Vorrang vor dem Vorschaubild." },
+    { "type": "text", "id": "video_wordmark_sub", "label": "Zusatz unter dem Schriftzug", "default": "YouTube" },
+    { "type": "image_picker", "id": "video_thumb", "label": "Vorschaubild (optional)", "info": "Nur wenn kein Schriftzug gesetzt ist. Klick öffnet das Video auf YouTube." },
     { "type": "range", "id": "thumb_width", "label": "Breite Vorschaubild", "min": 120, "max": 320, "step": 10, "unit": "px", "default": 200 },
     { "type": "text", "id": "video_label", "label": "Kleine Überschrift Video", "default": "Im Video" },
     { "type": "text", "id": "video_title", "label": "Große Zeile (wie Zitat)" },
