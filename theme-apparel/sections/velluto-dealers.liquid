@@ -1,0 +1,104 @@
+{%- comment -%}
+  Velluto B2B / Händlerverzeichnis (Stockist-Liste). EN-only.
+  Blöcke pro Händler; automatisch nach Land gruppiert. Velluto-Stil: 1px #111, scharfe Kanten, mobile-first.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  comment
+    Eindeutige Länder in Block-Reihenfolge sammeln (für Gruppierung)
+  endcomment
+  assign country_keys = ''
+  for block in section.blocks
+    assign c = block.settings.country | strip
+    unless country_keys contains c
+      assign country_keys = country_keys | append: c | append: '~|~'
+    endunless
+  endfor
+  assign countries = country_keys | split: '~|~'
+-%}
+{%- style -%}
+  .vdl{ padding:2.4rem 1.2rem 3rem; max-width:960px; margin:0 auto; }
+  .vdl-eyebrow{ font-size:.66rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:#555; margin:0 0 .4rem; }
+  .vdl h1{ font-size:clamp(1.7rem,6vw,2.6rem); font-weight:400; line-height:1.08; margin:0 0 .8rem; }
+  .vdl-intro{ font-size:.95rem; line-height:1.5; color:#555; margin:0 0 2rem; max-width:60ch; }
+  .vdl-country{ margin:2.2rem 0 0; }
+  .vdl-country:first-of-type{ margin-top:0; }
+  .vdl-country > h2{ font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#111; margin:0 0 .8rem; padding-bottom:.5rem; border-bottom:1px solid #111; }
+  .vdl-list{ display:grid; grid-template-columns:1fr; gap:1px; background:#ececec; border:1px solid #ececec; }
+  .vdl-item{ background:#fff; padding:1rem 1.1rem; display:flex; flex-direction:column; gap:.2rem; }
+  .vdl-name{ font-size:.95rem; font-weight:700; letter-spacing:.01em; color:#111; margin:0; }
+  .vdl-addr{ font-size:.84rem; color:#555; line-height:1.4; margin:0; }
+  .vdl-meta{ display:flex; flex-wrap:wrap; gap:.9rem; margin-top:.35rem; }
+  .vdl-meta a{ font-size:.76rem; font-weight:600; letter-spacing:.03em; text-transform:uppercase; color:#111; text-decoration:none; display:inline-flex; align-items:center; gap:.3em; }
+  .vdl-meta a:hover{ color:#f01818; }
+  .vdl-meta a svg{ width:11px; height:11px; stroke:currentColor; stroke-width:2; fill:none; }
+  .vdl-empty{ border:1px dashed #bbb; padding:1.4rem; text-align:center; color:#888; font-size:.9rem; }
+  @media(min-width:700px){
+    .vdl-list{ grid-template-columns:1fr 1fr; }
+    .vdl-item{ padding:1.1rem 1.3rem; }
+    .vdl-item:last-child:nth-child(odd){ grid-column:1 / -1; }
+  }
+{%- endstyle -%}
+<div class="vdl">
+  {%- if s.eyebrow != blank -%}<p class="vdl-eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+  <h1>{{ s.heading }}</h1>
+  {%- if s.intro != blank -%}<p class="vdl-intro">{{ s.intro }}</p>{%- endif -%}
+
+  {%- if section.blocks.size == 0 -%}
+    <div class="vdl-empty">{{ s.empty_text | default: 'Dealer list coming soon.' }}</div>
+  {%- else -%}
+    {%- for country in countries -%}
+      {%- assign cname = country | strip -%}
+      {%- if cname == blank -%}{%- continue -%}{%- endif -%}
+      <div class="vdl-country">
+        <h2>{{ cname }}</h2>
+        <div class="vdl-list">
+          {%- for block in section.blocks -%}
+            {%- assign bc = block.settings.country | strip -%}
+            {%- if bc == cname -%}
+              <div class="vdl-item" {{ block.shopify_attributes }}>
+                <p class="vdl-name">{{ block.settings.name }}</p>
+                {%- if block.settings.address != blank -%}<p class="vdl-addr">{{ block.settings.address }}</p>{%- endif -%}
+                {%- if block.settings.city != blank -%}<p class="vdl-addr">{{ block.settings.city }}</p>{%- endif -%}
+                {%- if block.settings.url != blank or block.settings.map_url != blank -%}
+                  <div class="vdl-meta">
+                    {%- if block.settings.url != blank -%}<a href="{{ block.settings.url }}" target="_blank" rel="noopener">Website <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>{%- endif -%}
+                    {%- if block.settings.map_url != blank -%}<a href="{{ block.settings.map_url }}" target="_blank" rel="noopener">Map <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>{%- endif -%}
+                  </div>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  {%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Velluto Dealers",
+  "class": "shopify-section--velluto-dealers",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Stockists" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Where to buy Velluto" },
+    { "type": "textarea", "id": "intro", "label": "Intro", "default": "Find an official Velluto dealer near you. All retailers below carry our cycling eyewear and can advise you in person." },
+    { "type": "text", "id": "empty_text", "label": "Empty state text", "default": "Dealer list coming soon." }
+  ],
+  "blocks": [
+    {
+      "type": "dealer",
+      "name": "Dealer",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "country", "label": "Country", "info": "Wird zum Gruppieren genutzt — exakt gleich schreiben (z. B. Germany)" },
+        { "type": "text", "id": "city", "label": "City" },
+        { "type": "text", "id": "address", "label": "Address (optional)" },
+        { "type": "url", "id": "url", "label": "Website (optional)" },
+        { "type": "url", "id": "map_url", "label": "Map link (optional)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Velluto Dealers" }]
+}
+{% endschema %}

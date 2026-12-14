@@ -1,0 +1,156 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "dealers": {
+      "type": "velluto-dealers",
+      "blocks": {
+        "g8": {
+          "type": "dealer",
+          "settings": {
+            "name": "Bike-Loft",
+            "country": "Germany",
+            "city": "65183 Wiesbaden",
+            "address": "Nerostraße 20",
+            "url": "https://bike-loft.de",
+            "map_url": ""
+          }
+        },
+        "g1": {
+          "type": "dealer",
+          "settings": {
+            "name": "Bikedress München",
+            "country": "Germany",
+            "city": "81541 München",
+            "address": "Ohlmüllerstr. 7",
+            "url": "https://bikedress.de",
+            "map_url": ""
+          }
+        },
+        "g2": {
+          "type": "dealer",
+          "settings": {
+            "name": "Insane Bike",
+            "country": "Germany",
+            "city": "",
+            "address": "",
+            "url": "https://insanebikes.de",
+            "map_url": ""
+          }
+        },
+        "g3": {
+          "type": "dealer",
+          "settings": {
+            "name": "Radsport Hall GmbH",
+            "country": "Germany",
+            "city": "",
+            "address": "",
+            "url": "",
+            "map_url": ""
+          }
+        },
+        "g4": {
+          "type": "dealer",
+          "settings": {
+            "name": "Schlichtherle Augenoptik",
+            "country": "Germany",
+            "city": "87656 Germaringen",
+            "address": "Gablonzer Straße 1",
+            "url": "https://www.schlichtherle-augenoptik.de",
+            "map_url": ""
+          }
+        },
+        "g5": {
+          "type": "dealer",
+          "settings": {
+            "name": "Sportbrillen.de",
+            "country": "Germany",
+            "city": "",
+            "address": "",
+            "url": "https://www.sportbrillen.de",
+            "map_url": ""
+          }
+        },
+        "g6": {
+          "type": "dealer",
+          "settings": {
+            "name": "SuiCycle Store",
+            "country": "Germany",
+            "city": "20359 Hamburg",
+            "address": "Wohlwillstr. 12",
+            "url": "https://suicycle-store.com",
+            "map_url": ""
+          }
+        },
+        "g7": {
+          "type": "dealer",
+          "settings": {
+            "name": "VSS Group",
+            "country": "Germany",
+            "city": "",
+            "address": "",
+            "url": "",
+            "map_url": ""
+          }
+        },
+        "c1": {
+          "type": "dealer",
+          "settings": {
+            "name": "Schuhe + Sport am Landsgemeindeplatz AG",
+            "country": "Switzerland",
+            "city": "9050 Appenzell",
+            "address": "Hauptgasse 39",
+            "url": "https://www.schuhe-sport.ch",
+            "map_url": ""
+          }
+        },
+        "a1": {
+          "type": "dealer",
+          "settings": {
+            "name": "Radsport Angerer",
+            "country": "Austria",
+            "city": "5330 Fuschl am See",
+            "address": "Oberdorfstraße 20",
+            "url": "https://www.rad-angerer.at",
+            "map_url": ""
+          }
+        },
+        "x1": {
+          "type": "dealer",
+          "settings": {
+            "name": "EnjoyYourBrands",
+            "country": "Distribution partner",
+            "city": "30449 Hannover",
+            "address": "Eleonorenstraße 20",
+            "url": "https://www.enjoyyourbike.com",
+            "map_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "g8",
+        "g1",
+        "g2",
+        "g3",
+        "g4",
+        "g5",
+        "g6",
+        "g7",
+        "c1",
+        "a1",
+        "x1"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "dealers"
+  ]
+}
