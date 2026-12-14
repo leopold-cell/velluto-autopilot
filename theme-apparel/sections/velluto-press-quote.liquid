@@ -1,14 +1,15 @@
 {%- comment -%}
   Velluto: schlichte Presse-/Testbericht-Erwähnung (Logo, Zitat, Quelle, Link).
-  Optional (Dez 2026): YouTube-Review daneben. Datenschutzfreundlich: eigenes Vorschaubild,
-  YouTube (youtube-nocookie.com) lädt erst nach dem Klick.
+  Optional (Dez 2026): YouTube-Review daneben, im gleichen Stil (Vorschaubild statt Logo,
+  große Zeile, Quelle, Link). Kein eingebetteter Player, der Link öffnet YouTube.
 {%- endcomment -%}
 {%- assign has_video = false -%}
 {%- if section.settings.video_id != blank -%}{%- assign has_video = true -%}{%- endif -%}
 <style>
   #shopify-section-{{ section.id }} .vpq{background:{{ section.settings.bg }};color:{{ section.settings.fg }};padding:{{ section.settings.pad_mobile }}px 16px}
   #shopify-section-{{ section.id }} .vpq__wrap{max-width:760px;margin:0 auto;border-top:1px solid {{ section.settings.line }};border-bottom:1px solid {{ section.settings.line }};padding:36px 0}
-  #shopify-section-{{ section.id }} .vpq__wrap--video{max-width:1080px;display:grid;gap:36px}
+  #shopify-section-{{ section.id }} .vpq__wrap--video{max-width:1080px;display:grid;gap:40px}
+  #shopify-section-{{ section.id }} .vpq__wrap--video .vpq__in+.vpq__in{border-top:1px solid {{ section.settings.line }};padding-top:36px}
   #shopify-section-{{ section.id }} .vpq__in{margin:0;text-align:center}
   #shopify-section-{{ section.id }} .vpq__label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:{{ section.settings.muted }};margin:0 0 16px}
   #shopify-section-{{ section.id }} .vpq__logo{display:block;margin:0 auto 22px;width:{{ section.settings.logo_width }}px;max-width:60%;height:auto}
@@ -16,20 +17,17 @@
   #shopify-section-{{ section.id }} .vpq__src{margin:14px 0 0;text-align:center;font-size:14px;color:{{ section.settings.muted }}}
   #shopify-section-{{ section.id }} .vpq__link{display:inline-block;margin-top:18px;font-size:15px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:4px}
   #shopify-section-{{ section.id }} .vpq__link:hover{opacity:.7}
-  #shopify-section-{{ section.id }} .vpq__link:focus-visible,#shopify-section-{{ section.id }} .vpq__play:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-  #shopify-section-{{ section.id }} .vpq__vid{text-align:center;margin:0}
-  #shopify-section-{{ section.id }} .vpq__frame{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#111}
-  #shopify-section-{{ section.id }} .vpq__play{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
-  #shopify-section-{{ section.id }} .vpq__play img{width:100%;height:100%;object-fit:cover;display:block}
-  #shopify-section-{{ section.id }} .vpq__btn{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:rgba(17,17,17,.82);display:grid;place-items:center;transition:transform .15s}
-  #shopify-section-{{ section.id }} .vpq__play:hover .vpq__btn{transform:scale(1.06)}
-  #shopify-section-{{ section.id }} .vpq__btn svg{width:28px;height:28px;margin-left:4px;fill:#fff}
-  #shopify-section-{{ section.id }} .vpq__frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-  #shopify-section-{{ section.id }} .vpq__vtitle{margin:16px 0 0;text-align:center;font-size:18px;font-weight:600;line-height:1.3}
-  #shopify-section-{{ section.id }} .vpq__note{margin:6px 0 0;font-size:13px;color:{{ section.settings.muted }}}
+  #shopify-section-{{ section.id }} .vpq__link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+  #shopify-section-{{ section.id }} .vpq__thumbwrap{position:relative;display:block;width:{{ section.settings.thumb_width }}px;max-width:70%;margin:0 auto 22px;border-radius:6px;overflow:hidden;line-height:0}
+  #shopify-section-{{ section.id }} .vpq__thumb{width:100%;height:auto;display:block}
+  #shopify-section-{{ section.id }} .vpq__btn{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(17,17,17,.8);display:grid;place-items:center}
+  #shopify-section-{{ section.id }} .vpq__btn svg{width:16px;height:16px;margin-left:3px;fill:#fff}
+  #shopify-section-{{ section.id }} .vpq__thumbwrap:hover{opacity:.85}
+  #shopify-section-{{ section.id }} .vpq__thumbwrap:focus-visible{outline:2px solid currentColor;outline-offset:3px}
   @media (min-width:750px){
     #shopify-section-{{ section.id }} .vpq{padding:{{ section.settings.pad_desktop }}px 24px}
-    #shopify-section-{{ section.id }} .vpq__wrap--video{grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
+    #shopify-section-{{ section.id }} .vpq__wrap--video{grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+    #shopify-section-{{ section.id }} .vpq__wrap--video .vpq__in+.vpq__in{border-top:0;padding-top:0;border-left:1px solid {{ section.settings.line }};padding-left:40px}
   }
 </style>
 <div class="vpq">
@@ -50,38 +48,21 @@
     </figure>
     {%- if has_video -%}
       {%- assign vid = section.settings.video_id | strip -%}
-      <figure class="vpq__vid">
+      {%- capture yt_url -%}https://www.youtube.com/watch?v={{ vid | url_encode }}{%- endcapture -%}
+      <figure class="vpq__in">
         {%- if section.settings.video_label != blank -%}<p class="vpq__label">{{ section.settings.video_label }}</p>{%- endif -%}
-        <div class="vpq__frame" data-vpq-frame data-vid="{{ vid | escape }}" data-title="{{ section.settings.video_title | escape }}">
-          <button type="button" class="vpq__play" data-vpq-play aria-label="{{ section.settings.video_title | escape }}: {{ section.settings.video_link_label | escape }}">
-            {%- if section.settings.video_thumb != blank -%}
-              {{- section.settings.video_thumb | image_url: width: 1280 | image_tag: loading: 'lazy', alt: '', widths: '480,720,960,1280', sizes: '(min-width: 750px) 560px, 100vw' -}}
-            {%- endif -%}
+        {%- if section.settings.video_thumb != blank -%}
+          <a class="vpq__thumbwrap" href="{{ yt_url }}" target="_blank" rel="noopener" aria-label="{{ section.settings.video_title | escape }}: {{ section.settings.video_link_label | escape }}">
+            {{- section.settings.video_thumb | image_url: width: 480 | image_tag: class: 'vpq__thumb', loading: 'lazy', alt: '', widths: '240,360,480', sizes: '200px' -}}
             <span class="vpq__btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l15 8-15 8z"/></svg></span>
-          </button>
-        </div>
-        {%- if section.settings.video_title != blank -%}<figcaption class="vpq__vtitle">{{ section.settings.video_title }}</figcaption>{%- endif -%}
-        {%- if section.settings.video_note != blank -%}<p class="vpq__note">{{ section.settings.video_note }}</p>{%- endif -%}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.video_title != blank -%}<p class="vpq__quote">{{ section.settings.video_title }}</p>{%- endif -%}
+        {%- if section.settings.video_note != blank -%}<figcaption class="vpq__src">{{ section.settings.video_note }}</figcaption>{%- endif -%}
         {%- if section.settings.video_link_label != blank -%}
-          <a class="vpq__link" href="https://www.youtube.com/watch?v={{ vid | url_encode }}" target="_blank" rel="noopener">{{ section.settings.video_link_label }}</a>
+          <a class="vpq__link" href="{{ yt_url }}" target="_blank" rel="noopener">{{ section.settings.video_link_label }}</a>
         {%- endif -%}
       </figure>
-      <script>
-        (function(){
-          var root = document.getElementById('shopify-section-{{ section.id }}'); if(!root) return;
-          root.querySelectorAll('[data-vpq-play]').forEach(function(b){
-            b.addEventListener('click', function(){
-              var f = b.closest('[data-vpq-frame]'); if(!f) return;
-              var i = document.createElement('iframe');
-              i.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(f.getAttribute('data-vid')) + '?autoplay=1&rel=0';
-              i.title = f.getAttribute('data-title') || 'YouTube';
-              i.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-              i.allowFullscreen = true; i.referrerPolicy = 'strict-origin-when-cross-origin';
-              f.innerHTML = ''; f.appendChild(i);
-            });
-          });
-        })();
-      </script>
     {%- endif -%}
   </div>
 </div>
@@ -101,10 +82,11 @@
     { "type": "text", "id": "link_label", "label": "Link-Text", "default": "Zum Testbericht" },
     { "type": "header", "content": "YouTube-Review (optional)" },
     { "type": "text", "id": "video_id", "label": "YouTube-Video-ID", "info": "Nur die ID, z. B. 0wrvstB3ruE. Leer lassen = kein Video." },
-    { "type": "image_picker", "id": "video_thumb", "label": "Vorschaubild", "info": "Wird statt des YouTube-Players gezeigt. YouTube lädt erst nach dem Klick." },
+    { "type": "image_picker", "id": "video_thumb", "label": "Vorschaubild", "info": "Klick öffnet das Video auf YouTube." },
+    { "type": "range", "id": "thumb_width", "label": "Breite Vorschaubild", "min": 120, "max": 320, "step": 10, "unit": "px", "default": 200 },
     { "type": "text", "id": "video_label", "label": "Kleine Überschrift Video", "default": "Im Video" },
-    { "type": "text", "id": "video_title", "label": "Titel unter dem Video" },
-    { "type": "text", "id": "video_note", "label": "Hinweis unter dem Titel" },
+    { "type": "text", "id": "video_title", "label": "Große Zeile (wie Zitat)" },
+    { "type": "text", "id": "video_note", "label": "Quelle" },
     { "type": "text", "id": "video_link_label", "label": "Link-Text YouTube", "default": "Auf YouTube ansehen" },
     { "type": "header", "content": "Farben und Abstände" },
     { "type": "color", "id": "bg", "label": "Hintergrund", "default": "#ffffff" },
