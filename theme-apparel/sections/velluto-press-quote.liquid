@@ -29,10 +29,22 @@
   #shopify-section-{{ section.id }} .vpq__btn svg{width:16px;height:16px;margin-left:3px;fill:#fff}
   #shopify-section-{{ section.id }} .vpq__thumbwrap:hover{opacity:.85}
   #shopify-section-{{ section.id }} .vpq__thumbwrap:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+  #shopify-section-{{ section.id }} .vpq__row{grid-column:1/-1;display:grid;gap:28px;border-top:1px solid {{ section.settings.line }};margin-top:36px;padding-top:28px;text-align:center}
+  #shopify-section-{{ section.id }} .vpq__wrap--video .vpq__row{margin-top:0}
+  #shopify-section-{{ section.id }} .vpq__row .vpq__label{margin-bottom:12px}
+  #shopify-section-{{ section.id }} .vpq__logos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px 32px}
+  #shopify-section-{{ section.id }} .vpq__plink{display:inline-flex;align-items:center;color:inherit;text-decoration:none}
+  #shopify-section-{{ section.id }} a.vpq__plink:hover{opacity:.7}
+  #shopify-section-{{ section.id }} .vpq__plogo{height:72px;width:auto;max-width:200px;filter:grayscale(1)}
+  #shopify-section-{{ section.id }} .vpq__dlogo{height:34px;width:auto;max-width:150px;filter:grayscale(1);mix-blend-mode:multiply}
+  #shopify-section-{{ section.id }} .vpq__pname{font-size:17px;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+  #shopify-section-{{ section.id }} .vpq__link--sm{margin-top:12px;font-size:14px}
   @media (min-width:750px){
     #shopify-section-{{ section.id }} .vpq{padding:{{ section.settings.pad_desktop }}px 24px}
     #shopify-section-{{ section.id }} .vpq__wrap--video{grid-template-columns:1fr 1fr;gap:40px;align-items:start}
     #shopify-section-{{ section.id }} .vpq__wrap--video .vpq__in+.vpq__in{border-top:0;padding-top:0;border-left:1px solid {{ section.settings.line }};padding-left:40px}
+    #shopify-section-{{ section.id }} .vpq__row{grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+    #shopify-section-{{ section.id }} .vpq__row .vpq__grp+.vpq__grp{border-left:1px solid {{ section.settings.line }};padding-left:40px}
   }
 </style>
 <div class="vpq">
@@ -74,6 +86,46 @@
         {%- endif -%}
       </figure>
     {%- endif -%}
+    {%- assign has_partner = false -%}
+    {%- if section.settings.partner_name != blank or section.settings.partner_logo != blank -%}{%- assign has_partner = true -%}{%- endif -%}
+    {%- assign has_dealers = false -%}
+    {%- if section.settings.dealer_logo_1 != blank or section.settings.dealer_logo_2 != blank or section.settings.dealer_logo_3 != blank -%}{%- assign has_dealers = true -%}{%- endif -%}
+    {%- if has_partner or has_dealers -%}
+      <div class="vpq__row">
+        {%- if has_partner -%}
+          <div class="vpq__grp">
+            {%- if section.settings.partner_label != blank -%}<p class="vpq__label">{{ section.settings.partner_label }}</p>{%- endif -%}
+            <div class="vpq__logos">
+              {%- if section.settings.partner_link != blank -%}<a href="{{ section.settings.partner_link }}" target="_blank" rel="noopener" class="vpq__plink">{%- else -%}<span class="vpq__plink">{%- endif -%}
+              {%- if section.settings.partner_logo != blank -%}
+                {{- section.settings.partner_logo | image_url: width: 400 | image_tag: class: 'vpq__plogo', loading: 'lazy', alt: section.settings.partner_name, widths: '200,400', sizes: '200px' -}}
+              {%- else -%}
+                <span class="vpq__pname">{{ section.settings.partner_name }}</span>
+              {%- endif -%}
+              {%- if section.settings.partner_link != blank -%}</a>{%- else -%}</span>{%- endif -%}
+            </div>
+          </div>
+        {%- endif -%}
+        {%- if has_dealers -%}
+          <div class="vpq__grp">
+            {%- if section.settings.dealers_label != blank -%}<p class="vpq__label">{{ section.settings.dealers_label }}</p>{%- endif -%}
+            <div class="vpq__logos">
+              {%- for i in (1..3) -%}
+                {%- assign lk = 'dealer_logo_' | append: i -%}{%- assign nk = 'dealer_name_' | append: i -%}{%- assign uk = 'dealer_url_' | append: i -%}
+                {%- if section.settings[lk] != blank -%}
+                  {%- if section.settings[uk] != blank -%}<a href="{{ section.settings[uk] }}" target="_blank" rel="noopener" class="vpq__plink">{%- else -%}<span class="vpq__plink">{%- endif -%}
+                  {{- section.settings[lk] | image_url: width: 400 | image_tag: class: 'vpq__dlogo', loading: 'lazy', alt: section.settings[nk], widths: '200,400', sizes: '160px' -}}
+                  {%- if section.settings[uk] != blank -%}</a>{%- else -%}</span>{%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+            {%- if section.settings.dealers_link != blank and section.settings.dealers_link_label != blank -%}
+              <a class="vpq__link vpq__link--sm" href="{{ section.settings.dealers_link }}">{{ section.settings.dealers_link_label }}</a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
   </div>
 </div>
 
@@ -100,6 +152,23 @@
     { "type": "text", "id": "video_title", "label": "Große Zeile (wie Zitat)" },
     { "type": "text", "id": "video_note", "label": "Quelle" },
     { "type": "text", "id": "video_link_label", "label": "Link-Text YouTube", "default": "Auf YouTube ansehen" },
+    { "type": "header", "content": "Partner & Handel (optional)" },
+    { "type": "text", "id": "partner_label", "label": "Überschrift Partner", "default": "Offizieller Partner ab 2027" },
+    { "type": "image_picker", "id": "partner_logo", "label": "Logo Partner" },
+    { "type": "text", "id": "partner_name", "label": "Name Partner (Alt-Text bzw. Text, wenn kein Logo)" },
+    { "type": "url", "id": "partner_link", "label": "Link Partner" },
+    { "type": "text", "id": "dealers_label", "label": "Überschrift Handel", "default": "Im Fachhandel" },
+    { "type": "image_picker", "id": "dealer_logo_1", "label": "Händler-Logo 1" },
+    { "type": "text", "id": "dealer_name_1", "label": "Händler 1 Name" },
+    { "type": "url", "id": "dealer_url_1", "label": "Händler 1 Link" },
+    { "type": "image_picker", "id": "dealer_logo_2", "label": "Händler-Logo 2" },
+    { "type": "text", "id": "dealer_name_2", "label": "Händler 2 Name" },
+    { "type": "url", "id": "dealer_url_2", "label": "Händler 2 Link" },
+    { "type": "image_picker", "id": "dealer_logo_3", "label": "Händler-Logo 3" },
+    { "type": "text", "id": "dealer_name_3", "label": "Händler 3 Name" },
+    { "type": "url", "id": "dealer_url_3", "label": "Händler 3 Link" },
+    { "type": "text", "id": "dealers_link_label", "label": "Link-Text Händlerliste", "default": "Alle Händler" },
+    { "type": "url", "id": "dealers_link", "label": "Link Händlerliste" },
     { "type": "header", "content": "Farben und Abstände" },
     { "type": "color", "id": "bg", "label": "Hintergrund", "default": "#ffffff" },
     { "type": "color", "id": "fg", "label": "Text", "default": "#111111" },
