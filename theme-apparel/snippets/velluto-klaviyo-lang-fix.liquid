@@ -1,0 +1,25 @@
+{%- comment -%}
+  Klaviyo-Sprachfix (Dez 2026): Das englische Pop-up "Email Popup" (YbVJyL) hat in Klaviyo keine URL-Einschränkung
+  und erschien auf /de und /nl zusätzlich zum deutschen (XXt2Dx) bzw. niederländischen (Wb3994) Pop-up.
+  Hier wird es nur auf DE/NL unsichtbar gemacht und sofort regulär geschlossen (gibt die Scroll-Sperre frei).
+  Kein display:none, weil Klaviyo Klicks auf ausgeblendete Elemente ignoriert.
+  Entfernen, sobald die Einschränkung in Klaviyo gesetzt ist oder Klaviyo abgelöst wurde.
+{%- endcomment -%}
+{%- if request.locale.iso_code == 'de' or request.locale.iso_code == 'nl' -%}
+<style>div:has(> div[aria-label="POPUP Form"] [data-testid="klaviyo-form-YbVJyL"]){opacity:0!important;pointer-events:none!important}</style>
+<script>
+(function(){
+  var EN='YbVJyL';
+  function closeEn(){
+    var f=document.querySelector('[data-testid="klaviyo-form-'+EN+'"]');
+    var d=f&&f.closest('[aria-label="POPUP Form"]');
+    var b=d&&d.querySelector('button[aria-label="Close dialog"]');
+    if(b){b.click();return true}return false;
+  }
+  window.addEventListener('klaviyoForms',function(e){
+    if(!e.detail||e.detail.type!=='open'||e.detail.formId!==EN)return;
+    var n=0,iv=setInterval(function(){if(closeEn()||++n>50)clearInterval(iv)},100);
+  });
+})();
+</script>
+{%- endif -%}
