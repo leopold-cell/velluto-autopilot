@@ -11,6 +11,13 @@
   "sections": {
     "dealers": {
       "type": "velluto-dealers",
+      "settings": {
+        "eyebrow": "Stockists",
+        "heading": "Where to buy Velluto",
+        "intro": "Find an official Velluto stockist near you, in store or online.",
+        "website_label": "Website",
+        "map_label": "Map"
+      },
       "blocks": {
         "g8": {
           "type": "dealer",
@@ -146,8 +153,7 @@
         "c1",
         "a1",
         "x1"
-      ],
-      "settings": {}
+      ]
     }
   },
   "order": [

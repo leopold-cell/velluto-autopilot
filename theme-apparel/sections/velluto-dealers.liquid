@@ -62,8 +62,8 @@
                 {%- if block.settings.city != blank -%}<p class="vdl-addr">{{ block.settings.city }}</p>{%- endif -%}
                 {%- if block.settings.url != blank or block.settings.map_url != blank -%}
                   <div class="vdl-meta">
-                    {%- if block.settings.url != blank -%}<a href="{{ block.settings.url }}" target="_blank" rel="noopener">Website <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>{%- endif -%}
-                    {%- if block.settings.map_url != blank -%}<a href="{{ block.settings.map_url }}" target="_blank" rel="noopener">Map <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>{%- endif -%}
+                    {%- if block.settings.url != blank -%}<a href="{{ block.settings.url }}" target="_blank" rel="noopener">{{ s.website_label | default: "Website" }} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>{%- endif -%}
+                    {%- if block.settings.map_url != blank -%}<a href="{{ block.settings.map_url }}" target="_blank" rel="noopener">{{ s.map_label | default: "Map" }} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>{%- endif -%}
                   </div>
                 {%- endif -%}
               </div>
@@ -83,7 +83,9 @@
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Stockists" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Where to buy Velluto" },
     { "type": "textarea", "id": "intro", "label": "Intro", "default": "Find an official Velluto dealer near you. All retailers below carry our cycling eyewear and can advise you in person." },
-    { "type": "text", "id": "empty_text", "label": "Empty state text", "default": "Dealer list coming soon." }
+    { "type": "text", "id": "empty_text", "label": "Empty state text", "default": "Dealer list coming soon." },
+    { "type": "text", "id": "website_label", "label": "Link label: website", "default": "Website" },
+    { "type": "text", "id": "map_label", "label": "Link label: map", "default": "Map" }
   ],
   "blocks": [
     {
