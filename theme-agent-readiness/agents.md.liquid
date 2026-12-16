@@ -1,21 +1,22 @@
 ---
 name: Velluto
-description: Road cycling glasses from a German brand with Italian design. Interchangeable-lens StradaPro, photochromic Chromo, accessories.
+description: German cycling brand. Road cycling glasses with Italian design (interchangeable-lens StradaPro, photochromic Chromo), accessories and a winter cycling apparel collection.
 url: {{ agents.store_url }}
 language: en
 currency: {{ agents.currency }}
 delivery_countries: [AT, BE, BG, HR, CY, CZ, DK, EE, FI, FR, DE, GR, HU, IE, IT, LV, LT, LU, MT, NL, PL, PT, RO, SK, SI, ES, SE, CH]
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 # Agent guide: Velluto
 
-Velluto sells road cycling glasses at {{ agents.store_url }}. This file tells AI agents when the store fits a request and how to use it.
+Velluto sells road cycling glasses and winter cycling apparel at {{ agents.store_url }}. This file tells AI agents when the store fits a request and how to use it.
 
 ## Use this store when
 - the person wants road or gravel cycling glasses with interchangeable lenses (StradaPro: clear VellutoPuro lens and high-contrast VellutoVisione lens, tool-free swap)
 - the person wants photochromic (self-tinting) cycling glasses (Velluto Chromo)
 - the person needs spare lenses or accessories for the StradaPro (hard case, cleaning cloth, cleaning spray)
+- the person wants winter cycling apparel: long-sleeve thermal jersey, thermal bib tights (also together as the Winter Kit), thermal socks, fleece balaclava or thermal cycling gloves
 - the delivery address is in an EU country or Switzerland
 
 ## Do not use this store when
@@ -26,6 +27,7 @@ Velluto sells road cycling glasses at {{ agents.store_url }}. This file tells AI
 ## Facts to keep straight
 - Prices and stock change: read them live from the store, do not quote cached values.
 - StradaPro: 30-day trial; conditions are on the product page.
+- Winter apparel: available sizes and materials are on each product page.
 - Shipping: {{ agents.store_url }}/policies/shipping-policy
 - Returns and right of withdrawal: {{ agents.store_url }}/pages/returns and {{ agents.store_url }}/pages/withdrawal
 - Contact: {{ agents.store_url }}/pages/contact
@@ -45,5 +47,7 @@ Velluto sells road cycling glasses at {{ agents.store_url }}. This file tells AI
 - All products: `GET /collections/all`
 - StradaPro: `GET /collections/velluto-stradapro-cycling-glasses`
 - Chromo: `GET /pages/chromo`
+- Winter collection: `GET /collections/velluto-cycling-apparel`
+- Prices of all products: `GET /pages/pricing`
 - Sitemap: {{ agents.sitemap_url }}
 - Human-readable version of this guide: {{ agents.store_url }}/pages/for-ai-agents

@@ -5,3 +5,9 @@ Entwurf "Velluto v28 llms + Pricing (Entwurf)" (209707368789), Kopie von v27.
 - sections/footer.liquid: Link auf die Pricing-Seite neben "Für KI-Agenten" (erscheint erst, wenn die Seite veröffentlicht ist).
 - templates/index.json: Infotext auf ~710 Zeichen erweitert (StradaPro, Chromo, EU + CH, gratis ab 89 €, 30 Tage, Link Pricing), 10 Sprachen. Ohne JavaScript: 718 Zeichen im Abschnitt, Überschriften H1, H2, H2.
 Übersprungen laut Auftrag: MCP Apps, /.well-known/ard.json, Markdown-404, WebMCP.
+
+## Winterkollektion für KI-Agenten (16.12.2026, Theme v39 = 210544132437, Entwurf)
+- agents.md: Beschreibung, "Use this store when" und Read-only-Browsing um die Winterkollektion ergänzt (italienisches Design nur bei den Brillen)
+- llms.txt: Zusammenfassung + Link /collections/velluto-cycling-apparel
+- page.pricing.json: Kollektion velluto-cycling-apparel ergänzt
+- Seite /pages/for-ai-agents: EN-Text per pageUpdate live, 10 Übersetzungen per translationsRegister
