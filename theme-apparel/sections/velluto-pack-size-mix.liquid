@@ -1,0 +1,97 @@
+{%- comment -%}
+  Größen-Mix für Mehrfach-Packs (z. B. Thermo-Socken 3 Paar): jedes Paar in eigener Größe.
+  Aktiv nur für Produkte mit Tag "pack-mix". Liegt in der Header-Gruppe (sections/header-group.json), damit das Produkt-Template unverändert bleibt. Bei gemischten Größen werden Einzel-Varianten
+  in den Warenkorb gelegt; der Pack-Preis kommt über einen automatischen Shopify-Rabatt.
+  Bei gleicher Größe bleibt alles wie bisher (Pack-Variante).
+{%- endcomment -%}
+{%- if product and product.tags contains 'pack-mix' -%}
+  {%- liquid
+    assign pi = -1
+    assign ci = -1
+    for o in product.options_with_values
+      assign fc = o.values.first.name | slice: 0
+      if pi == -1 and fc == '1' and o.values.size > 1
+        assign pi = forloop.index0
+      endif
+    endfor
+    for o in product.options_with_values
+      if ci == -1 and forloop.index0 != pi and o.values.size > 1
+        assign ci = forloop.index0
+        assign copt = o
+      endif
+    endfor
+    if pi > -1
+      assign popt = product.options_with_values[pi]
+      assign maxq = popt.values.last.name | split: ' ' | first | plus: 0
+    endif
+  -%}
+  {%- if pi > -1 and ci > -1 and maxq >= 2 -%}
+    <template id="vpm-tpl">
+      {%- if section.settings.hint != blank -%}<p class="va-mix-hint" data-vpm-hint>{{ section.settings.hint | replace: '[pack]', popt.values.last.name }}</p>{%- endif -%}
+      <div class="va-mix" data-vpm hidden>
+        {%- for k in (2..maxq) -%}
+          <div class="vpm-row" data-k="{{ k }}">
+            <p class="va-lab">{{ section.settings.label | replace: '[n]', k }}: <strong data-vpm-out>{{ copt.selected_value }}</strong></p>
+            <div class="va-pills">
+              {%- for value in copt.values -%}
+                <button type="button" class="va-pill" data-v="{{ value.name | escape }}" aria-pressed="{% if value.selected %}true{% else %}false{% endif %}">{{ value.name }}</button>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endfor -%}
+        {%- if section.settings.note != blank -%}<p class="va-mix-note">{{ section.settings.note }}</p>{%- endif -%}
+      </div>
+    </template>
+    {%- capture vpm_vars -%}[{%- for v in product.variants -%}{"id":{{ v.id }},"o":{{ v.options | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]{%- endcapture -%}
+    <script type="application/json" id="vpm-cfg">{"pi":{{ pi }},"ci":{{ ci }},"single":{{ popt.values.first.name | json }},"l1":{{ section.settings.label | replace: '[n]', '1' | json }},"add":{{ routes.cart_add_url | append: '.js' | json }},"cart":{{ routes.cart_url | json }},"v":{{ vpm_vars }}}</script>
+    <style>.vpm-row+.vpm-row{margin-top:14px}.va-mix[data-vpm]{margin:0 0 18px}</style>
+    <script>
+    document.addEventListener('DOMContentLoaded',function(){
+      var cfgEl=document.getElementById('vpm-cfg'), tpl=document.getElementById('vpm-tpl'), root=document.getElementById('va-root');
+      if(!cfgEl||!tpl||!root) return;
+      var cfg=JSON.parse(cfgEl.textContent), atc=document.getElementById('va-atc');
+      var packFs=root.querySelector('.va-opt[data-index="'+cfg.pi+'"]'), sizeFs=root.querySelector('.va-opt[data-index="'+cfg.ci+'"]');
+      if(!atc||!packFs||!sizeFs) return;
+      var frag=tpl.content.cloneNode(true), hint=frag.querySelector('[data-vpm-hint]'), box=frag.querySelector('[data-vpm]');
+      packFs.parentNode.insertBefore(frag, packFs.nextSibling);
+      var lg=sizeFs.querySelector('legend'), tn=null;
+      if(lg){ for(var i=0;i<lg.childNodes.length;i++){ var n=lg.childNodes[i]; if(n.nodeType===3&&n.textContent.trim()){ tn=n; break; } } }
+      var tn0=tn?tn.textContent:'';
+      function cur(fs){ var b=fs.querySelector('[aria-pressed=true]'); return b?b.dataset.v:''; }
+      function q(){ return parseInt(cur(packFs),10)||1; }
+      function sync(){ var n=q(), on=n>=2; box.hidden=!on; if(hint) hint.hidden=on;
+        if(tn) tn.textContent=on?cfg.l1+': ':tn0;
+        box.querySelectorAll('.vpm-row').forEach(function(r){ r.hidden=+r.dataset.k>n; var b=r.querySelector('[aria-pressed=true]'), o=r.querySelector('[data-vpm-out]'); if(o&&b) o.textContent=b.dataset.v; }); }
+      box.querySelectorAll('.va-pill').forEach(function(b){ b.addEventListener('click',function(){ b.parentElement.querySelectorAll('[aria-pressed]').forEach(function(x){x.setAttribute('aria-pressed','false')}); b.setAttribute('aria-pressed','true'); sync(); }); });
+      root.querySelectorAll('.va-opt .va-pill,.va-opt .va-sw').forEach(function(b){ b.addEventListener('click',function(){ setTimeout(sync,0); }); });
+      function single(size){ var s=[]; root.querySelectorAll('.va-opt').forEach(function(fs){ s[+fs.dataset.index]=cur(fs); }); s[cfg.pi]=cfg.single; s[cfg.ci]=size;
+        for(var k=0;k<cfg.v.length;k++){ var o=cfg.v[k].o, ok=true; for(var j=0;j<o.length;j++){ if(o[j]!==s[j]){ ok=false; break; } } if(ok) return cfg.v[k].id; } return null; }
+      atc.addEventListener('click',function(e){
+        var n=q(); if(n<2) return;
+        var picks=[cur(sizeFs)];
+        box.querySelectorAll('.vpm-row').forEach(function(r){ if(+r.dataset.k<=n){ var b=r.querySelector('[aria-pressed=true]'); picks.push(b?b.dataset.v:picks[0]); } });
+        var same=true; for(var i=1;i<picks.length;i++){ if(picks[i]!==picks[0]) same=false; }
+        if(same) return;
+        var cnt={}, order=[];
+        for(var i=0;i<picks.length;i++){ var id=single(picks[i]); if(!id) return; if(!(id in cnt)){ cnt[id]=0; order.push(id); } cnt[id]++; }
+        e.preventDefault(); e.stopImmediatePropagation(); atc.disabled=true;
+        fetch(cfg.add,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({items:order.map(function(id){ return {id:id,quantity:cnt[id]}; })})})
+          .then(function(r){ if(!r.ok) throw r; window.location.href=cfg.cart; })
+          .catch(function(){ atc.disabled=false; });
+      },true);
+      sync();
+    });
+    </script>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Pack: Größen-Mix",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Beschriftung Größe je Paar ([n] = Nummer)", "default": "Größe Paar [n]" },
+    { "type": "text", "id": "hint", "label": "Hinweis bei Einzelstück ([pack] = größter Pack)", "default": "Verschiedene Größen? Wähle „[pack]“." },
+    { "type": "text", "id": "note", "label": "Hinweis unter dem Größen-Mix", "default": "Jedes Paar in seiner eigenen Größe. Der Pack-Preis wird im Warenkorb automatisch abgezogen." }
+  ]
+}
+{% endschema %}
