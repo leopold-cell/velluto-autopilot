@@ -23,7 +23,7 @@ Bevor Reviews als Proof auf die Seite kommen, sollten diese Auffälligkeiten gek
 - **Sprache passt nicht.** NL-Titel über einem FR-Text (Léa F.).
 - **Alter Farbname.** Mehrfach „Purple Retro“ statt „Viola“.
 
-Empfehlung: Auf der Seite nur Reviews verwenden, deren Herkunft eindeutig ist. Sicher sind das Q2 (YouTube) und die Okendo-Einträge ab Juni 2026: Erwin K., Philipp, Antonio, Kenzo, Giovanni, Andreas B., Marco L., Wouter v. d. H., J s. **[INPUT NEEDED: Herkunft der März/April-2026-Reviews bestätigen]** Grund ist deine Regel „keine Fake-Reviews“.
+Empfehlung: Auf der Seite nur Reviews verwenden, deren Herkunft eindeutig ist. Unkritisch sind Q2 (YouTube) und die Okendo-Einträge außerhalb der März/April-2026-Häufung, die keinen wortgleichen Text haben: Erwin K. (08/2026), Kenzo (07/2025), Giovanni (02/2026), Andreas B. (02/2026), Wouter v. d. H., J s. und Marco L. Philipp (27.03.) und Antonio (21.04.) stehen zwar im PDP-Widget, fallen aber in die Häufung. **[INPUT NEEDED: Herkunft der März/April-2026-Reviews bestätigen]** Grund ist deine Regel „keine Fake-Reviews“.
 
 ---
 
