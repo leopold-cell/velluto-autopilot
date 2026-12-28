@@ -1,0 +1,433 @@
+{{ 'velluto-product.css' | asset_url | stylesheet_tag }}
+
+{%- comment -%}
+  Velluto Bundle + Color Selector + Kit Comparison
+  Driven by product metafields (namespace: velluto):
+    kit_siblings   : 3 kit-tier handles in CURRENT color (Starter, Performance, Ultimate)
+    color_siblings : 4 color handles in CURRENT kit
+    kit_label      : "Starter Kit" | "Performance Kit" | "Ultimate Kit" (Logik + Kurzname in der Vergleichstabelle)
+    color_label    : "Nero" | "Arancia" | "Espresso" | "Viola"
+    included_items : newline-separated list ("What's in the box")
+  All links use {{ product.url }} -> root-relative (/products/handle).
+  Free Shipping: Performance + Ultimate only (NOT Starter).
+  Okt 2026: Kit-Selektor und Vergleichstabelle erscheinen in ALLEN Maerkten (frueher in NL/DK/SE/BE ausgeblendet,
+  dort Weiterleitung auf das Starter Kit - beides entfernt).
+  Okt 2026: Die Karten des Kit-Selektors heissen wie der Produkttitel ohne Farbteil ("Velluto Performance Vision Kit").
+{%- endcomment -%}
+
+{%- assign nl = '
+' -%}
+{%- assign kit_handles   = product.metafields.velluto.kit_siblings.value   | split: ',' -%}
+{%- assign color_handles = product.metafields.velluto.color_siblings.value | split: ',' -%}
+{%- comment -%}
+  Zahl der tatsaechlich veroeffentlichten Kit-Stufen. Auf DRAFT gesetzte Kits
+  (aktuell Performance + Ultimate, ausverkauft und aus dem Shop genommen)
+  liefern ueber all_products[handle] KEIN nil, sondern einen leeren ProductDrop
+  (truthy, aber title/url/price = blank). Deshalb wird auf .title geprueft, nicht
+  auf blosse Existenz. So rendern Selektor UND Vergleichstabelle nicht mehr,
+  sobald nur noch ein Kit lieferbar ist. Wird ein Kit wieder auf ACTIVE gestellt,
+  kommt der Titel zurueck, es wird wieder mitgezaehlt und beide erscheinen erneut.
+{%- endcomment -%}
+{%- assign _kit_live_count = 0 -%}
+{%- for _h in kit_handles -%}{%- assign _kp = all_products[_h] -%}{%- if _kp.title != blank -%}{%- assign _kit_live_count = _kit_live_count | plus: 1 -%}{%- endif -%}{%- endfor -%}
+
+{%- comment -%} ---- UI label translations (auto per storefront locale) ---- {%- endcomment -%}
+{%- assign _loc = request.locale.iso_code -%}
+{%- assign t_choose = 'Choose your kit' -%}{%- assign t_pop = 'Most Popular' -%}{%- assign t_ship = 'Free Shipping' -%}{%- assign t_color = 'Color' -%}{%- assign t_box = "What's in the box" -%}{%- assign t_compare = 'Compare' -%}{%- assign t_find = 'Find your perfect kit' -%}{%- assign t_freelens = 'VellutoPuro™ Clear lens' -%}{%- assign t_sold = 'Sold out' -%}
+{%- case _loc -%}
+  {%- when 'de' -%}{%- assign t_choose = 'Wähle dein Kit' -%}{%- assign t_pop = 'Am beliebtesten' -%}{%- assign t_ship = 'Kostenloser Versand' -%}{%- assign t_color = 'Farbe' -%}{%- assign t_box = 'Lieferumfang' -%}{%- assign t_compare = 'Vergleich' -%}{%- assign t_find = 'Finde dein perfektes Kit' -%}{%- assign t_freelens = 'VellutoPuro™ Klarglas' -%}{%- assign t_sold = 'Ausverkauft' -%}
+  {%- when 'da' -%}{%- assign t_choose = 'Vælg dit kit' -%}{%- assign t_pop = 'Mest populære' -%}{%- assign t_ship = 'Gratis fragt' -%}{%- assign t_color = 'Farve' -%}{%- assign t_box = 'Hvad er i kassen' -%}{%- assign t_compare = 'Sammenlign' -%}{%- assign t_find = 'Find dit perfekte kit' -%}{%- assign t_freelens = 'VellutoPuro™ klart glas' -%}{%- assign t_sold = 'Udsolgt' -%}
+  {%- when 'es' -%}{%- assign t_choose = 'Elige tu kit' -%}{%- assign t_pop = 'Más popular' -%}{%- assign t_ship = 'Envío gratis' -%}{%- assign t_color = 'Color' -%}{%- assign t_box = 'Qué incluye' -%}{%- assign t_compare = 'Comparar' -%}{%- assign t_find = 'Encuentra tu kit perfecto' -%}{%- assign t_freelens = 'Cristal transparente VellutoPuro™' -%}{%- assign t_sold = 'Agotado' -%}
+  {%- when 'fr' -%}{%- assign t_choose = 'Choisissez votre kit' -%}{%- assign t_pop = 'Le plus populaire' -%}{%- assign t_ship = 'Livraison gratuite' -%}{%- assign t_color = 'Couleur' -%}{%- assign t_box = 'Contenu du coffret' -%}{%- assign t_compare = 'Comparer' -%}{%- assign t_find = 'Trouvez votre kit parfait' -%}{%- assign t_freelens = 'Verre transparent VellutoPuro™' -%}{%- assign t_sold = 'Épuisé' -%}
+  {%- when 'it' -%}{%- assign t_choose = 'Scegli il tuo kit' -%}{%- assign t_pop = 'Più popolare' -%}{%- assign t_ship = 'Spedizione gratuita' -%}{%- assign t_color = 'Colore' -%}{%- assign t_box = 'Cosa contiene' -%}{%- assign t_compare = 'Confronta' -%}{%- assign t_find = 'Trova il tuo kit perfetto' -%}{%- assign t_freelens = 'Lente trasparente VellutoPuro™' -%}{%- assign t_sold = 'Esaurito' -%}
+  {%- when 'nb' -%}{%- assign t_choose = 'Velg ditt kit' -%}{%- assign t_pop = 'Mest populær' -%}{%- assign t_ship = 'Gratis frakt' -%}{%- assign t_color = 'Farge' -%}{%- assign t_box = 'Hva er i esken' -%}{%- assign t_compare = 'Sammenlign' -%}{%- assign t_find = 'Finn ditt perfekte kit' -%}{%- assign t_freelens = 'VellutoPuro™ klart glass' -%}{%- assign t_sold = 'Utsolgt' -%}
+  {%- when 'nl' -%}{%- assign t_choose = 'Kies je kit' -%}{%- assign t_pop = 'Populairste' -%}{%- assign t_ship = 'Gratis verzending' -%}{%- assign t_color = 'Kleur' -%}{%- assign t_box = 'Wat zit erin' -%}{%- assign t_compare = 'Vergelijken' -%}{%- assign t_find = 'Vind jouw perfecte kit' -%}{%- assign t_freelens = 'VellutoPuro™ heldere lens' -%}{%- assign t_sold = 'Uitverkocht' -%}
+  {%- when 'pl' -%}{%- assign t_choose = 'Wybierz swój zestaw' -%}{%- assign t_pop = 'Najpopularniejszy' -%}{%- assign t_ship = 'Darmowa wysyłka' -%}{%- assign t_color = 'Kolor' -%}{%- assign t_box = 'Zawartość zestawu' -%}{%- assign t_compare = 'Porównanie' -%}{%- assign t_find = 'Znajdź swój idealny zestaw' -%}{%- assign t_freelens = 'Przezroczyste szkło VellutoPuro™' -%}{%- assign t_sold = 'Wyprzedane' -%}
+  {%- when 'pt-PT' or 'pt' -%}{%- assign t_choose = 'Escolha o seu kit' -%}{%- assign t_pop = 'Mais popular' -%}{%- assign t_ship = 'Envio grátis' -%}{%- assign t_color = 'Cor' -%}{%- assign t_box = 'O que vem na caixa' -%}{%- assign t_compare = 'Comparar' -%}{%- assign t_find = 'Encontre o seu kit perfeito' -%}{%- assign t_freelens = 'Lente transparente VellutoPuro™' -%}{%- assign t_sold = 'Esgotado' -%}
+  {%- when 'sv' -%}{%- assign t_choose = 'Välj ditt kit' -%}{%- assign t_pop = 'Populärast' -%}{%- assign t_ship = 'Fri frakt' -%}{%- assign t_color = 'Färg' -%}{%- assign t_box = 'Innehåll i lådan' -%}{%- assign t_compare = 'Jämför' -%}{%- assign t_find = 'Hitta ditt perfekta kit' -%}{%- assign t_freelens = 'VellutoPuro™ klarglas' -%}{%- assign t_sold = 'Slutsåld' -%}
+{%- endcase -%}
+
+{%- assign t_viewers = 'cyclists are currently viewing this product' -%}
+{%- case _loc -%}
+  {%- when 'de' -%}{%- assign t_viewers = 'Radfahrer sehen sich dieses Produkt gerade an' -%}
+  {%- when 'da' -%}{%- assign t_viewers = 'cyklister ser på dette produkt lige nu' -%}
+  {%- when 'es' -%}{%- assign t_viewers = 'ciclistas están viendo este producto ahora' -%}
+  {%- when 'fr' -%}{%- assign t_viewers = 'cyclistes regardent ce produit en ce moment' -%}
+  {%- when 'it' -%}{%- assign t_viewers = 'ciclisti stanno guardando questo prodotto' -%}
+  {%- when 'nb' -%}{%- assign t_viewers = 'syklister ser på dette produktet akkurat nå' -%}
+  {%- when 'nl' -%}{%- assign t_viewers = 'wielrenners bekijken dit product nu' -%}
+  {%- when 'pl' -%}{%- assign t_viewers = 'kolarzy ogląda teraz ten produkt' -%}
+  {%- when 'pt-PT' or 'pt' -%}{%- assign t_viewers = 'ciclistas estão a ver este produto agora' -%}
+  {%- when 'sv' -%}{%- assign t_viewers = 'cyklister tittar på den här produkten nu' -%}
+{%- endcase -%}
+
+{%- assign t_save = 'Save' -%}
+{%- case _loc -%}
+  {%- when 'de' -%}{%- assign t_save = 'Du sparst' -%}
+  {%- when 'nl' -%}{%- assign t_save = 'Je bespaart' -%}
+  {%- when 'da' -%}{%- assign t_save = 'Du sparer' -%}
+  {%- when 'es' -%}{%- assign t_save = 'Ahorras' -%}
+  {%- when 'fr' -%}{%- assign t_save = 'Vous économisez' -%}
+  {%- when 'it' -%}{%- assign t_save = 'Risparmi' -%}
+  {%- when 'nb' -%}{%- assign t_save = 'Du sparer' -%}
+  {%- when 'pl' -%}{%- assign t_save = 'Oszczędzasz' -%}
+  {%- when 'pt-PT' or 'pt' -%}{%- assign t_save = 'Poupa' -%}
+  {%- when 'sv' -%}{%- assign t_save = 'Du sparar' -%}
+{%- endcase -%}
+
+{%- assign t_value = 'value' -%}{%- assign t_worth = 'Total value' -%}{%- assign t_youpay = 'you pay' -%}
+{%- case _loc -%}
+  {%- when 'de' -%}{%- assign t_value = 'Wert' -%}{%- assign t_worth = 'Gesamtwert' -%}{%- assign t_youpay = 'du zahlst' -%}
+  {%- when 'nl' -%}{%- assign t_value = 't.w.v.' -%}{%- assign t_worth = 'Totale waarde' -%}{%- assign t_youpay = 'jij betaalt' -%}
+  {%- when 'da' -%}{%- assign t_value = 'værdi' -%}{%- assign t_worth = 'Samlet værdi' -%}{%- assign t_youpay = 'du betaler' -%}
+  {%- when 'es' -%}{%- assign t_value = 'valor' -%}{%- assign t_worth = 'Valor total' -%}{%- assign t_youpay = 'pagas' -%}
+  {%- when 'fr' -%}{%- assign t_value = 'valeur' -%}{%- assign t_worth = 'Valeur totale' -%}{%- assign t_youpay = 'vous payez' -%}
+  {%- when 'it' -%}{%- assign t_value = 'valore' -%}{%- assign t_worth = 'Valore totale' -%}{%- assign t_youpay = 'paghi' -%}
+  {%- when 'nb' -%}{%- assign t_value = 'verdi' -%}{%- assign t_worth = 'Samlet verdi' -%}{%- assign t_youpay = 'du betaler' -%}
+  {%- when 'pl' -%}{%- assign t_value = 'wartość' -%}{%- assign t_worth = 'Łączna wartość' -%}{%- assign t_youpay = 'płacisz' -%}
+  {%- when 'pt-PT' or 'pt' -%}{%- assign t_value = 'valor' -%}{%- assign t_worth = 'Valor total' -%}{%- assign t_youpay = 'pagas' -%}
+  {%- when 'sv' -%}{%- assign t_value = 'värde' -%}{%- assign t_worth = 'Totalt värde' -%}{%- assign t_youpay = 'du betalar' -%}
+{%- endcase -%}
+
+<style>
+  /* ---- Live viewers ticker (nur Mobile) ---- */
+  .vlive{display:flex;align-items:center;gap:.5rem;margin:.25rem 0 1rem;font-size:.82rem;color:#1e1e1e;line-height:1.2;}
+  .vlive-n{font-weight:700;}
+  .vlive-dot{width:8px;height:8px;border-radius:50%;background:#1a7f37;flex:0 0 auto;animation:vlive-pulse 1.8s infinite;}
+  @keyframes vlive-pulse{0%{box-shadow:0 0 0 0 rgba(26,127,55,.5);}70%{box-shadow:0 0 0 7px rgba(26,127,55,0);}100%{box-shadow:0 0 0 0 rgba(26,127,55,0);}}
+  @media(min-width:750px){.vlive{display:none !important;}}
+  /* ---- Bundle selector (info column) ---- */
+  .vbun{margin:1.25rem 0;}
+  .vsel-wrap{display:flex;flex-direction:column;}
+  .vsel-wrap .vcol-swatches{order:1;}
+  .vsel-wrap .vbun{order:2;}
+  .vbun-title,.vcol-label,.vbox-title{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;}
+  .vbun-title{margin:0 0 .6rem;}
+  .vbun-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;align-items:stretch;}
+  .vbun-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;
+    border:1px solid #dadada;border-radius:0;padding:1.5rem .4rem .85rem;text-decoration:none;color:inherit;background:#fff;
+    transition:border-color .15s,box-shadow .15s;height:100%;}
+  .vbun-card:hover{border-color:#9a9a9a;}
+  .vbun-card.is-active{border-color:#111;box-shadow:0 0 0 1px #111;}
+  .vbun-radio{position:absolute;top:.55rem;left:.55rem;width:15px;height:15px;border-radius:50%;border:1px solid #ccc;box-sizing:border-box;}
+  .vbun-card.is-active .vbun-radio{border-color:#111;background:radial-gradient(circle,#111 0 42%,#fff 52% 100%);}
+  .vbun-pop{position:absolute;top:-10px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#111;color:#fff;
+    font-size:.58rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.2rem .5rem;border-radius:0;line-height:1;}
+  .vbun-name{font-weight:600;font-size:.86rem;line-height:1.15;margin:.15rem 0 .25rem;}
+  .vbun-price{font-size:.98rem;font-weight:700;}
+  .vbun-value{font-size:.72rem;color:#9a9a9a;text-decoration:line-through;margin-top:.1rem;}
+  .vbun-savings{display:inline-block;align-self:center;margin-top:.28rem;background:#f01818;color:#fff;font-size:.62rem;font-weight:700;letter-spacing:.03em;padding:.15rem .42rem;border-radius:0;line-height:1;}
+  .vbun-ship{display:inline-flex;align-items:center;gap:.28rem;margin-top:.45rem;font-size:.6rem;text-transform:uppercase;
+    letter-spacing:.04em;color:#1a7f37;font-weight:600;line-height:1;}
+  .vbun-ship svg{width:12px;height:12px;}
+  /* ---- Ausverkauft (Kit-Karte) ---- */
+  /* Kein opacity: das druckt Preis und Label unter jeden brauchbaren Kontrast
+     und bleicht den grauen Chip gleich mit aus. Stattdessen explizite Farben
+     (#6b6b6b auf #fafafa, rund 5:1). */
+  .vbun-card.is-sold{background:#fafafa;border-color:#e6e6e6;cursor:default;}
+  .vbun-card.is-sold:hover{border-color:#e6e6e6;}
+  .vbun-card.is-sold .vbun-name,.vbun-card.is-sold .vbun-price{color:#6b6b6b;}
+  /* Ein Radio-Button auf einer nicht waehlbaren Karte ist eine Luege. Ausnahme:
+     der Kunde steht selbst auf der ausverkauften PDP, dann bleibt er zur
+     Orientierung stehen, aber grau. */
+  .vbun-card.is-sold .vbun-radio{display:none;}
+  .vbun-card.is-sold.is-active{border-color:#111;box-shadow:0 0 0 1px #111;}
+  .vbun-card.is-sold.is-active .vbun-radio{display:block;border-color:#8a8a8a;background:radial-gradient(circle,#8a8a8a 0 42%,#fafafa 52% 100%);}
+  /* Erbt Position und Mobile-Overrides von .vbun-pop, faerbt nur um.
+     Grauton uebernommen von .vhf-td in sections/velluto-helmet-fit.liquid. */
+  .vbun-sold{background:#f0f0f0;color:#8a8a8a;box-shadow:inset 0 0 0 1px #dadada;}
+  /* ---- What's in the box ---- */
+  .vbox{margin:1.1rem 0 .25rem;}
+  .vbox-title{margin:0 0 .55rem;}
+  .vbox-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.4rem;}
+  .vbox-list li{display:flex;align-items:center;gap:.55rem;font-size:.9rem;}
+  .vbox-list li svg{flex:0 0 auto;width:15px;height:15px;color:#111;}
+  .vbox-itm{flex:0 1 auto;}
+  .vbox-val{margin-left:auto;font-size:.78rem;color:#9a9a9a;white-space:nowrap;padding-left:.5rem;}
+  .vbox-total{margin:.65rem 0 0;padding-top:.55rem;border-top:1px solid #f0f0f0;font-size:.86rem;font-weight:600;color:#111;}
+  .vbox-total .vbox-worth{color:#9a9a9a;font-weight:500;}
+  /* ---- Kit comparison (relocated under gallery; mobile-first) ---- */
+  .vkc{grid-column:1 / -1;margin:1.1rem 0 0;}
+  .vkc-head{text-align:center;margin:0 0 .85rem;}
+  .vkc-eyebrow{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:#111;font-weight:700;}
+  .vkc-h{font-size:1.15rem;font-weight:700;margin:.2rem 0 0;text-transform:uppercase;letter-spacing:.02em;}
+  .vkc-wrap{border:1px solid #e6e6e6;border-radius:0;overflow:hidden;background:#fff;}
+  .vkc-table{width:100%;border-collapse:collapse;table-layout:fixed;}
+  .vkc-table th,.vkc-table td{padding:.6rem .35rem;text-align:center;vertical-align:middle;border-bottom:1px solid #f0f0f0;}
+  .vkc-table thead th{background:#fafafa;border-bottom:1px solid #e6e6e6;padding-top:1.95rem;vertical-align:top;}
+  .vkc-rowlabel{text-align:left !important;font-size:.78rem;font-weight:500;color:#333;width:34%;padding-left:.7rem !important;}
+  .vkc-col{position:relative;width:22%;}
+  .vkc-col a,.vkc-col .vkc-nolink{display:flex;flex-direction:column;gap:.1rem;text-decoration:none;color:inherit;}
+  .vkc-kname{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1.1;overflow-wrap:break-word;word-break:break-word;}
+  .vkc-kprice{font-size:.82rem;font-weight:700;color:#111;}
+  .vkc-kvalue{font-size:.68rem;color:#9a9a9a;text-decoration:line-through;}
+  .vkc-savings{display:inline-block;align-self:center;margin-top:.18rem;background:#f01818;color:#fff;font-size:.56rem;font-weight:700;letter-spacing:.02em;padding:.12rem .34rem;border-radius:0;line-height:1;}
+  .vkc-pop{background:#f7f7f7 !important;}
+  .vkc-table thead th.vkc-pop{background:#efefef !important;}
+  .vkc-col.vkc-current .vkc-kname{color:#111;}
+  .vkc-badge.vkc-badge--sold{background:#f0f0f0;color:#8a8a8a;box-shadow:inset 0 0 0 1px #dadada;}
+  .vkc-col.vkc-soldcol .vkc-kname,.vkc-col.vkc-soldcol .vkc-kprice{color:#6b6b6b;}
+  .vkc-badge{position:absolute;top:.5rem;left:0;right:0;margin-inline:auto;width:max-content;max-width:94%;background:#111;color:#fff;font-size:.52rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:.16rem .4rem;border-radius:0;line-height:1.1;white-space:nowrap;}
+  .vkc-yes{color:#111;display:inline-flex;}
+  .vkc-yes svg{width:16px;height:16px;}
+  .vkc-no{color:#cfcfcf;font-weight:600;}
+  .vkc-table tbody tr:last-child td,.vkc-table tbody tr:last-child th{border-bottom:0;}
+  @media screen and (min-width:700px){
+    .vsel-wrap .vbun{order:1;}
+    .vsel-wrap .vcol-swatches{order:2;}
+    .vkc{max-width:60rem;margin:1.75rem auto 0;}
+    .vkc-table th,.vkc-table td{padding:.85rem .6rem;}
+    .vkc-h{font-size:1.4rem;}
+    .vkc-kname{font-size:.82rem;}
+    .vkc-kprice{font-size:.95rem;}
+  .vkc-savings{font-size:.62rem;}
+    .vkc-rowlabel{font-size:.9rem;}
+    .vkc-badge{font-size:.58rem;}
+  }
+  @media screen and (max-width:480px){
+    .vbun-pop{font-size:.5rem;padding:.16rem .3rem;white-space:normal;max-width:92%;text-align:center;line-height:1.05;}
+    .vbun-ship{flex-wrap:wrap;justify-content:center;text-align:center;}
+    .vbun-card{padding:1.4rem .3rem .8rem;}
+    .vbun-name{font-size:.76rem;}
+    .vbun-price{font-size:.9rem;}
+    .vkc-table th,.vkc-table td{padding:.5rem .18rem;}
+    .vkc-rowlabel{width:30%;padding-left:.45rem !important;font-size:.72rem;}
+    .vkc-col{width:23.33%;}
+  .vkc-table thead th{padding-top:1.6rem;}
+    .vkc-kname{font-size:.58rem;letter-spacing:.01em;}
+    .vkc-kprice{font-size:.74rem;}
+    .vkc-kvalue{font-size:.58rem;}
+  .vkc-savings{font-size:.56rem;}
+    .vkc-badge{font-size:.44rem;letter-spacing:.02em;padding:.13rem .26rem;}
+  }
+  /* Before/After-CTA -> VellutoVisione: schwarze Outline, scharfe Ecken (Theme-Default ist weiss = unsichtbar auf hellem BG) */
+  a.button--outline[href*="vellutovisione"]{ color:#111 !important; border-color:#111 !important; background:transparent !important; border-radius:0 !important; }
+  a.button--outline[href*="vellutovisione"]:hover{ color:#fff !important; background:#111 !important; border-color:#111 !important; }
+</style>
+
+<div class="vlive" role="status" aria-live="polite">
+  <span class="vlive-dot" aria-hidden="true"></span>
+  <span><span id="vlive-n-{{ product.id }}" class="vlive-n">12</span> {{ t_viewers }}</span>
+</div>
+<script>
+(function(){
+  var el = document.getElementById('vlive-n-{{ product.id }}');
+  if(!el) return;
+  function rnd(){ return Math.floor(Math.random() * 24) + 4; } /* 4..27 inclusive */
+  el.textContent = rnd();
+  setInterval(function(){ el.textContent = rnd(); }, 5000);
+})();
+</script>
+
+<div class="vsel-wrap">
+{%- assign _giftlens = all_products['vellutopuro-interchangeable-lenses'] -%}
+{%- comment -%} Okt 2026: Gratis-Glas-Box entfernt (Snippet velluto-nl-lens-offer rendert nichts mehr) {%- endcomment -%}
+{%- if _giftlens.available -%}{% render 'velluto-nl-lens-offer' %}{%- endif -%}
+{%- if _kit_live_count > 1 -%}
+<div class="vbun">
+  <p class="vbun-title">{{ t_choose }}</p>
+  <div class="vbun-grid">
+    {%- for _h in kit_handles -%}
+      {%- assign _kp = all_products[_h] -%}
+      {%- if _kp.title == blank -%}{%- continue -%}{%- endif -%}
+      {%- assign _label = _kp.metafields.velluto.kit_label.value | default: _kp.title -%}
+      {%- assign _disp = _kp.title | split: '|' | first | strip -%}
+      {%- assign _is_active = false -%}
+      {%- if _kp.handle == product.handle -%}{%- assign _is_active = true -%}{%- endif -%}
+      {%- comment -%}
+        Ausverkauft: _kp.available ist hier exakt richtig, weil jedes Kit genau
+        EINE Variante hat (inventoryPolicy DENY, tracked). Sollte ein Kit je
+        mehrvariantig werden, ist available zu lax - es genuegt dann eine
+        lieferbare Variante. Dann auf eine Alle-Varianten-Pruefung umstellen.
+        Die Pruefung ist bewusst render-time: beim Restock wird die Karte von
+        selbst wieder klickbar, ohne Deploy.
+      {%- endcomment -%}
+      {%- assign _sold = false -%}
+      {%- unless _kp.available -%}{%- assign _sold = true -%}{%- endunless -%}
+      {%- assign _is_pop = false -%}
+      {%- if _label contains 'Performance' and _sold == false -%}{%- assign _is_pop = true -%}{%- endif -%}
+      {%- comment -%}
+        span statt a: ein Link auf eine tote PDP bleibt sonst tab-fokussierbar
+        und per Enter erreichbar, und Crawler folgen ihm weiter.
+      {%- endcomment -%}
+      {%- if _sold -%}
+      <span class="vbun-card is-sold{% if _is_active %} is-active{% endif %}" aria-disabled="true"{% if _is_active %} aria-current="true"{% endif %}>
+      {%- else -%}
+      <a href="{{ _kp.url }}" class="vbun-card{% if _is_active %} is-active{% endif %}"{% if _is_active %} aria-current="true"{% endif %}>
+      {%- endif -%}
+        {%- if _sold -%}<span class="vbun-pop vbun-sold">{{ t_sold }}</span>
+        {%- elsif _is_pop -%}<span class="vbun-pop">{{ t_pop }}</span>{%- endif -%}
+        <span class="vbun-radio" aria-hidden="true"></span>
+        <span class="vbun-name">{{ _disp }}</span>
+        <span class="vbun-price">{{ _kp.price | money_without_trailing_zeros }}</span>
+        {%- unless _sold -%}
+        {%- assign _val = 0 -%}{%- assign _ivl = _kp.metafields.velluto.included_values.value | default: '' | split: nl -%}{%- for _iv in _ivl -%}{%- assign _val = _val | plus: _iv -%}{%- endfor -%}
+        {%- if _val > 0 -%}<span class="vbun-value">{{ _val | money_without_trailing_zeros }}</span>{%- if _val > _kp.price -%}{%- assign _save = _val | minus: _kp.price -%}<span class="vbun-savings">{{ t_save }} {{ _save | money_without_trailing_zeros }}</span>{%- endif -%}{%- endif -%}
+        {%- unless _label contains 'Starter' -%}
+        <span class="vbun-ship">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          {{ t_ship }}
+        </span>
+        {%- endunless -%}
+        {%- endunless -%}
+      {%- if _sold -%}</span>{%- else -%}</a>{%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
+{%- endif -%}
+
+{%- if color_handles.size > 1 -%}
+  {%- assign color_name = product.metafields.velluto.color_label.value | default: product.title | split: '| ' | last | strip -%}
+  <div class="vcol-swatches">
+    <p class="vcol-label">{{ t_color }}: <strong>{{ color_name }}</strong></p>
+    <div class="vcol-list">
+      {%- for _h in color_handles -%}
+        {%- assign _cp = all_products[_h] -%}
+        {%- unless _cp -%}{%- continue -%}{%- endunless -%}
+        {%- assign _active = '' -%}
+        {%- if _cp.handle == product.handle -%}{%- assign _active = ' vcol-active' -%}{%- endif -%}
+        {%- assign _c = _cp.metafields.velluto.color_label.value | downcase | strip -%}
+        {%- case _c -%}
+          {%- when 'viola' -%}{%- assign _img = 'https://cdn.shopify.com/s/files/1/0621/5607/9275/files/VellutoPurple_45.webp?v=1776792280' -%}
+          {%- when 'arancia' -%}{%- assign _img = 'https://cdn.shopify.com/s/files/1/0621/5607/9275/files/VellutoOrange_45.webp?v=1776792409' -%}
+          {%- when 'espresso' -%}{%- assign _img = 'https://cdn.shopify.com/s/files/1/0621/5607/9275/files/VellutoBrown_45.webp?v=1776792355' -%}
+          {%- else -%}{%- assign _img = 'https://cdn.shopify.com/s/files/1/0621/5607/9275/files/VellutoBlack_45.webp?v=1776792135' -%}
+        {%- endcase -%}
+        <a href="{{ _cp.url }}" class="vcol-swatch{{ _active }}" title="{{ _cp.metafields.velluto.color_label.value | default: _cp.title }}">
+          <img src="{{ _img }}" alt="{{ _cp.metafields.velluto.color_label.value | default: _cp.title }}" loading="lazy" width="52" height="52">
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
+
+</div>
+
+{%- assign _items = product.metafields.velluto.included_items.value | default: '' | strip -%}
+{%- if _items != '' -%}
+  {%- assign _item_lines = _items | split: nl -%}
+  {%- assign _vals = product.metafields.velluto.included_values.value | default: '' | strip -%}
+  {%- assign _val_lines = _vals | split: nl -%}
+  {%- assign _vtotal = 0 -%}
+  <div class="vbox">
+    <p class="vbox-title">{{ t_box }}</p>
+    <ul class="vbox-list">
+      {%- for _it in _item_lines -%}
+        {%- assign _t = _it | strip -%}
+        {%- if _t != '' -%}
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span class="vbox-itm">{{ _t }}</span>{%- assign _vv = _val_lines[forloop.index0] | strip -%}{%- if _vv != blank and _vv != '0' -%}{%- assign _vtotal = _vtotal | plus: _vv -%}<span class="vbox-val">{{ t_value }} {{ _vv | times: 1 | money_without_trailing_zeros }}</span>{%- endif -%}</li>
+        {%- endif -%}
+      {%- endfor -%}
+      {%- comment -%} PDP-Audit Okt 2026: Die Zeile "Gratis VellutoPuro-Glas" (frueher NL/DK/SE/BE, Auto-Add) ist entfernt. Das Glas wird jetzt in allen Maerkten selbst in den Warenkorb gelegt + Code Gravel100, gehoert also nicht mehr zum Lieferumfang. {%- endcomment -%}
+    </ul>
+    {%- if _vtotal > 0 and _vtotal > product.price -%}
+      <p class="vbox-total"><span class="vbox-worth">{{ t_worth }} {{ _vtotal | money_without_trailing_zeros }}</span> · {{ t_youpay }} <strong>{{ product.price | money_without_trailing_zeros }}</strong></p>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{%- comment -%} ---- Kit comparison table (relocated directly under the product gallery) ---- {%- endcomment -%}
+{%- if _kit_live_count > 1 -%}
+  {%- assign sep = '~~' -%}
+  {%- assign union = sep -%}
+  {%- for _h in kit_handles -%}
+    {%- assign _kp = all_products[_h] -%}
+    {%- if _kp.title == blank -%}{%- continue -%}{%- endif -%}
+    {%- assign _ks = _kp.metafields.velluto.included_items.value | split: nl -%}
+    {%- for _it in _ks -%}
+      {%- assign _t = _it | strip -%}
+      {%- if _t != '' -%}
+        {%- capture _probe -%}{{ _t }}{{ sep }}{%- endcapture -%}
+        {%- unless union contains _probe -%}{%- assign union = union | append: _t | append: sep -%}{%- endunless -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+  {%- assign union_items = union | split: sep -%}
+
+  <div id="vkc-{{ product.id }}" class="vkc" hidden>
+    <div class="vkc-head">
+      <span class="vkc-eyebrow">{{ t_compare }}</span>
+      <p class="vkc-h">{{ t_find }}</p>
+    </div>
+    <div class="vkc-wrap">
+      <table class="vkc-table">
+        <thead>
+          <tr>
+            <th class="vkc-rowlabel"></th>
+            {%- for _h in kit_handles -%}
+              {%- assign _kp = all_products[_h] -%}
+              {%- if _kp.title == blank -%}{%- continue -%}{%- endif -%}
+              {%- assign _label = _kp.metafields.velluto.kit_label.value | default: _kp.title -%}
+              {%- assign _short = _label | remove: ' Kit' | strip -%}
+              {%- assign _sold = false -%}{%- unless _kp.available -%}{%- assign _sold = true -%}{%- endunless -%}
+              {%- assign _pop = false -%}{%- if _label contains 'Performance' and _sold == false -%}{%- assign _pop = true -%}{%- endif -%}
+              {%- assign _cur = false -%}{%- if _kp.handle == product.handle -%}{%- assign _cur = true -%}{%- endif -%}
+              <th class="vkc-col{% if _pop %} vkc-pop{% endif %}{% if _cur %} vkc-current{% endif %}{% if _sold %} vkc-soldcol{% endif %}">
+                {%- if _sold -%}<span class="vkc-badge vkc-badge--sold">{{ t_sold }}</span>
+                {%- elsif _pop -%}<span class="vkc-badge">{{ t_pop }}</span>{%- endif -%}
+                {%- if _sold -%}
+                  <span class="vkc-nolink"><span class="vkc-kname">{{ _short }}</span><span class="vkc-kprice">{{ _kp.price | money_without_trailing_zeros }}</span></span>
+                {%- else -%}
+                  {%- assign _val = 0 -%}{%- assign _ivl = _kp.metafields.velluto.included_values.value | default: '' | split: nl -%}{%- for _iv in _ivl -%}{%- assign _val = _val | plus: _iv -%}{%- endfor -%}
+                  <a href="{{ _kp.url }}"><span class="vkc-kname">{{ _short }}</span><span class="vkc-kprice">{{ _kp.price | money_without_trailing_zeros }}</span>{%- if _val > 0 -%}<span class="vkc-kvalue">{{ _val | money_without_trailing_zeros }}</span>{%- if _val > _kp.price -%}{%- assign _save = _val | minus: _kp.price -%}<span class="vkc-savings">−{{ _save | money_without_trailing_zeros }}</span>{%- endif -%}{%- endif -%}</a>
+                {%- endif -%}
+              </th>
+            {%- endfor -%}
+          </tr>
+        </thead>
+        <tbody>
+          {%- for _row in union_items -%}
+            {%- assign _ri = _row | strip -%}
+            {%- if _ri == '' -%}{%- continue -%}{%- endif -%}
+            <tr>
+              <th class="vkc-rowlabel" scope="row">{{ _ri }}</th>
+              {%- for _h in kit_handles -%}
+                {%- assign _kp = all_products[_h] -%}
+                {%- if _kp.title == blank -%}{%- continue -%}{%- endif -%}
+                {%- assign _label = _kp.metafields.velluto.kit_label.value | default: _kp.title -%}
+                {%- assign _sold = false -%}{%- unless _kp.available -%}{%- assign _sold = true -%}{%- endunless -%}
+                {%- assign _pop = false -%}{%- if _label contains 'Performance' and _sold == false -%}{%- assign _pop = true -%}{%- endif -%}
+                {%- assign _klook = sep | append: _kp.metafields.velluto.included_items.value | replace: nl, sep | append: sep -%}
+                {%- capture _rprobe -%}{{ sep }}{{ _ri }}{{ sep }}{%- endcapture -%}
+                <td class="{% if _pop %}vkc-pop{% endif %}">
+                  {%- if _klook contains _rprobe -%}
+                    <span class="vkc-yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>
+                  {%- else -%}<span class="vkc-no">–</span>{%- endif -%}
+                </td>
+              {%- endfor -%}
+            </tr>
+          {%- endfor -%}
+          <tr>
+            <th class="vkc-rowlabel" scope="row">{{ t_ship }}</th>
+            {%- for _h in kit_handles -%}
+              {%- assign _kp = all_products[_h] -%}
+              {%- if _kp.title == blank -%}{%- continue -%}{%- endif -%}
+              {%- assign _label = _kp.metafields.velluto.kit_label.value | default: _kp.title -%}
+              {%- assign _sold = false -%}{%- unless _kp.available -%}{%- assign _sold = true -%}{%- endunless -%}
+              {%- assign _pop = false -%}{%- if _label contains 'Performance' and _sold == false -%}{%- assign _pop = true -%}{%- endif -%}
+              <td class="{% if _pop %}vkc-pop{% endif %}">
+                {%- if _label contains 'Starter' -%}<span class="vkc-no">–</span>
+                {%- else -%}<span class="vkc-yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span>{%- endif -%}
+              </td>
+            {%- endfor -%}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+  (function(){
+    var el=document.getElementById('vkc-{{ product.id }}');
+    if(!el)return;
+    var prod=el.closest('.product');
+    if(!prod){el.hidden=false;return;}
+    var anchor=el.closest('product-rerender')||prod;
+    /* Place as a standalone full-width block right after the whole product block,
+       i.e. below the product info (incl. the 30-day test-ride) on mobile AND desktop. */
+    if(anchor && anchor.nextElementSibling!==el){ anchor.insertAdjacentElement('afterend',el); }
+    el.hidden=false;
+  })();
+  </script>
+{%- endif -%}
+

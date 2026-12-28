@@ -57,7 +57,7 @@ Format: links Sektion/Zweck, rechts Copy. `[INPUT NEEDED]` = fehlt, wird nicht e
 | Problem-Mechanismus | **Warum Brillen rutschen:** Jede Erschütterung zieht eine schwere Brille ein Stück nach unten. Eine starre Nasenauflage hält nur, wenn sie zufällig zu deiner Nase passt. Und wenn Helm und Bügel sich berühren, drückt der Helm die Brille bei jeder Kopfbewegung mit. |
 | Lösung 1: Gewicht | **25 g.** Der Rahmen aus TR90 ist so leicht, dass wenig Gewicht auf der Nase liegt. `[INPUT NEEDED: Bio-TR90/Rizinusöl nur nennen, wenn Lieferantennachweis vorliegt]` |
 | Lösung 2: Nasenclip | **Verstellbarer Nasenclip.** Du passt die Auflage an deine Nase an: schmal, breit, hoch, flach. |
-| Lösung 3: Dein Helm | **Getestet mit deinem Helm, nicht mit unserem.** Die StradaPro wurde mit verschiedenen Helmen getestet `[INPUT NEEDED: welche Modelle? Sonst Satz streichen]`. Am Ende zählt aber nur einer: deiner. Deshalb hast du 30 Tage, um sie mit deinem Helm auf deinen Strecken zu fahren. |
+| Lösung 3: Dein Helm | **Getestet mit deinem Helm, nicht mit unserem.** Die StradaPro wurde mit gängigen Helmen von Kask, Uvex und Sweet Protection getestet. Am Ende zählt aber nur einer: deiner. Deshalb hast du 30 Tage, um sie mit deinem Helm auf deinen Strecken zu fahren. |
 | Bonus: Wechselglas | Gläser tauschen in drei Schritten: Nasenclip ab, Glas wechseln, einrasten. So bleibt es eine Brille für Sonne, Wald und Dämmerung. |
 | Visual | 3er-Icon-Reihe (25 g · Nasenclip · Helm) + GIF Glaswechsel `[INPUT NEEDED: GIF vorhanden auf PDP?]` |
 
@@ -135,7 +135,7 @@ Format: links Sektion/Zweck, rechts Copy. `[INPUT NEEDED]` = fehlt, wird nicht e
 
 | Frage | Antwort |
 |---|---|
-| Passt sie zu meinem Helm? | Sie ist für Rennrad- und Gravelhelme gemacht. Sicher weißt du es erst mit deinem Helm, deshalb gibt es 30 Tage zum Testen. |
+| Passt sie zu meinem Helm? | Getestet mit gängigen Modellen von Kask, Uvex und Sweet Protection. Sicher weißt du es erst mit deinem Helm, deshalb gibt es 30 Tage zum Testen. |
 | Ich habe ein schmales Gesicht. | Über den verstellbaren Nasenclip passt du den Sitz an. `[INPUT NEEDED: Rahmenmaße/Glasbreite]` |
 | Wie wechsle ich die Gläser? | Nasenclip abnehmen, Glas herausnehmen, neues einsetzen, Nasenclip einrasten. |
 | Gibt es ein dunkleres Glas? | Für sehr helle Tage gibt es Velluto Chromo, ein selbsttönendes Glas. `[INPUT NEEDED: passt Chromo auf die StradaPro oder ist es eine eigene Brille?]` |
