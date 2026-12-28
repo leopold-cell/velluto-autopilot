@@ -26,3 +26,7 @@ Originale in `alt_backup/`.
   - Lookbook-Titel „Ride fast, live slow.“ (Setting `look_title`)
   - Tönungs-Demo vollflächig, Stufen-Badge im Bild
   - KI-Hinweis unter den FAQ (Setting `ai_note`, 10 Sprachen per translationsRegister)
+
+## Update 3 (28.12.2026)
+- Studio-Bilder (Hover + Galerie, je 2 Dateien pro Farbe) neu: vier verschiedene Models, unterschiedliche Trikots ohne Fremdlogos. Alte in `alt_backup/studio/`.
+- „Kennst du das?“: neues Tunnel-Selfie `velluto-chromo-tunnel.jpg` (neue Datei). Theme v44 (Entwurf, 211333513557) setzt `sit_image` darauf (`theme_v43/page.chromo.v44.json`). Sofa-Bild bleibt in der Galerie.
