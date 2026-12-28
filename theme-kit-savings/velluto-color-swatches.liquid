@@ -47,19 +47,6 @@
   {%- when 'sv' -%}{%- assign t_choose = 'Välj ditt kit' -%}{%- assign t_pop = 'Populärast' -%}{%- assign t_ship = 'Fri frakt' -%}{%- assign t_color = 'Färg' -%}{%- assign t_box = 'Innehåll i lådan' -%}{%- assign t_compare = 'Jämför' -%}{%- assign t_find = 'Hitta ditt perfekta kit' -%}{%- assign t_freelens = 'VellutoPuro™ klarglas' -%}{%- assign t_sold = 'Slutsåld' -%}
 {%- endcase -%}
 
-{%- assign t_viewers = 'cyclists are currently viewing this product' -%}
-{%- case _loc -%}
-  {%- when 'de' -%}{%- assign t_viewers = 'Radfahrer sehen sich dieses Produkt gerade an' -%}
-  {%- when 'da' -%}{%- assign t_viewers = 'cyklister ser på dette produkt lige nu' -%}
-  {%- when 'es' -%}{%- assign t_viewers = 'ciclistas están viendo este producto ahora' -%}
-  {%- when 'fr' -%}{%- assign t_viewers = 'cyclistes regardent ce produit en ce moment' -%}
-  {%- when 'it' -%}{%- assign t_viewers = 'ciclisti stanno guardando questo prodotto' -%}
-  {%- when 'nb' -%}{%- assign t_viewers = 'syklister ser på dette produktet akkurat nå' -%}
-  {%- when 'nl' -%}{%- assign t_viewers = 'wielrenners bekijken dit product nu' -%}
-  {%- when 'pl' -%}{%- assign t_viewers = 'kolarzy ogląda teraz ten produkt' -%}
-  {%- when 'pt-PT' or 'pt' -%}{%- assign t_viewers = 'ciclistas estão a ver este produto agora' -%}
-  {%- when 'sv' -%}{%- assign t_viewers = 'cyklister tittar på den här produkten nu' -%}
-{%- endcase -%}
 
 {%- assign t_save = 'Save' -%}
 {%- case _loc -%}
@@ -90,12 +77,6 @@
 {%- endcase -%}
 
 <style>
-  /* ---- Live viewers ticker (nur Mobile) ---- */
-  .vlive{display:flex;align-items:center;gap:.5rem;margin:.25rem 0 1rem;font-size:.82rem;color:#1e1e1e;line-height:1.2;}
-  .vlive-n{font-weight:700;}
-  .vlive-dot{width:8px;height:8px;border-radius:50%;background:#1a7f37;flex:0 0 auto;animation:vlive-pulse 1.8s infinite;}
-  @keyframes vlive-pulse{0%{box-shadow:0 0 0 0 rgba(26,127,55,.5);}70%{box-shadow:0 0 0 7px rgba(26,127,55,0);}100%{box-shadow:0 0 0 0 rgba(26,127,55,0);}}
-  @media(min-width:750px){.vlive{display:none !important;}}
   /* ---- Bundle selector (info column) ---- */
   .vbun{margin:1.25rem 0;}
   .vsel-wrap{display:flex;flex-direction:column;}
@@ -205,19 +186,7 @@
   a.button--outline[href*="vellutovisione"]:hover{ color:#fff !important; background:#111 !important; border-color:#111 !important; }
 </style>
 
-<div class="vlive" role="status" aria-live="polite">
-  <span class="vlive-dot" aria-hidden="true"></span>
-  <span><span id="vlive-n-{{ product.id }}" class="vlive-n">12</span> {{ t_viewers }}</span>
-</div>
-<script>
-(function(){
-  var el = document.getElementById('vlive-n-{{ product.id }}');
-  if(!el) return;
-  function rnd(){ return Math.floor(Math.random() * 24) + 4; } /* 4..27 inclusive */
-  el.textContent = rnd();
-  setInterval(function(){ el.textContent = rnd(); }, 5000);
-})();
-</script>
+{%- comment -%} 28.12.2026: Zufalls-Besucherzaehler ("X Radfahrer sehen sich das gerade an") entfernt, keine echten Daten. {%- endcomment -%}
 
 <div class="vsel-wrap">
 {%- assign _giftlens = all_products['vellutopuro-interchangeable-lenses'] -%}
