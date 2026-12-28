@@ -11,3 +11,8 @@ Danach auf dieselbe Brillengröße und Position wie Viola zugeschnitten, 1800×2
 | Arancia | 9965237764437 | 57253061099861 | Velluto_Starter_Kit_Arancia_v2.jpg |
 
 Status: Vorschau, noch nicht im Shop. Austausch erst nach OK.
+
+## v2b (Feedback: Logo nicht originalgetreu, alle Heros identisch)
+- Hintergrund und Lichtverlauf pixelgenau vom Viola-Hero übernommen (`unify.py`, glattes Hintergrundfeld wird übertragen).
+- KI-Logo entfernt, echtes Logo als Maske aus dem Viola-Foto ausgeschnitten und an derselben Position eingesetzt (dunkle Druckfarbe).
+- Brillengröße und Position wie bei Viola (`fit.py`). Keine weiteren Credits verbraucht.
