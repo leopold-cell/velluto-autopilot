@@ -10,7 +10,7 @@ Danach auf dieselbe Brillengröße und Position wie Viola zugeschnitten, 1800×2
 | Espresso | 9965237469525 | 57253061165397 | Velluto_Starter_Kit_Espresso_v2.jpg |
 | Arancia | 9965237764437 | 57253061099861 | Velluto_Starter_Kit_Arancia_v2.jpg |
 
-Status: Vorschau, noch nicht im Shop. Austausch erst nach OK.
+Status: 28.12.2026 live getauscht per fileUpdate (gleiche MediaImage-IDs, Alt-Text gesetzt). Alte Bilder in `alt_backup/`.
 
 ## v2b (Feedback: Logo nicht originalgetreu, alle Heros identisch)
 - Hintergrund und Lichtverlauf pixelgenau vom Viola-Hero übernommen (`unify.py`, glattes Hintergrundfeld wird übertragen).
