@@ -18,3 +18,11 @@ Erstes Studiobild (chromo_nero_fuomo.png) und `velluto-chromo-tint-pov.jpg` (Tö
 | handlebar-garda | Brille auf Cafétisch mit Espresso und Kuchen |
 
 Originale in `alt_backup/`.
+
+## Update 2 (28.12.2026)
+- Drei Bilder neu, deren Gesichter den Vorlagen zu ähnlich waren (life-nero-fumo-w, life-bianco-lago-w, life-bianco-viola-w). Neu generiert ohne Personen-Referenz, nur mit Produktbild.
+- Tönungs-Demo (`velluto-chromo-tint-pov.jpg`) neu im UGC-Stil: iPhone-Blick vom Lenker auf eine Landstraße.
+- Theme v43 (Entwurf, gid://shopify/OnlineStoreTheme/211330138453), Dateien in `theme_v43/`:
+  - Lookbook-Titel „Ride fast, live slow.“ (Setting `look_title`)
+  - Tönungs-Demo vollflächig, Stufen-Badge im Bild
+  - KI-Hinweis unter den FAQ (Setting `ai_note`, 10 Sprachen per translationsRegister)
