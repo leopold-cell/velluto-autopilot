@@ -1,0 +1,169 @@
+{%- comment -%}
+  Velluto Startseiten-Hero (Dez 2026, v45-Entwurf).
+  Mobil: Vollbild-Porträt mit Text unten links, weißer Button, Testzeile, roter "Getestet von"-Streifen.
+  Desktop: drei Spalten (Textfeld, Porträt 1, Porträt 2), darunter derselbe rote Streifen.
+  Zahlen nur belegt: 700+ Kunden (von Leo bestätigt, Okt 2026), 4,7/5 aus 115 Bewertungen (Review-Metafeld StradaPro),
+  30 Tage Testphase (Shop-Angebot). Presse nur echte Tests: bergauf.cc (April 2026), Cycle Your Way (YouTube).
+{%- endcomment -%}
+{%- liquid
+  assign sid = '#shopify-section-' | append: section.id
+  assign img_m = section.settings.image_mobile | default: section.settings.image_1
+-%}
+<style>
+  {%- if section.settings.hide_trust_bar -%}.vtb{display:none}{%- endif -%}
+  {{ sid }} .vhp{position:relative;background:#111;color:#fff}
+  {{ sid }} .vhp__grid{position:relative}
+  {{ sid }} .vhp__media{position:relative;overflow:hidden;line-height:0}
+  {{ sid }} .vhp__media img{width:100%;height:100%;object-fit:cover;display:block}
+  {{ sid }} .vhp__media--m{height:calc(100svh - var(--announcement-bar-height,40px) - var(--header-height,64px) - 66px);min-height:480px;max-height:760px}
+  {{ sid }} .vhp__media--m img{object-position:{{ section.settings.mobile_focus }}}
+  {{ sid }} .vhp__media--m::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72) 0%,rgba(0,0,0,.38) 34%,rgba(0,0,0,0) 62%)}
+  {{ sid }} .vhp__media--d{display:none}
+  {{ sid }} .vhp__content{position:absolute;left:20px;right:20px;bottom:22px;z-index:1}
+  {{ sid }} .vhp__rating{display:none}
+  {{ sid }} .vhp__stars{color:#f01818;letter-spacing:1px}
+  {{ sid }} .vhp__kicker{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.01em;text-transform:none}
+  {{ sid }} .vhp__h{margin:0 0 20px;font-family:var(--heading-font-family);font-weight:700;font-size:clamp(32px,9vw,40px);line-height:1.08;letter-spacing:-.015em;color:inherit;text-transform:none}
+  {{ sid }} .vhp__btn{display:inline-block;background:#fff;color:#111;padding:15px 30px;font-size:15px;font-weight:600;letter-spacing:.01em;text-transform:none;text-decoration:none;border:1px solid #fff;transition:background .2s,color .2s}
+  {{ sid }} .vhp__btn:hover{background:transparent;color:#fff}
+  {{ sid }} .vhp__btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+  {{ sid }} .vhp__trust{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 0;padding:0;list-style:none;font-size:12px;letter-spacing:.01em}
+  {{ sid }} .vhp__trust li{display:flex;align-items:center;gap:6px}
+  {{ sid }} .vhp__trust svg{width:15px;height:15px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  {{ sid }} .vhp__trust li+li{display:none}
+  {{ sid }} .vhp__ai{position:absolute;right:10px;top:10px;z-index:1;font-size:10px;letter-spacing:.04em;color:rgba(255,255,255,.75)}
+  {{ sid }} .vhp__band{background:{{ section.settings.band_bg }};color:#fff;text-align:center;padding:12px 16px 14px}
+  {{ sid }} .vhp__band-l{display:block;margin:0 0 4px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+  {{ sid }} .vhp__band-i{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 26px;margin:0;padding:0;list-style:none}
+  {{ sid }} .vhp__band-i a,{{ sid }} .vhp__band-i span{color:#fff;text-decoration:none;font-size:15px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+  {{ sid }} .vhp__band-i a:hover{opacity:.8}
+  {{ sid }} .vhp__band-i a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+  @media (min-width:750px){
+    {{ sid }} .vhp{background:#fff;color:#111}
+    {{ sid }} .vhp__grid{display:grid;grid-template-columns:1fr 1fr;height:clamp(520px,58vw,700px)}
+    {{ sid }} .vhp__media--m{display:none}
+    {{ sid }} .vhp__media--d{display:block;height:100%}
+    {{ sid }} .vhp__media--d img{object-position:50% 30%}
+    {{ sid }} .vhp__media--d2{display:none}
+    {{ sid }} .vhp__content{position:static;display:flex;flex-direction:column;justify-content:center;padding:48px clamp(32px,4vw,72px)}
+    {{ sid }} .vhp__rating{display:flex;align-items:center;gap:10px;margin:0 0 22px;font-size:14px;color:#444}
+    {{ sid }} .vhp__stars{font-size:16px}
+    {{ sid }} .vhp__kicker{font-size:14px;color:#111;margin-bottom:12px}
+    {{ sid }} .vhp__h{font-size:clamp(38px,4.6vw,56px);margin-bottom:28px;color:#111}
+    {{ sid }} .vhp__btn{align-self:flex-start;background:#111;color:#fff;border-color:#111;padding:17px 36px;font-size:16px}
+    {{ sid }} .vhp__btn:hover{background:#fff;color:#111}
+    {{ sid }} .vhp__btn:focus-visible{outline-color:#111}
+    {{ sid }} .vhp__trust{margin-top:22px;font-size:13px;color:#444;gap:8px 22px}
+    {{ sid }} .vhp__trust li+li{display:flex}
+    {{ sid }} .vhp__ai{color:rgba(255,255,255,.85)}
+    {{ sid }} .vhp__band{padding:18px 24px}
+    {{ sid }} .vhp__band-in{display:flex;justify-content:center;align-items:center;gap:28px}
+    {{ sid }} .vhp__band-l{margin:0;font-size:11px}
+    {{ sid }} .vhp__band-i{gap:8px 40px}
+    {{ sid }} .vhp__band-i a,{{ sid }} .vhp__band-i span{font-size:17px}
+  }
+  @media (min-width:1100px){
+    {{ sid }} .vhp__grid{grid-template-columns:1.2fr 1fr 1fr;height:clamp(560px,41.7vw,760px)}
+    {{ sid }} .vhp__h{font-size:clamp(44px,3.7vw,60px)}
+    {{ sid }} .vhp__media--d2{display:block}
+  }
+</style>
+
+<div class="vhp">
+  <div class="vhp__grid">
+    {%- if img_m != blank -%}
+      <div class="vhp__media vhp__media--m">
+        {{- img_m | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '600,800,1000,1200,1400', sizes: '100vw', alt: section.settings.image_alt -}}
+        {%- if section.settings.ai_note != blank -%}<span class="vhp__ai">{{ section.settings.ai_note }}</span>{%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="vhp__content">
+      {%- if section.settings.rating_text != blank -%}
+        <p class="vhp__rating"><span class="vhp__stars" aria-hidden="true">★★★★★</span><span>{{ section.settings.rating_text }}</span></p>
+      {%- endif -%}
+      {%- if section.settings.kicker != blank -%}<p class="vhp__kicker">{{ section.settings.kicker }}</p>{%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <{{ section.settings.heading_tag }} class="vhp__h">{{ section.settings.heading | escape }}{%- if section.settings.heading_2 != blank -%}<br>{{ section.settings.heading_2 | escape }}{%- endif -%}</{{ section.settings.heading_tag }}>
+      {%- endif -%}
+      {%- if section.settings.button_text != blank -%}
+        <a class="vhp__btn" href="{{ section.settings.button_url | default: routes.collections_url }}">{{ section.settings.button_text }}</a>
+      {%- endif -%}
+      <ul class="vhp__trust">
+        {%- if section.settings.trust_1 != blank -%}<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6z"/></svg>{{ section.settings.trust_1 }}</li>{%- endif -%}
+        {%- if section.settings.trust_2 != blank -%}<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.5"/><circle cx="17" cy="17.5" r="1.5"/></svg>{{ section.settings.trust_2 }}</li>{%- endif -%}
+        {%- if section.settings.trust_3 != blank -%}<li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>{{ section.settings.trust_3 }}</li>{%- endif -%}
+      </ul>
+    </div>
+
+    {%- if section.settings.image_1 != blank -%}
+      <div class="vhp__media vhp__media--d">
+        {{- section.settings.image_1 | image_url: width: 1400 | image_tag: loading: 'eager', widths: '600,800,1000,1200,1400', sizes: '(min-width: 1100px) 34vw, 50vw', alt: section.settings.image_alt -}}
+        {%- if section.settings.ai_note != blank -%}<span class="vhp__ai">{{ section.settings.ai_note }}</span>{%- endif -%}
+      </div>
+    {%- endif -%}
+    {%- if section.settings.image_2 != blank -%}
+      <div class="vhp__media vhp__media--d vhp__media--d2">
+        {{- section.settings.image_2 | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '600,800,1000,1200', sizes: '34vw', alt: section.settings.image_2_alt -}}
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.band_label != blank or section.settings.band_1 != blank -%}
+    <div class="vhp__band">
+      <div class="vhp__band-in">
+        {%- if section.settings.band_label != blank -%}<span class="vhp__band-l">{{ section.settings.band_label }}</span>{%- endif -%}
+        <ul class="vhp__band-i">
+          {%- for i in (1..3) -%}
+            {%- assign tk = 'band_' | append: i -%}{%- assign uk = 'band_url_' | append: i -%}
+            {%- if section.settings[tk] != blank -%}
+              <li>
+                {%- if section.settings[uk] != blank -%}<a href="{{ section.settings[uk] }}" target="_blank" rel="noopener">{{ section.settings[tk] }}</a>{%- else -%}<span>{{ section.settings[tk] }}</span>{%- endif -%}
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Velluto Hero (Proof)",
+  "tag": "section",
+  "class": "section-velluto-hero-proof",
+  "settings": [
+    { "type": "header", "content": "Bilder" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Bild Mobil (hoch)", "info": "Leer = Bild 1" },
+    { "type": "text", "id": "mobile_focus", "label": "Bildausschnitt Mobil (object-position)", "default": "50% 25%" },
+    { "type": "image_picker", "id": "image_1", "label": "Bild 1 (Desktop, Mitte)" },
+    { "type": "text", "id": "image_alt", "label": "Alt-Text Bild 1 / Mobil" },
+    { "type": "image_picker", "id": "image_2", "label": "Bild 2 (Desktop, rechts, ab 1100 px)" },
+    { "type": "text", "id": "image_2_alt", "label": "Alt-Text Bild 2" },
+    { "type": "text", "id": "ai_note", "label": "Hinweis auf dem Bild (z. B. KI-generiert)", "info": "Leer = kein Hinweis" },
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "rating_text", "label": "Bewertung (nur Desktop, Mobil steht sie in der Ankündigungsleiste)", "default": "4.7/5 from 115 reviews" },
+    { "type": "text", "id": "kicker", "label": "Kleine Zeile", "default": "You deserve to see clearly" },
+    { "type": "text", "id": "heading", "label": "Überschrift Zeile 1", "default": "700+ riders" },
+    { "type": "text", "id": "heading_2", "label": "Überschrift Zeile 2", "default": "can’t be wrong" },
+    { "type": "select", "id": "heading_tag", "label": "Überschrift-Tag", "options": [ { "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" } ], "default": "h1" },
+    { "type": "text", "id": "button_text", "label": "Button-Text", "default": "Start seeing clearly" },
+    { "type": "url", "id": "button_url", "label": "Button-Link" },
+    { "type": "text", "id": "trust_1", "label": "Vertrauenszeile 1 (auch mobil)", "default": "30-day risk-free trial" },
+    { "type": "text", "id": "trust_2", "label": "Vertrauenszeile 2 (nur Desktop)", "default": "Free shipping from €89" },
+    { "type": "text", "id": "trust_3", "label": "Vertrauenszeile 3 (nur Desktop)", "default": "UV400 protection" },
+    { "type": "checkbox", "id": "hide_trust_bar", "label": "Trust-Leiste unter dem Menü auf dieser Seite ausblenden", "default": true },
+    { "type": "header", "content": "Roter Streifen" },
+    { "type": "color", "id": "band_bg", "label": "Farbe", "default": "#f01818" },
+    { "type": "text", "id": "band_label", "label": "Kleine Überschrift", "default": "Tested by" },
+    { "type": "text", "id": "band_1", "label": "Name 1", "default": "bergauf.cc" },
+    { "type": "url", "id": "band_url_1", "label": "Link 1" },
+    { "type": "text", "id": "band_2", "label": "Name 2", "default": "Cycle Your Way" },
+    { "type": "url", "id": "band_url_2", "label": "Link 2" },
+    { "type": "text", "id": "band_3", "label": "Name 3" },
+    { "type": "url", "id": "band_url_3", "label": "Link 3" }
+  ],
+  "presets": [{ "name": "Velluto Hero (Proof)" }]
+}
+{% endschema %}
