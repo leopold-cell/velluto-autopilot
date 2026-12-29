@@ -9,3 +9,7 @@ Theme „Velluto v46 Hero UGC (Entwurf)“, gid://shopify/OnlineStoreTheme/21140
 - Übersetzungen in 10 Sprachen per translationsRegister.
 - Deaktivierte Timeline-Sektion entfernt (25-Sektionen-Limit), in v44 noch vorhanden.
 - Offen: Rückgaberichtlinie (14 Tage) passt nicht zu „30 Tage risikofrei testen“.
+
+## v47 (Entwurf, gid://shopify/OnlineStoreTheme/211423986005), 29.12.2026
+- Winter-Hero (`dynamic_grid_RTpw6t`) deaktiviert (nicht gelöscht, im Editor wieder einschaltbar). Winterkollektion bleibt über die Kollektions-Sektion erreichbar.
+- Hero-Überschrift wieder h1, damit die Startseite genau eine h1 hat.
